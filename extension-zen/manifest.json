@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "RPC SoundCloud — Zen",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "description": "Affiche automatiquement SoundCloud sur Discord : pochette, artiste, ville, progression et boutons.",
   "permissions": [
     "nativeMessaging",
@@ -37,5 +37,9 @@
       "run_at": "document_idle",
       "all_frames": false
     }
-  ]
+  ],
+  "browser_action": {
+    "default_title": "RPC SoundCloud — Etat de connexion",
+    "default_popup": "popup.html"
+  }
 }
