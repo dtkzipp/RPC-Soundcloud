@@ -62,7 +62,9 @@ Les classes CSS de SoundCloud peuvent changer : adapter `extension-zen/soundclou
 
 - L'extension repère **le lien du profil public de l'artiste** dans le lecteur SoundCloud.
 - Elle lit, si elles sont disponibles, les métadonnées publiques de sa page (description structurée ou Open Graph), sans utiliser de cookies ni d'API privée.
-- Le texte de présentation est affiché **au survol de la grande pochette Discord**, limité à 128 caractères par Discord. Si le profil ne publie aucune description exploitable, rien n'est inventé.
+- L'extension cherche **la vraie bio écrite par l'artiste sur son profil SoundCloud** (champ public `description` de l'utilisateur), et non une présentation générique de la page.
+- Discord affiche sous le titre : **`Nom de l'artiste — Bio`**, sur sa ligne `state` (environ 125 caractères dans ce programme). Exemple : `h€av3n — In a shit7y cl0ud`.
+- Si aucune description n'est disponible, seul le nom de l'artiste reste affiché. Rien n'est inventé.
 - Un bouton **« Écouter sur SoundCloud »** ouvre le morceau ; un second **« Profil de l'artiste »** ouvre sa page publique lorsque son lien est disponible.
 - **Les boutons Rich Presence sont visibles par les autres personnes, mais pas par toi sur ta propre carte d'activité Discord.** Pour les tester, demande à un ami de regarder ton profil.
 - Après modification : réinstalle l'hôte avec le script PowerShell et recharge l'extension dans `about:debugging`.
@@ -72,7 +74,7 @@ git pull origin main
 .\scripts\install.ps1 -DiscordApplicationId "1567987858822922350"
 ```
 
-Le contenu de la biographie dépend des métadonnées réellement publiées sur SoundCloud. La description affichée peut être courte ou absente. Une bio complète nécessiterait une interface distincte de la carte Rich Presence Discord.
+La description dépend des données publiques réellement exposées par SoundCloud. Si la page change ou que la bio n'est pas accessible, le nom de l'artiste reste affiché sans description. Discord ne prévoit qu'une seule ligne de texte supplémentaire sous le titre, donc les biographies longues sont tronquées.
 
 ## Désinstallation
 
