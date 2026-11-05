@@ -58,6 +58,22 @@ Sur les navigateurs Firefox/Zen, une extension chargée depuis `about:debugging`
 
 Les classes CSS de SoundCloud peuvent changer : adapter `extension-zen/soundcloud.js` si la musique n'est pas détectée. Cette première version ne garantit pas encore une parité parfaite avec le vrai statut Spotify. Le code et les fichiers ont été créés dans GitHub ; **aucune compilation Windows ni aucun test SoundCloud → Discord sur ton PC n'a encore été effectué**.
 
+## Biographie de l'artiste et boutons (V0.3)
+
+- L'extension repère **le lien du profil public de l'artiste** dans le lecteur SoundCloud.
+- Elle lit, si elles sont disponibles, les métadonnées publiques de sa page (description structurée ou Open Graph), sans utiliser de cookies ni d'API privée.
+- Le texte de présentation est affiché **au survol de la grande pochette Discord**, limité à 128 caractères par Discord. Si le profil ne publie aucune description exploitable, rien n'est inventé.
+- Un bouton **« Écouter sur SoundCloud »** ouvre le morceau ; un second **« Profil de l'artiste »** ouvre sa page publique lorsque son lien est disponible.
+- **Les boutons Rich Presence sont visibles par les autres personnes, mais pas par toi sur ta propre carte d'activité Discord.** Pour les tester, demande à un ami de regarder ton profil.
+- Après modification : réinstalle l'hôte avec le script PowerShell et recharge l'extension dans `about:debugging`.
+
+```powershell
+git pull origin main
+.\scripts\install.ps1 -DiscordApplicationId "1567987858822922350"
+```
+
+Le contenu de la biographie dépend des métadonnées réellement publiées sur SoundCloud. La description affichée peut être courte ou absente. Une bio complète nécessiterait une interface distincte de la carte Rich Presence Discord.
+
 ## Désinstallation
 
 Ferme Zen et lance depuis le dossier du dépôt :
