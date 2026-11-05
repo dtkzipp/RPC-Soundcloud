@@ -84,6 +84,16 @@ Fermer Zen puis exécuter à la racine :
 
 Retirer aussi l'extension depuis `about:addons` si elle est installée. Cette commande ne supprime pas le code source du dépôt.
 
+## Vérification locale facultative
+
+Si Node.js est installé, tu peux lancer le test sans aucun serveur :
+
+```powershell
+node tests/validate-extension.mjs
+```
+
+Il contrôle la syntaxe des scripts Zen, les identifiants Native Messaging, les champs utilisés par Discord et le calcul de durée sur un exemple de lecteur simulé.
+
 ## État des tests
 
 Les fichiers et références du dépôt ont été vérifiés, mais la solution n'a **pas encore été compilée ni testée de bout en bout sous Windows depuis cet environnement**. Les sélecteurs DOM de SoundCloud et le rendu exact de la barre de progression sur ton Discord restent à confirmer sur ton PC.
