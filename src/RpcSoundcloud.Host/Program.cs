@@ -5,6 +5,7 @@ using RpcSoundcloud.Host;
 var input = Console.OpenStandardInput();
 var output = Console.OpenStandardOutput();
 using var discord = new DiscordIpc();
+const string DefaultDiscordApplicationId = "1567987858822922350";
 var configPath = Path.Combine(AppContext.BaseDirectory, "config.json");
 var lastUpdate = DateTimeOffset.MinValue;
 string? lastKey = null;
@@ -21,12 +22,22 @@ while (true)
     {
         try
         {
-            if (!File.Exists(configPath))
-                throw new FileNotFoundException("config.json absent. Exécute scripts/install.ps1.");
-            using var config = JsonDocument.Parse(await File.ReadAllTextAsync(configPath));
-            var appId = config.RootElement.GetProperty("discordApplicationId").GetString();
-            if (string.IsNullOrWhiteSpace(appId) || !appId.All(char.IsDigit))
-                throw new InvalidDataException("Discord Application ID invalide dans config.json.");
+            // The public Discord Application ID is built in. A local config
+            // remains optional for testing another application without rebuilding.
+            var appId = DefaultDiscordApplicationId;
+            if (File.Exists(configPath))
+            {
+                using var config = JsonDocument.Parse(await File.ReadAllTextAsync(configPath));
+                if (config.RootElement.TryGetProperty("discordApplicationId", out var configured)
+                    && configured.ValueKind == JsonValueKind.String)
+                {
+                    var value = configured.GetString();
+                    if (!string.IsNullOrWhiteSpace(value))
+                        appId = value;
+                }
+            }
+            if (!appId.All(char.IsDigit))
+                throw new InvalidDataException("Discord Application ID invalide.");
 
             var song = message.RootElement.Deserialize<SongSnapshot>()
                 ?? throw new InvalidDataException("Message SoundCloud invalide.");
