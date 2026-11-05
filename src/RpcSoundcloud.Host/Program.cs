@@ -29,7 +29,7 @@ while (true)
             var song = message.RootElement.Deserialize<SongSnapshot>()
                 ?? throw new InvalidDataException("Message SoundCloud invalide.");
             var valid = song.Type == "track" && song.Playing && !string.IsNullOrWhiteSpace(song.Title);
-            var key = valid ? $"{song.Title}|{song.Artist}|{song.Url}|{song.Cover}" : "idle";
+            var key = valid ? $"{song.Title}|{song.Artist}|{song.Url}|{song.ArtistUrl}|{song.Bio}|{song.Cover}" : "idle";
             if (key != lastKey || DateTimeOffset.UtcNow - lastUpdate > TimeSpan.FromSeconds(15))
             {
                 await discord.SetAsync(valid ? song : null, appId, CancellationToken.None);
