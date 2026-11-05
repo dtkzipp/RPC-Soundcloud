@@ -132,7 +132,8 @@ browser.runtime.onMessage.addListener(message => {
 });
 
 const observer = new MutationObserver(() => {
-  if (document.visibilityState === "visible") update();
+  // Keep pause/resume accurate even if SoundCloud is in a background tab.
+  update();
 });
 observer.observe(document.documentElement, {
   subtree:true,childList:true,attributes:true,
