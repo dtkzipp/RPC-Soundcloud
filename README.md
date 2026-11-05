@@ -15,16 +15,16 @@ Extension compatible Zen/Firefox + hôte local Windows en **.NET 10**, conçu po
 
 Prérequis : Windows 11, SDK .NET 10 ou Visual Studio 2026, Zen Browser et application Discord Desktop.
 
-1. Créer une application dans le [Discord Developer Portal](https://discord.com/developers/applications) et récupérer l'**Application ID public**. Aucun bot token ni secret nécessaire.
+1. L’Application ID public de RPC SoundCloud (`1567987858822922350`) est désormais intégré par défaut. Aucun bot token ni secret nécessaire.
 2. Cloner le dépôt ou faire `git pull origin main` dans le dossier déjà présent.
 3. Fermer Zen avant l'installation, puis lancer PowerShell à la racine :
 
 ```powershell
 git pull origin main
-.\scripts\install.ps1 -DiscordApplicationId "1567987858822922350"
+.\scripts\install.ps1
 ```
 
-Le script compile le programme dans `%LOCALAPPDATA%\RPC-Soundcloud\host`, stocke son Application ID dans `config.json` et crée un manifeste Native Messaging dans HKCU (aucun accès administrateur requis). Le programme est lancé par l'extension, **pas à la main depuis Visual Studio**.
+Le script compile le programme dans `%LOCALAPPDATA%\RPC-Soundcloud\host`, utilise l’Application ID par défaut et crée un manifeste Native Messaging dans HKCU (aucun accès administrateur requis). Le programme est lancé par l'extension, **pas à la main depuis Visual Studio**. Pour utiliser une autre application Discord, l’option `-DiscordApplicationId "AUTRE_ID"` reste disponible. Le fichier `config.json` local peut également remplacer la valeur intégrée.
 
 ## Tester l'extension temporairement
 
@@ -70,7 +70,7 @@ Le flux audio n'est ni enregistré ni transmis. Seules des métadonnées publiqu
 
 - Si l'activité ne s'affiche pas : vérifier que Discord Desktop est lancé, que l'activité est autorisée, puis regarder les erreurs de la console d'extension dans `about:debugging`.
 - Si la durée totale manque : les sélecteurs du lecteur SoundCloud peuvent avoir changé ; regarder `playbackTimes()` dans `extension-zen/soundcloud.js`.
-- Après installation de la nouvelle version, **réinstaller le programme Windows et recharger (ou remplacer) l'extension** : les deux côtés doivent être à jour.
+- **Pour une modification de l’extension seulement**, `git pull origin main` puis **Recharger** dans `about:debugging` suffit. **Pour une modification du code C# / programme Windows**, exécuter aussi `.\scripts\install.ps1` pour recompiler le programme installé.
 - Si Discord redémarre, la publication reprend lors d'une prochaine synchronisation (~10–15 secondes dans un cas normal).
 - Certains profils n'ont pas de ville ou d'avatar public ; le programme n'invente pas ces informations.
 
