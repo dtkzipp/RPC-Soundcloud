@@ -13,24 +13,41 @@ let lastSendAt = 0;
 let retryAfter = 0;
 let lastNativeError = "";
 let lastSentElapsed = 0;
+let connectionState = "disconnected";
+const recentEvents = [];
+let currentTitle = "";
+function recordEvent(message) {
+  const stamp = new Date().toLocaleTimeString("fr-FR", {hour12:false});
+  recentEvents.push(stamp + "  " + String(message).slice(0, 220));
+  if (recentEvents.length > 25) recentEvents.shift();
+}
 
 function connect() {
   if (nativePort) return;
   try {
     const port = browser.runtime.connectNative(HOST);
     nativePort = port;
+    connectionState = "connecting";
+    recordEvent("Connexion au programme Windows...");
     port.onMessage.addListener(response => {
       if (!response.ok) {
         lastNativeError = response.error || "Discord unavailable";
+        connectionState = "error";
+        recordEvent(lastNativeError);
         retryAfter = Date.now() + 3000;
         console.warn("[RPC SoundCloud]", lastNativeError);
       } else {
         lastNativeError = "";
+        const nextState = response.connected ? "connected" : "connecting";
+        if (nextState !== connectionState) recordEvent(response.connected ? "Discord connecte" : "En attente de Discord");
+        connectionState = nextState;
       }
     });
     port.onDisconnect.addListener(() => {
       console.warn("[RPC SoundCloud] Hôte déconnecté :", browser.runtime.lastError?.message || "");
       if (nativePort === port) nativePort = null;
+      connectionState = "disconnected";
+      recordEvent("Programme Windows deconnecte");
       lastSentFingerprint = "";
       retryAfter = Date.now() + 2000;
       // The next scheduled synchronization starts a new native host.
@@ -38,6 +55,8 @@ function connect() {
   } catch (error) {
     console.warn("[RPC SoundCloud] Hôte introuvable :", error);
     nativePort = null;
+    connectionState = "error";
+    recordEvent(String(error));
   }
 }
 
@@ -207,6 +226,11 @@ function publishNow() {
     title: "", artist: "", url: "", artistUrl: "", bio: "",
     avatar: "", cover: "", elapsed: 0, duration: 0, playing: false
   };
+  const nextTitle = current ? song.title + " — " + (song.artist || "SoundCloud") : "";
+  if (nextTitle !== currentTitle) {
+    currentTitle = nextTitle;
+    recordEvent(nextTitle ? "Morceau : " + nextTitle : "Lecture arretee");
+  }
   const payload = {
     type: "track", title: song.title, artist: song.artist,
     url: song.url, artistUrl: song.artistUrl || "",
@@ -234,9 +258,27 @@ function publishNow() {
     nativePort = null;
     lastSentFingerprint = "";
     retryAfter = now + 2000;
+    connectionState = "error";
+    recordEvent("Envoi impossible : " + String(error));
     console.warn("[RPC SoundCloud] Envoi échoué :", error);
   }
 }
+
+browser.runtime.onMessage.addListener((message, sender) => {
+  if (message?.type === "get-status") {
+    return Promise.resolve({
+      connection: connectionState,
+      track: currentTitle,
+      events: recentEvents.slice()
+    });
+  }
+  if (message?.type === "force-sync") {
+    retryAfter = 0;
+    lastSentFingerprint = "";
+    publishNow();
+    return Promise.resolve({ok:true});
+  }
+});
 
 browser.runtime.onMessage.addListener((snapshot, sender) => {
   const tabId = sender.tab?.id;
