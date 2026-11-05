@@ -12,11 +12,38 @@ function find(...selectors) {
 function text(node) {
   return (node?.getAttribute?.("title") || node?.textContent || "").trim();
 }
-function seconds() {
-  const node = find(".playbackTimeline__timePassed span[aria-hidden=true]",
-    ".playbackTimeline__timePassed", "[class*=playbackTimeline__timePassed]");
-  return ((node?.textContent || "0:00").match(/\d+/g) || [])
-    .map(Number).reduce((total, value) => total * 60 + value, 0);
+function parseClock(value) {
+  const matches = String(value || "").match(/\d+/g);
+  if (!matches || matches.length > 3) return null;
+  const numbers = matches.map(Number);
+  if (numbers.some(n => !Number.isFinite(n))) return null;
+  return numbers.reduce((total, part) => total * 60 + part, 0);
+}
+function timeFrom(selectors) {
+  for (const selector of selectors) {
+    const element = document.querySelector(selector);
+    if (!element) continue;
+    const value = parseClock(element.getAttribute("aria-label") ||
+      element.getAttribute("title") || element.textContent);
+    if (value !== null) return value;
+  }
+  return null;
+}
+function playbackTimes() {
+  const elapsed = timeFrom([
+    ".playbackTimeline__timePassed span[aria-hidden=true]",
+    ".playbackTimeline__timePassed",
+    "[class*=playbackTimeline__timePassed]"
+  ]) ?? 0;
+  const duration = timeFrom([
+    ".playbackTimeline__duration span[aria-hidden=true]",
+    ".playbackTimeline__duration",
+    "[class*=playbackTimeline__duration]"
+  ]);
+  return {
+    elapsed: Math.max(0, elapsed),
+    duration: duration !== null && duration > 0 && duration <= 86400 ? duration : 0
+  };
 }
 function soundcloudUrl(candidate, profile = false) {
   try {
@@ -72,6 +99,7 @@ function capture() {
     || play?.getAttribute("aria-label")?.toLowerCase().includes("pause")
     || play?.getAttribute("title")?.toLowerCase().includes("pause"));
 
+  const times = playbackTimes();
   return {
     type:"track",
     title:title.slice(0,250),
@@ -80,7 +108,8 @@ function capture() {
     artistUrl:soundcloudUrl(artistLink,true),
     cover:artworkUrl(),
     playing:playing && Boolean(title),
-    elapsed:seconds()
+    elapsed:times.elapsed,
+    duration:times.duration
   };
 }
 function update() {
@@ -101,6 +130,6 @@ setInterval(update,3000);
 document.addEventListener("visibilitychange",update);
 window.addEventListener("pagehide",() => {
   browser.runtime.sendMessage({type:"track",title:"",artist:"",url:"",
-    artistUrl:"",cover:"",playing:false,elapsed:0}).catch(() => {});
+    artistUrl:"",cover:"",playing:false,elapsed:0,duration:0}).catch(() => {});
 });
 update();
