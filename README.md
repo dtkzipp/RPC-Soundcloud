@@ -2,7 +2,7 @@
 
 Extension compatible Zen/Firefox + hôte local Windows en **.NET 10**, conçu pour Visual Studio 2026. Le projet transmet la musique en cours sur SoundCloud à **Discord Desktop** via son interface RPC locale (sans bot, token utilisateur ni serveur).
 
-## Fonctionnalités (0.5.0)
+## Fonctionnalités (0.5.1)
 
 - Titre du morceau, artiste et **Ville** publique du profil (« Artiste — Ville »), si disponible.
 - Grande pochette du morceau et petit avatar du profil de l'artiste.
@@ -35,6 +35,10 @@ Le script compile le programme dans `%LOCALAPPDATA%\RPC-Soundcloud\host`, utilis
 
 Une extension temporaire disparaît généralement au redémarrage de Zen. Le projet comprend maintenant le **paquet pour la signature permanente**, mais une signature officielle Mozilla reste nécessaire.
 
+## Confidentialité et déclaration Mozilla
+
+Le manifeste contient désormais `browser_specific_settings.gecko.data_collection_permissions` pour la signature AMO. Comme l'extension lit les informations de lecture (titre, URL du morceau, état de lecture et images) et les transmet via le programme Windows à Discord, elle déclare les catégories requises `browsingActivity`, `websiteContent` et `websiteActivity` plutôt que de prétendre ne transmettre aucune donnée. Ces catégories concernent **la lecture SoundCloud** autorisée, pas la collecte de tout l'historique de navigation. Le code ne transmet pas de mots de passe ni de jetons Discord. La version minimale Firefox est 140 pour bénéficier du consentement natif lors de l'installation.
+
 ## Installer l'extension de manière permanente
 
 1. À la racine du dépôt, préparer le paquet de l'extension :
@@ -43,7 +47,7 @@ Une extension temporaire disparaît généralement au redémarrage de Zen. Le pr
 .\scripts\package-extension.ps1
 ```
 
-2. Le script crée `dist/rpc-soundcloud-zen-0.5.0-unsigned.zip`. **Ce fichier n'est pas signé et ne doit pas être considéré comme une extension permanente installable.**
+2. Le script crée `dist/rpc-soundcloud-zen-0.5.1-unsigned.zip`. **Ce fichier n'est pas signé et ne doit pas être considéré comme une extension permanente installable.**
 3. Se connecter au [portail développeur de modules Firefox (AMO)](https://addons.mozilla.org/developers/), soumettre ce ZIP via une nouvelle extension **Non répertoriée / On your own (Unlisted)** pour demander la signature officielle de Mozilla.
 4. Une fois l'extension acceptée, télécharger le fichier **`.xpi` signé** fourni par Mozilla.
 5. Dans Zen, retirer d'abord l'extension temporaire si elle est chargée, puis ouvrir `about:addons` → roue dentée → **Installer un module depuis un fichier** et choisir le `.xpi` signé.
