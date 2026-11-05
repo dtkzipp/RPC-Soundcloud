@@ -21,8 +21,18 @@ public sealed class DiscordIpc : IDisposable
         {
             var trackUrl = ValidSoundCloudUrl(song.Url, profileOnly: false);
             var artistUrl = ValidSoundCloudUrl(song.ArtistUrl, profileOnly: true);
-            var start = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
-                - (long)Math.Max(0, Math.Min(song.Elapsed, 24 * 60 * 60));
+            var now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
+            var elapsed = (long)Math.Clamp(song.Elapsed, 0, 86400);
+            var duration = song.Duration > 0 && song.Duration <= 86400
+                ? (long)Math.Ceiling(song.Duration)
+                : 0;
+            if (duration > 0) elapsed = Math.Min(elapsed, duration);
+            var start = now - elapsed;
+            // Both timestamps create a Listening progress bar. Without a known
+            // duration, Discord shows only the elapsed listening timer.
+            object timestamps = duration > 0
+                ? new { start, end = start + duration }
+                : new { start };
             var cover = ValidCover(song.Cover) ? song.Cover : "soundcloud";
 
             // Discord's state is the visible second line under the song title.
@@ -45,7 +55,7 @@ public sealed class DiscordIpc : IDisposable
                 type = 2,
                 details = Trim(song.Title, 125),
                 state,
-                timestamps = new { start },
+                timestamps,
                 assets = new {
                     large_image = cover,
                     small_image = ValidCover(song.Avatar) ? song.Avatar : null,
