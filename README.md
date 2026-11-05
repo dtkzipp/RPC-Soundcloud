@@ -2,7 +2,7 @@
 
 Extension compatible Zen/Firefox + hôte local Windows en **.NET 10**, conçu pour Visual Studio 2026. Le projet transmet la musique en cours sur SoundCloud à **Discord Desktop** via son interface RPC locale (sans bot, token utilisateur ni serveur).
 
-## Fonctionnalités (0.5.1)
+## Fonctionnalités (0.5.2)
 
 - Titre du morceau, artiste et **Ville** publique du profil (« Artiste — Ville »), si disponible.
 - Grande pochette du morceau et petit avatar du profil de l'artiste.
@@ -47,7 +47,7 @@ Le manifeste contient désormais `browser_specific_settings.gecko.data_collectio
 .\scripts\package-extension.ps1
 ```
 
-2. Le script crée `dist/rpc-soundcloud-zen-0.5.1-unsigned.zip`. **Ce fichier n'est pas signé et ne doit pas être considéré comme une extension permanente installable.**
+2. Le script crée `dist/rpc-soundcloud-zen-0.5.2-unsigned.zip`. **Ce fichier n'est pas signé et ne doit pas être considéré comme une extension permanente installable.**
 3. Se connecter au [portail développeur de modules Firefox (AMO)](https://addons.mozilla.org/developers/), soumettre ce ZIP via une nouvelle extension **Non répertoriée / On your own (Unlisted)** pour demander la signature officielle de Mozilla.
 4. Une fois l'extension acceptée, télécharger le fichier **`.xpi` signé** fourni par Mozilla.
 5. Dans Zen, retirer d'abord l'extension temporaire si elle est chargée, puis ouvrir `about:addons` → roue dentée → **Installer un module depuis un fichier** et choisir le `.xpi` signé.
@@ -69,6 +69,25 @@ SoundCloud (lecteur dans Zen)
 ```
 
 Le flux audio n'est ni enregistré ni transmis. Seules des métadonnées publiques du lecteur et du profil sont envoyées à l'application Discord installée sur ton PC.
+
+## Correctif 0.5.2 — changements rapides
+
+- Les changements rapproches sont regroupes, pour eviter des appels Discord en rafale.
+- Les transitions temporaires vers un lecteur vide ne retirent pas immediatement l'activite.
+- Le programme Windows limite les mises a jour Discord a une toutes les quatre secondes, puis retente apres une erreur.
+- L'extension reverifie le morceau environ toutes les cinq secondes pour recuperer la piste la plus recente.
+- Les avances/retours dans un morceau restent detectes.
+
+**Important :** une extension deja installee en fichier XPI signe ne peut pas etre modifiee avec git pull. Il faudra signer la version 0.5.2 sur Mozilla, puis installer le nouveau XPI.
+
+Tester avec l'extension temporaire :
+
+~~~powershell
+git pull origin main
+.\scripts\install.ps1
+~~~
+
+Recharge ensuite l'extension temporaire dans about:debugging.
 
 ## Dépannage
 
