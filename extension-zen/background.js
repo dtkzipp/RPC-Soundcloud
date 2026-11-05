@@ -12,6 +12,7 @@ let lastSentFingerprint = "";
 let lastSendAt = 0;
 let retryAfter = 0;
 let lastNativeError = "";
+let lastSentElapsed = 0;
 
 function connect() {
   if (nativePort) return;
@@ -217,14 +218,18 @@ function publishNow() {
   // playhead tick. The host still receives a periodic refresh for recovery.
   const fingerprint = JSON.stringify({...payload, elapsed: 0});
   const now = Date.now();
+  const expectedElapsed = lastSentElapsed + (now - lastSendAt) / 1000;
+  const seeked = Boolean(current) && fingerprint === lastSentFingerprint
+    && lastSendAt > 0 && Math.abs(song.elapsed - expectedElapsed) > 4;
   if (now < retryAfter || (fingerprint === lastSentFingerprint
-      && now - lastSendAt < 12000 && !lastNativeError)) return;
+      && !seeked && now - lastSendAt < 12000 && !lastNativeError)) return;
   if (!nativePort) connect();
   if (!nativePort) return;
   try {
     nativePort.postMessage(payload);
     lastSentFingerprint = fingerprint;
     lastSendAt = now;
+    lastSentElapsed = song.elapsed || 0;
   } catch (error) {
     nativePort = null;
     lastSentFingerprint = "";
