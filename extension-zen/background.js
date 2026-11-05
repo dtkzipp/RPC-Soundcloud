@@ -222,7 +222,7 @@ function publishNow() {
   const seeked = Boolean(current) && fingerprint === lastSentFingerprint
     && lastSendAt > 0 && Math.abs(song.elapsed - expectedElapsed) > 4;
   if (now < retryAfter || (fingerprint === lastSentFingerprint
-      && !seeked && now - lastSendAt < 12000 && !lastNativeError)) return;
+      && !seeked && now - lastSendAt < 5000 && !lastNativeError)) return;
   if (!nativePort) connect();
   if (!nativePort) return;
   try {
