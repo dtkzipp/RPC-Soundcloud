@@ -13,7 +13,7 @@ dotnet publish (Join-Path $root "src\RpcSoundcloud.Host\RpcSoundcloud.Host.cspro
 if ($LASTEXITCODE -ne 0) { throw "La compilation de l'hôte a échoué." }
 
 $config = @{ discordApplicationId = $DiscordApplicationId } | ConvertTo-Json
-Set-Content -LiteralPath (Join-Path $publish "config.json") -Value $config -Encoding utf8
+[System.IO.File]::WriteAllText((Join-Path $publish "config.json"), $config, [System.Text.UTF8Encoding]::new($false))
 
 $manifestPath = Join-Path $destination "native-host.json"
 $manifest = @{
@@ -23,7 +23,7 @@ $manifest = @{
     type = "stdio"
     allowed_extensions = @("rpc-soundcloud@dtkzipp.local")
 } | ConvertTo-Json
-Set-Content -LiteralPath $manifestPath -Value $manifest -Encoding utf8
+[System.IO.File]::WriteAllText($manifestPath, $manifest, [System.Text.UTF8Encoding]::new($false))
 
 $key = "HKCU:\Software\Mozilla\NativeMessagingHosts\com.dtkzipp.rpc_soundcloud"
 New-Item -Path $key -Force | Out-Null
