@@ -19,21 +19,31 @@ public sealed class DiscordIpc : IDisposable
         object? activity = null;
         if (song is { Playing: true } && !string.IsNullOrWhiteSpace(song.Title))
         {
-            var safeUrl = Uri.TryCreate(song.Url, UriKind.Absolute, out var parsed)
-                && parsed.Scheme == Uri.UriSchemeHttps
-                && (parsed.Host == "soundcloud.com" || parsed.Host.EndsWith(".soundcloud.com", StringComparison.OrdinalIgnoreCase))
-                ? parsed.ToString() : null;
+            var trackUrl = ValidSoundCloudUrl(song.Url, profileOnly: false);
+            var artistUrl = ValidSoundCloudUrl(song.ArtistUrl, profileOnly: true);
             var start = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
                 - (long)Math.Max(0, Math.Min(song.Elapsed, 24 * 60 * 60));
             var cover = ValidCover(song.Cover) ? song.Cover : "soundcloud";
+
+            // Discord shows the cover's large_text only as a hover tooltip,
+            // which can be up to 128 characters; no full biography panel exists.
+            var bio = string.IsNullOrWhiteSpace(song.Bio)
+                ? null
+                : Trim(song.Bio.Trim().Replace("\r", " ").Replace("\n", " "), 128);
+            var buttons = new List<object>();
+            if (trackUrl is not null)
+                buttons.Add(new { label = "Écouter sur SoundCloud", url = trackUrl });
+            if (artistUrl is not null)
+                buttons.Add(new { label = "Profil de l'artiste", url = artistUrl });
+
             activity = new
             {
                 type = 2,
                 details = Trim(song.Title, 125),
                 state = Trim(string.IsNullOrWhiteSpace(song.Artist) ? "SoundCloud" : song.Artist, 125),
                 timestamps = new { start },
-                assets = new { large_image = cover },
-                buttons = safeUrl is null ? null : new[] { new { label = "Écouter sur SoundCloud", url = safeUrl } }
+                assets = new { large_image = cover, large_text = bio },
+                buttons = buttons.Count == 0 ? null : buttons
             };
         }
 
@@ -111,6 +121,20 @@ public sealed class DiscordIpc : IDisposable
         var data = new byte[size];
         await _pipe.ReadExactlyAsync(data, timeout.Token);
         return JsonDocument.Parse(data);
+    }
+
+    private static string? ValidSoundCloudUrl(string? value, bool profileOnly)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Length > 512
+            || !Uri.TryCreate(value, UriKind.Absolute, out var url)
+            || url.Scheme != Uri.UriSchemeHttps
+            || !url.Host.Equals("soundcloud.com", StringComparison.OrdinalIgnoreCase))
+            return null;
+
+        if (profileOnly && (url.AbsolutePath.Trim('/').Length == 0
+            || url.AbsolutePath.Trim('/').Contains('/'))) return null;
+
+        return url.GetLeftPart(UriPartial.Path);
     }
 
     // Discord supports publicly reachable HTTPS URLs as Rich Presence artwork.
