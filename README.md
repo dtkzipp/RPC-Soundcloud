@@ -58,13 +58,13 @@ Sur les navigateurs Firefox/Zen, une extension chargée depuis `about:debugging`
 
 Les classes CSS de SoundCloud peuvent changer : adapter `extension-zen/soundcloud.js` si la musique n'est pas détectée. Cette première version ne garantit pas encore une parité parfaite avec le vrai statut Spotify. Le code et les fichiers ont été créés dans GitHub ; **aucune compilation Windows ni aucun test SoundCloud → Discord sur ton PC n'a encore été effectué**.
 
-## Biographie de l'artiste et boutons (V0.3)
+## Ville affichée sur le profil de l'artiste et boutons
 
 - L'extension repère **le lien du profil public de l'artiste** dans le lecteur SoundCloud.
 - Elle lit, si elles sont disponibles, les métadonnées publiques de sa page (description structurée ou Open Graph), sans utiliser de cookies ni d'API privée.
-- L'extension cherche **la vraie bio écrite par l'artiste sur son profil SoundCloud** (champ public `description` de l'utilisateur), et non une présentation générique de la page.
-- Discord affiche sous le titre : **`Nom de l'artiste — Bio`**, sur sa ligne `state` (environ 125 caractères dans ce programme). Exemple : `h€av3n — In a shit7y cl0ud`.
-- Si aucune description n'est disponible, seul le nom de l'artiste reste affiché. Rien n'est inventé.
+- L'extension récupère le champ public **Ville (`city`)** du profil SoundCloud : ce champ peut contenir un texte libre, comme « In a shit7y cl0ud ».
+- Discord affiche sous le titre : **`Artiste — Ville`**. Exemple : `h€av3n — In a shit7y cl0ud`.
+- Si le champ Ville est vide ou indisponible, seul le nom de l'artiste reste affiché. Rien n'est inventé.
 - Un bouton **« Écouter sur SoundCloud »** ouvre le morceau ; un second **« Profil de l'artiste »** ouvre sa page publique lorsque son lien est disponible.
 - **Les boutons Rich Presence sont visibles par les autres personnes, mais pas par toi sur ta propre carte d'activité Discord.** Pour les tester, demande à un ami de regarder ton profil.
 - Après modification : réinstalle l'hôte avec le script PowerShell et recharge l'extension dans `about:debugging`.
@@ -74,7 +74,7 @@ git pull origin main
 .\scripts\install.ps1 -DiscordApplicationId "1567987858822922350"
 ```
 
-La description dépend des données publiques réellement exposées par SoundCloud. Si la page change ou que la bio n'est pas accessible, le nom de l'artiste reste affiché sans description. Discord ne prévoit qu'une seule ligne de texte supplémentaire sous le titre, donc les biographies longues sont tronquées.
+La ville dépend des données publiques réellement exposées par SoundCloud. Si la page change ou que la bio n'est pas accessible, le nom de l'artiste reste affiché sans description. Discord ne prévoit qu'une seule ligne de texte supplémentaire sous le titre, donc les biographies longues sont tronquées.
 
 ## Désinstallation
 
