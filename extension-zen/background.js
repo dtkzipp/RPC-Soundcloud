@@ -19,6 +19,7 @@ function connect() {
     port.onDisconnect.addListener(() => {
       console.warn("[RPC SoundCloud] Hôte déconnecté :", browser.runtime.lastError?.message || "");
       if (nativePort === port) nativePort = null;
+      // Restart the native host on the next heartbeat.
     });
   } catch (error) {
     console.warn("[RPC SoundCloud] Hôte introuvable :", error);
@@ -180,7 +181,7 @@ function publish() {
   const current = playing.sort((a, b) => b.updatedAt - a.updatedAt)[0];
   const song = current || {
     title: "", artist: "", url: "", artistUrl: "", bio: "",
-    avatar: "", cover: "", elapsed: 0, playing: false
+    avatar: "", cover: "", elapsed: 0, duration: 0, playing: false
   };
   if (!nativePort) connect();
   try {
@@ -188,7 +189,8 @@ function publish() {
       type: "track", title: song.title, artist: song.artist,
       url: song.url, artistUrl: song.artistUrl || "",
       bio: song.bio || "", avatar: song.avatar || "", cover: song.cover || "",
-      elapsed: song.elapsed, playing: Boolean(current)
+      elapsed: song.elapsed, duration: song.duration || 0,
+      playing: Boolean(current)
     });
   } catch (error) {
     console.warn("[RPC SoundCloud] Envoi échoué :", error);
@@ -231,3 +233,22 @@ browser.tabs.onUpdated.addListener((tabId, change) => {
   if (change.status === "loading" && tracks.delete(tabId)) publish();
 });
 connect();
+
+// Keep the connection alive and retry automatically if the native host or
+// Discord was unavailable. Re-publishing lets the host detect Discord restarts.
+setInterval(() => {
+  const now = Date.now();
+  for (const [tabId, track] of tracks) {
+    if (now - track.updatedAt > 120000) tracks.delete(tabId);
+  }
+  publish();
+}, 10000);
+
+// Temporary and permanently installed add-ons both recover open SoundCloud tabs
+// after the extension background context is restarted.
+browser.tabs.query({url:"*://soundcloud.com/*"}).then(tabs => {
+  for (const tab of tabs) {
+    if (tab.id !== undefined)
+      browser.tabs.sendMessage(tab.id, {type:"request-snapshot"}).catch(() => {});
+  }
+}).catch(() => {});
