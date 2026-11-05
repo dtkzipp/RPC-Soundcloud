@@ -32,26 +32,48 @@ function safeProfile(urlString) {
   } catch { return ""; }
 }
 
+function cleanBio(value) {
+  if (typeof value !== "string") return "";
+  return value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
+}
 function extractBio(html) {
-  const doc = new DOMParser().parseFromString(html,"text/html");
-  // Prefer SoundCloud's structured public creator description when present.
+  const doc = new DOMParser().parseFromString(html, "text/html");
+
+  // SoundCloud exposes the profile's real "description" (the line below the
+  // display name) in the public user object embedded in page hydration.
+  // Unlike Open Graph descriptions, this is the artist's own profile bio.
+  for (const script of doc.querySelectorAll("script")) {
+    const value = script.textContent || "";
+    const marker = value.match(/window\.__sc_hydration\s*=\s*(\[[\s\S]*?\]);?/);
+    if (!marker) continue;
+    try {
+      const items = JSON.parse(marker[1]);
+      for (const item of items) {
+        if (item?.hydratable !== "user" || !item?.data) continue;
+        const bio = cleanBio(item.data.description);
+        if (bio) return bio;
+      }
+    } catch (error) {
+      console.debug("[RPC SoundCloud] Hydration non analysable :", error);
+    }
+  }
+
+  // Some public pages include structured profile JSON instead.
   for (const script of doc.querySelectorAll('script[type="application/ld+json"]')) {
     try {
       const json = JSON.parse(script.textContent);
       const entries = Array.isArray(json) ? json : [json];
       for (const entry of entries) {
-        const description = typeof entry.description === "string" ? entry.description.trim() : "";
-        if (description.length > 10 && !/^listen to |^stream /i.test(description))
-          return description;
+        if (!entry || !/Person|MusicGroup|ProfilePage/i.test(String(entry["@type"] || "")))
+          continue;
+        const bio = cleanBio(entry.description);
+        if (bio) return bio;
       }
-    } catch { /* Ignore unparseable structured data. */ }
+    } catch { /* Unparseable metadata does not affect music playback. */ }
   }
-  const meta = doc.querySelector('meta[property="og:description"]')
-    || doc.querySelector('meta[name="description"]');
-  const description = meta?.content?.trim() || "";
-  if (!description || /^listen to |^stream |^play .* on soundcloud/i.test(description))
-    return "";
-  return description;
+  // Avoid og:description: it often contains generic promotional text rather
+  // than the artist's editable profile biography.
+  return "";
 }
 
 async function biography(profileUrl) {
