@@ -1,0 +1,118 @@
+using System.Buffers.Binary;
+using System.IO.Pipes;
+using System.Text;
+using System.Text.Json;
+
+namespace RpcSoundcloud.Host;
+
+/// <summary>Minimal Discord local RPC transport. No Discord login token required.</summary>
+public sealed class DiscordIpc : IDisposable
+{
+    private NamedPipeClientStream? _pipe;
+    private string? _applicationId;
+    private const int MaxFrameBytes = 1024 * 1024;
+
+    public async Task SetAsync(SongSnapshot? song, string applicationId, CancellationToken ct)
+    {
+        await EnsureConnectedAsync(applicationId, ct);
+        object? activity = null;
+        if (song is { Playing: true } && !string.IsNullOrWhiteSpace(song.Title))
+        {
+            var safeUrl = Uri.TryCreate(song.Url, UriKind.Absolute, out var parsed)
+                && parsed.Scheme == Uri.UriSchemeHttps
+                && (parsed.Host == "soundcloud.com" || parsed.Host.EndsWith(".soundcloud.com", StringComparison.OrdinalIgnoreCase))
+                ? parsed.ToString() : null;
+            var start = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
+                - (long)Math.Max(0, Math.Min(song.Elapsed, 24 * 60 * 60));
+            activity = new
+            {
+                type = 2,
+                details = Trim(song.Title, 125),
+                state = Trim(string.IsNullOrWhiteSpace(song.Artist) ? "SoundCloud" : song.Artist, 125),
+                timestamps = new { start },
+                assets = new { large_image = "soundcloud", large_text = "SoundCloud" },
+                buttons = safeUrl is null ? null : new[] { new { label = "Écouter sur SoundCloud", url = safeUrl } }
+            };
+        }
+
+        await SendFrameAsync(1, new
+        {
+            cmd = "SET_ACTIVITY",
+            args = new { pid = Environment.ProcessId, activity },
+            nonce = Guid.NewGuid().ToString("N")
+        }, ct);
+        // Discord replies to command frames. Reading the acknowledgement also keeps
+        // its IPC buffer from accumulating unsolicited responses.
+        using var reply = await ReadFrameAsync(ct);
+        if (reply.RootElement.TryGetProperty("evt", out var evt)
+            && evt.ValueKind == JsonValueKind.String && evt.GetString() == "ERROR")
+            throw new IOException("Discord a refusé la mise à jour : " + reply.RootElement);
+    }
+
+    private async Task EnsureConnectedAsync(string applicationId, CancellationToken ct)
+    {
+        if (_pipe is { IsConnected: true } && _applicationId == applicationId) return;
+        Dispose();
+        for (var i = 0; i < 10; i++)
+        {
+            var pipe = new NamedPipeClientStream(".", $"discord-ipc-{i}", PipeDirection.InOut, PipeOptions.Asynchronous);
+            try
+            {
+                using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+                timeout.CancelAfter(TimeSpan.FromMilliseconds(350));
+                await pipe.ConnectAsync(timeout.Token);
+                _pipe = pipe;
+                await SendFrameAsync(0, new { v = 1, client_id = applicationId }, ct);
+                using var ready = await ReadFrameAsync(ct);
+                if (!ready.RootElement.TryGetProperty("evt", out var evt)
+                    || evt.GetString() != "READY")
+                    throw new IOException("Discord n'a pas confirmé la connexion RPC.");
+                _applicationId = applicationId;
+                return;
+            }
+            catch (Exception ex) when (ex is IOException or OperationCanceledException or TimeoutException)
+            {
+                pipe.Dispose();
+                _pipe = null;
+                if (ct.IsCancellationRequested) throw;
+            }
+        }
+        throw new IOException("Discord n'est pas accessible. Ouvre l'application Discord sur Windows.");
+    }
+
+    private async Task SendFrameAsync(int opcode, object payload, CancellationToken ct)
+    {
+        if (_pipe is not { IsConnected: true }) throw new IOException("Discord déconnecté.");
+        var json = JsonSerializer.SerializeToUtf8Bytes(payload);
+        var bytes = new byte[json.Length + 8];
+        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(0, 4), opcode);
+        BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(4, 4), json.Length);
+        json.CopyTo(bytes.AsSpan(8));
+        await _pipe.WriteAsync(bytes, ct);
+        await _pipe.FlushAsync(ct);
+    }
+
+    private async Task<JsonDocument> ReadFrameAsync(CancellationToken ct)
+    {
+        if (_pipe is null) throw new IOException("Discord déconnecté.");
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        timeout.CancelAfter(TimeSpan.FromSeconds(5));
+        var header = new byte[8];
+        await _pipe.ReadExactlyAsync(header, timeout.Token);
+        var opcode = BinaryPrimitives.ReadInt32LittleEndian(header);
+        var size = BinaryPrimitives.ReadInt32LittleEndian(header.AsSpan(4));
+        if (opcode == 2 || size < 0 || size > MaxFrameBytes)
+            throw new IOException("Discord a interrompu la connexion RPC.");
+        var data = new byte[size];
+        await _pipe.ReadExactlyAsync(data, timeout.Token);
+        return JsonDocument.Parse(data);
+    }
+
+    private static string Trim(string value, int max) => value.Length > max ? value[..max] : value;
+    public void Dispose()
+    {
+        _pipe?.Dispose();
+        _pipe = null;
+        _applicationId = null;
+    }
+}
