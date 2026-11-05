@@ -70,15 +70,30 @@ function hydrationArray(script) {
   return null;
 }
 
-function extractBio(html, expectedArtist = "") {
+function safeAvatar(input) {
+  try {
+    const url = new URL(input);
+    const host = url.hostname.toLowerCase();
+    if (url.protocol !== "https:" ||
+      !(host === "sndcdn.com" || host.endsWith(".sndcdn.com")) ||
+      url.href.length > 300) return "";
+    url.pathname = url.pathname.replace(/-t(?:50x50|67x67|120x120|200x200|300x300)(?=\.)/i, "-t500x500");
+    return url.href;
+  } catch { return ""; }
+}
+
+const emptyProfile = () => ({ bio: "", avatar: "" });
+
+function extractProfile(html, expectedArtist = "") {
   const doc = new DOMParser().parseFromString(html, "text/html");
   const candidates = [];
   const append = user => {
     if (!user || typeof user !== "object") return;
-    const description = cleanBio(user.city);
-    if (!description) return;
+    const bio = cleanBio(user.city);
+    const avatar = safeAvatar(user.avatar_url);
+    if (!bio && !avatar) return;
     const name = String(user.username || user.full_name || "");
-    candidates.push({description, name});
+    candidates.push({bio, avatar, name});
   };
 
   for (const script of doc.querySelectorAll("script:not([src])")) {
@@ -96,16 +111,16 @@ function extractBio(html, expectedArtist = "") {
   if (expectedArtist && candidates.length > 1) {
     const matching = candidates.find(item =>
       item.name.toLocaleLowerCase() === expectedArtist.toLocaleLowerCase());
-    if (matching) return matching.description;
+    if (matching) return {bio: matching.bio, avatar: matching.avatar};
   }
-  if (candidates.length) return candidates[0].description;
+  if (candidates.length) return {bio: candidates[0].bio, avatar: candidates[0].avatar};
 
   // Do not use Open Graph descriptions: they often contain generic promotional
   // text instead of the editable city shown on an artist's profile.
-  return "";
+  return emptyProfile();
 }
 
-async function fetchPublicBio(url, artist) {
+async function fetchPublicProfile(url, artist) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 7000);
   try {
@@ -114,26 +129,26 @@ async function fetchPublicBio(url, artist) {
     });
     if (!response.ok) {
       console.debug("[RPC SoundCloud] Profil HTTP", response.status, url);
-      return "";
+      return emptyProfile();
     }
     const contentType = response.headers.get("content-type") || "";
-    if (!contentType.includes("text/html")) return "";
-    return extractBio(await response.text(), artist);
+    if (!contentType.includes("text/html")) return emptyProfile();
+    return extractProfile(await response.text(), artist);
   } catch (error) {
     console.debug("[RPC SoundCloud] Bio non récupérée :", error);
-    return "";
+    return emptyProfile();
   } finally {
     clearTimeout(timeout);
   }
 }
 
-function biography(profileUrl, trackUrl, artist) {
+function artistProfile(profileUrl, trackUrl, artist) {
   const profile = validSoundCloudUrl(profileUrl, true);
   const track = validSoundCloudUrl(trackUrl);
   const url = profile || track;
   if (!url) {
     console.debug("[RPC SoundCloud] Aucun lien pour récupérer la bio de", artist);
-    return Promise.resolve("");
+    return Promise.resolve(emptyProfile());
   }
 
   // Prefer the profile but also inspect track hydration: the track's
@@ -141,17 +156,20 @@ function biography(profileUrl, trackUrl, artist) {
   const key = profile || track;
   const previous = biographyCache.get(key);
   if (previous && Date.now() - previous.time
-    < (previous.bio ? SUCCESS_CACHE_MS : FAILURE_CACHE_MS))
-    return Promise.resolve(previous.bio);
+    < (previous.profile.bio || previous.profile.avatar ? SUCCESS_CACHE_MS : FAILURE_CACHE_MS))
+    return Promise.resolve(previous.profile);
   if (inFlight.has(key)) return inFlight.get(key);
 
   const promise = (async () => {
-    let bio = profile ? await fetchPublicBio(profile, artist) : "";
-    if (!bio && track) bio = await fetchPublicBio(track, artist);
-    biographyCache.set(key, {bio, time: Date.now()});
-    console.info("[RPC SoundCloud] Ville", bio ? "récupérée" : "indisponible",
-      "pour", artist, bio ? "(" + bio.length + " caractères)" : "");
-    return bio;
+    let result = profile ? await fetchPublicProfile(profile, artist) : emptyProfile();
+    if ((!result.bio || !result.avatar) && track) {
+      const fallback = await fetchPublicProfile(track, artist);
+      result = {bio: result.bio || fallback.bio, avatar: result.avatar || fallback.avatar};
+    }
+    biographyCache.set(key, {profile:result, time:Date.now()});
+    console.info("[RPC SoundCloud] Profil", artist,
+      "ville:", Boolean(result.bio), "avatar:", Boolean(result.avatar));
+    return result;
   })().finally(() => inFlight.delete(key));
   inFlight.set(key, promise);
   return promise;
@@ -162,14 +180,14 @@ function publish() {
   const current = playing.sort((a, b) => b.updatedAt - a.updatedAt)[0];
   const song = current || {
     title: "", artist: "", url: "", artistUrl: "", bio: "",
-    cover: "", elapsed: 0, playing: false
+    avatar: "", cover: "", elapsed: 0, playing: false
   };
   if (!nativePort) connect();
   try {
     nativePort?.postMessage({
       type: "track", title: song.title, artist: song.artist,
       url: song.url, artistUrl: song.artistUrl || "",
-      bio: song.bio || "", cover: song.cover || "",
+      bio: song.bio || "", avatar: song.avatar || "", cover: song.cover || "",
       elapsed: song.elapsed, playing: Boolean(current)
     });
   } catch (error) {
@@ -187,21 +205,23 @@ browser.runtime.onMessage.addListener((snapshot, sender) => {
   const record = {
     ...snapshot, artistUrl: profile,
     bio: old?.bioKey === key ? (old.bio || "") : "",
+    avatar: old?.bioKey === key ? (old.avatar || "") : "",
     bioKey: key, updatedAt: Date.now()
   };
   tracks.set(tabId, record);
   publish();
 
   if (!snapshot.playing || (!profile && !trackUrl)
-    || (old?.bioKey === key && old?.bio)) return;
+    || (old?.bioKey === key && old?.bio && old?.avatar)) return;
 
-  biography(profile, trackUrl, snapshot.artist).then(bio => {
+  artistProfile(profile, trackUrl, snapshot.artist).then(result => {
     const latest = tracks.get(tabId);
     if (!latest || latest.bioKey !== key || !latest.playing
-      || latest.bio === bio) return;
-    latest.bio = bio;
+      || (latest.bio === result.bio && latest.avatar === result.avatar)) return;
+    latest.bio = result.bio;
+    latest.avatar = result.avatar;
     publish();
-  }).catch(error => console.warn("[RPC SoundCloud] Ville :", error));
+  }).catch(error => console.warn("[RPC SoundCloud] Profil :", error));
 });
 
 browser.tabs.onRemoved.addListener(tabId => {
