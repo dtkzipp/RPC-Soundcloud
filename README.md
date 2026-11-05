@@ -28,6 +28,18 @@ cd RPC-Soundcloud
 
 Le script place la version publiée du programme Windows dans `%LOCALAPPDATA%\RPC-Soundcloud\host` et crée une association Native Messaging **dans le registre de l'utilisateur seulement**, sans droits administrateur. Le programme natif est lancé automatiquement par Zen, il n'y a pas besoin de le démarrer avec F5. Le dépôt ne contient pas de token secret.
 
+### Mettre à jour une installation déjà effectuée
+
+Après un `git pull origin main`, relance le script avec ton Application ID pour **recompiler le programme Windows installé** :
+
+~~~powershell
+.\scripts\install.ps1 -DiscordApplicationId "1567987858822922350"
+~~~
+
+Puis retourne dans `about:debugging` dans Zen et clique sur **Recharger** à côté de l'extension, ou charge à nouveau `extension-zen/manifest.json`. Pour la pochette, il faut **mettre à jour à la fois le programme et l'extension**.
+
+La pochette doit être publiquement accessible par HTTPS pour que Discord puisse l'afficher. Son affichage peut prendre un moment et dépend des images réellement fournies par le lecteur SoundCloud.
+
 ### Attention à l'extension temporaire
 
 Sur les navigateurs Firefox/Zen, une extension chargée depuis `about:debugging` doit généralement être rechargée après redémarrage du navigateur. Une installation permanente nécessite une extension signée et distribuée correctement.
@@ -38,7 +50,7 @@ Sur les navigateurs Firefox/Zen, une extension chargée depuis `about:debugging`
 - Le titre et l'artiste alimentent une activité Discord de type **Listening**, avec un bouton pour ouvrir le morceau quand son lien est reconnu.
 - En pause ou à la fermeture du dernier onglet concerné, l'activité est effacée.
 - Si la connexion Discord manque, l'erreur est affichée dans la console de l'extension (`about:debugging`).
-- La pochette spécifique du titre n'est **pas encore** récupérée : on utilise seulement l'asset Discord `soundcloud`.
+- La **pochette du morceau** est extraite du lecteur SoundCloud et envoyée à Discord via son URL HTTPS publique. Si aucune image compatible n'est trouvée, l'asset `soundcloud` sert de secours (si configuré dans le portail Discord).
 - Le rendu est un Rich Presence tiers, pas l'intégration Spotify officielle. Pas d'écoute synchronisée Spotify.
 - Le projet **n'a pas encore de fenêtre graphique WPF** : la V0.1 vise une communication musicale minimale fiable avant d'ajouter un tableau de bord Windows.
 
