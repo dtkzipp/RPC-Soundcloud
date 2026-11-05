@@ -8,6 +8,8 @@ using var discord = new DiscordIpc();
 var configPath = Path.Combine(AppContext.BaseDirectory, "config.json");
 var lastUpdate = DateTimeOffset.MinValue;
 string? lastKey = null;
+double lastPosition = 0;
+DateTimeOffset lastPositionTime = DateTimeOffset.MinValue;
 
 while (true)
 {
@@ -29,12 +31,24 @@ while (true)
             var song = message.RootElement.Deserialize<SongSnapshot>()
                 ?? throw new InvalidDataException("Message SoundCloud invalide.");
             var valid = song.Type == "track" && song.Playing && !string.IsNullOrWhiteSpace(song.Title);
-            var key = valid ? $"{song.Title}|{song.Artist}|{song.Url}|{song.ArtistUrl}|{song.Bio}|{song.Cover}|{song.Avatar}" : "idle";
-            if (key != lastKey || DateTimeOffset.UtcNow - lastUpdate > TimeSpan.FromSeconds(15))
+            var now = DateTimeOffset.UtcNow;
+            var key = valid
+                ? $"{song.Title}|{song.Artist}|{song.Url}|{song.ArtistUrl}|{song.Bio}|{song.Cover}|{song.Avatar}|{song.Duration}"
+                : "idle";
+
+            // Detect seeks by comparing SoundCloud's actual playhead against the
+            // expected position since the last successful RPC update.
+            var expected = lastPosition + (now - lastPositionTime).TotalSeconds;
+            var seeked = valid && key == lastKey && lastPositionTime != DateTimeOffset.MinValue
+                && Math.Abs(song.Elapsed - expected) >= 4.0;
+            var changed = key != lastKey;
+            if (changed || seeked || now - lastUpdate >= TimeSpan.FromSeconds(15))
             {
-                await discord.SetAsync(valid ? song : null, appId, CancellationToken.None);
+                await discord.SetAsync(valid ? song : null, appId!, CancellationToken.None);
                 lastKey = key;
-                lastUpdate = DateTimeOffset.UtcNow;
+                lastUpdate = now;
+                lastPosition = song.Elapsed;
+                lastPositionTime = now;
             }
             await NativeMessaging.WriteAsync(output, new { ok = true, playing = valid }, CancellationToken.None);
         }
@@ -42,6 +56,7 @@ while (true)
         {
             discord.Dispose();
             lastKey = null;
+            lastPositionTime = DateTimeOffset.MinValue;
             Console.Error.WriteLine(ex);
             await NativeMessaging.WriteAsync(output,
                 new { ok = false, error = ex.Message }, CancellationToken.None);
