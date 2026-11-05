@@ -14,4 +14,5 @@ public sealed record SongSnapshot
     [JsonPropertyName("avatar")] public string Avatar { get; init; } = "";
     [JsonPropertyName("playing")] public bool Playing { get; init; }
     [JsonPropertyName("elapsed")] public double Elapsed { get; init; }
+    [JsonPropertyName("duration")] public double Duration { get; init; }
 }
