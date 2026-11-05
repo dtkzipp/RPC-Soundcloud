@@ -9,8 +9,20 @@ $destination = Join-Path $env:LOCALAPPDATA "RPC-Soundcloud"
 $publish = Join-Path $destination "host"
 New-Item -ItemType Directory -Force -Path $publish | Out-Null
 
-dotnet publish (Join-Path $root "src\RpcSoundcloud.Host\RpcSoundcloud.Host.csproj") -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=false -o $publish
-if ($LASTEXITCODE -ne 0) { throw "Build failed. Check the dotnet publish output." }
+$project = Join-Path $root "src\RpcSoundcloud.Host\RpcSoundcloud.Host.csproj"
+$logs = Join-Path $destination "logs"
+New-Item -ItemType Directory -Force -Path $logs | Out-Null
+$buildLog = Join-Path $logs "last-build.log"
+$buildLogArgument = "-flp:logfile=$buildLog;verbosity=normal"
+Write-Host "Building RPC SoundCloud..." -ForegroundColor Cyan
+dotnet publish $project -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:PublishTrimmed=false -o $publish -v:minimal $buildLogArgument
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Build errors:" -ForegroundColor Red
+    if (Test-Path $buildLog) {
+        Get-Content -LiteralPath $buildLog | Where-Object { $_ -match "error (CS|NETSDK|NU|MSB)[0-9]+" } | Select-Object -Last 15 | ForEach-Object { Write-Host $_ -ForegroundColor Red }
+    }
+    throw "Compilation failed. Full log: $buildLog"
+}
 
 $config = @{ discordApplicationId = $DiscordApplicationId } | ConvertTo-Json
 [System.IO.File]::WriteAllText((Join-Path $publish "config.json"), $config, [System.Text.UTF8Encoding]::new($false))
