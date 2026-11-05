@@ -119,6 +119,13 @@ function update() {
   previous = fingerprint;
   browser.runtime.sendMessage(snapshot).catch(() => {});
 }
+browser.runtime.onMessage.addListener(message => {
+  if (message?.type === "request-snapshot") {
+    previous = "";
+    update();
+  }
+});
+
 const observer = new MutationObserver(() => {
   if (document.visibilityState === "visible") update();
 });
