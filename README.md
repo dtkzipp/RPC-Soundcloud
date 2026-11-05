@@ -2,7 +2,7 @@
 
 Extension compatible Zen/Firefox + hôte local Windows en **.NET 10**, conçu pour Visual Studio 2026. Le projet transmet la musique en cours sur SoundCloud à **Discord Desktop** via son interface RPC locale (sans bot, token utilisateur ni serveur).
 
-## Fonctionnalités (0.5.3)
+## Fonctionnalités (0.5.5)
 
 - Titre du morceau, artiste et **Ville** publique du profil (« Artiste — Ville »), si disponible.
 - Grande pochette du morceau et petit avatar du profil de l'artiste.
@@ -47,7 +47,7 @@ Le manifeste contient désormais `browser_specific_settings.gecko.data_collectio
 .\scripts\package-extension.ps1
 ```
 
-2. Le script crée `dist/rpc-soundcloud-zen-0.5.3-unsigned.zip`. **Ce fichier n'est pas signé et ne doit pas être considéré comme une extension permanente installable.**
+2. Le script crée `dist/rpc-soundcloud-zen-0.5.5-unsigned.zip`. **Ce fichier n'est pas signé et ne doit pas être considéré comme une extension permanente installable.**
 3. Se connecter au [portail développeur de modules Firefox (AMO)](https://addons.mozilla.org/developers/), soumettre ce ZIP via une nouvelle extension **Non répertoriée / On your own (Unlisted)** pour demander la signature officielle de Mozilla.
 4. Une fois l'extension acceptée, télécharger le fichier **`.xpi` signé** fourni par Mozilla.
 5. Dans Zen, retirer d'abord l'extension temporaire si elle est chargée, puis ouvrir `about:addons` → roue dentée → **Installer un module depuis un fichier** et choisir le `.xpi` signé.
@@ -70,7 +70,7 @@ SoundCloud (lecteur dans Zen)
 
 Le flux audio n'est ni enregistré ni transmis. Seules des métadonnées publiques du lecteur et du profil sont envoyées à l'application Discord installée sur ton PC.
 
-## Correctif 0.5.3 — changements rapides
+## Correctif 0.5.5 — changements rapides
 
 - Les changements rapproches sont regroupes, pour eviter des appels Discord en rafale.
 - Les transitions temporaires vers un lecteur vide ne retirent pas immediatement l'activite.
@@ -78,7 +78,7 @@ Le flux audio n'est ni enregistré ni transmis. Seules des métadonnées publiqu
 - L'extension reverifie le morceau environ toutes les cinq secondes pour recuperer la piste la plus recente.
 - Les avances/retours dans un morceau restent detectes.
 
-**Important :** une extension deja installee en fichier XPI signe ne peut pas etre modifiee avec git pull. Il faudra signer la version 0.5.3 sur Mozilla, puis installer le nouveau XPI.
+**Important :** une extension deja installee en fichier XPI signe ne peut pas etre modifiee avec git pull. Il faudra signer la version 0.5.5 sur Mozilla, puis installer le nouveau XPI.
 
 Tester avec l'extension temporaire :
 
@@ -89,19 +89,11 @@ git pull origin main
 
 Recharge ensuite l'extension temporaire dans about:debugging.
 
-## Version 0.5.3 — statut et diagnostics
+## Version 0.5.5 — extension simplifiée
 
-Clique sur l'icône **RPC SoundCloud** dans la barre d'outils Zen : un panneau affiche l'état de Discord, le dernier morceau détecté, les erreurs récentes et un bouton **Actualiser**.
+Le popup d'état a été supprimé. L'extension fonctionne directement en arrière-plan pour synchroniser SoundCloud avec Discord. Aucun bouton ni panneau supplémentaire n'est nécessaire. Les journaux Windows restent accessibles dans `%LOCALAPPDATA%\RPC-Soundcloud\logs`.
 
-Le programme Windows conserve aussi des journaux locaux :
-- `%LOCALAPPDATA%\RPC-Soundcloud\logs\host-errors.log` pour les erreurs de connexion à Discord.
-- `%LOCALAPPDATA%\RPC-Soundcloud\logs\last-build.log` pour les erreurs de compilation.
-
-Si `.\scripts\install.ps1` échoue, il affiche désormais les messages `error CS...`, `NETSDK...` ou `MSB...` et le chemin du journal complet, au lieu du seul message "Build failed".
-
-La lecture SoundCloud garde temporairement la piste connue lorsqu'une nouvelle page charge ses métadonnées ; cette protection n'empêche pas une véritable pause d'arrêter l'activité.
-
-**Extension déjà signée :** le code modifié nécessite une nouvelle soumission Unlisted de la version 0.5.3 et l'installation du nouveau fichier XPI signé. Un simple `git pull` ne modifie pas le XPI existant.
+Pour une version XPI signée installée dans Zen, signer et installer la nouvelle version 0.5.5 via Mozilla.
 
 ## Dépannage
 
