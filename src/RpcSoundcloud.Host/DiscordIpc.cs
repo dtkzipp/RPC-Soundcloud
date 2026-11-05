@@ -32,7 +32,7 @@ public sealed class DiscordIpc : IDisposable
                 details = Trim(song.Title, 125),
                 state = Trim(string.IsNullOrWhiteSpace(song.Artist) ? "SoundCloud" : song.Artist, 125),
                 timestamps = new { start },
-                assets = new { large_image = cover, large_text = Trim(song.Title, 125) },
+                assets = new { large_image = cover },
                 buttons = safeUrl is null ? null : new[] { new { label = "Écouter sur SoundCloud", url = safeUrl } }
             };
         }
