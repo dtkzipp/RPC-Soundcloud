@@ -7,6 +7,11 @@ const inFlight = new Map();
 const SUCCESS_CACHE_MS = 6 * 60 * 60 * 1000;
 const FAILURE_CACHE_MS = 60 * 1000;
 let nativePort = null;
+let publishTimer = null;
+let lastSentFingerprint = "";
+let lastSendAt = 0;
+let retryAfter = 0;
+let lastNativeError = "";
 
 function connect() {
   if (nativePort) return;
@@ -14,12 +19,20 @@ function connect() {
     const port = browser.runtime.connectNative(HOST);
     nativePort = port;
     port.onMessage.addListener(response => {
-      if (!response.ok) console.warn("[RPC SoundCloud]", response.error);
+      if (!response.ok) {
+        lastNativeError = response.error || "Discord unavailable";
+        retryAfter = Date.now() + 3000;
+        console.warn("[RPC SoundCloud]", lastNativeError);
+      } else {
+        lastNativeError = "";
+      }
     });
     port.onDisconnect.addListener(() => {
       console.warn("[RPC SoundCloud] Hôte déconnecté :", browser.runtime.lastError?.message || "");
       if (nativePort === port) nativePort = null;
-      // Restart the native host on the next heartbeat.
+      lastSentFingerprint = "";
+      retryAfter = Date.now() + 2000;
+      // The next scheduled synchronization starts a new native host.
     });
   } catch (error) {
     console.warn("[RPC SoundCloud] Hôte introuvable :", error);
@@ -176,23 +189,46 @@ function artistProfile(profileUrl, trackUrl, artist) {
   return promise;
 }
 
+// Coalesce rapid player transitions. SoundCloud briefly reports missing
+// artwork/title while navigating; do not clear Discord in that transient state.
 function publish() {
+  if (publishTimer !== null) clearTimeout(publishTimer);
+  const hasSong = [...tracks.values()].some(t => t.playing && t.title);
+  publishTimer = setTimeout(() => {
+    publishTimer = null;
+    publishNow();
+  }, hasSong ? 950 : 1800);
+}
+function publishNow() {
   const playing = [...tracks.values()].filter(track => track.playing && track.title);
   const current = playing.sort((a, b) => b.updatedAt - a.updatedAt)[0];
   const song = current || {
     title: "", artist: "", url: "", artistUrl: "", bio: "",
     avatar: "", cover: "", elapsed: 0, duration: 0, playing: false
   };
+  const payload = {
+    type: "track", title: song.title, artist: song.artist,
+    url: song.url, artistUrl: song.artistUrl || "",
+    bio: song.bio || "", avatar: song.avatar || "", cover: song.cover || "",
+    elapsed: song.elapsed, duration: song.duration || 0,
+    playing: Boolean(current)
+  };
+  // Avoid needless Discord RPC calls if the only difference is a one-second
+  // playhead tick. The host still receives a periodic refresh for recovery.
+  const fingerprint = JSON.stringify({...payload, elapsed: 0});
+  const now = Date.now();
+  if (now < retryAfter || (fingerprint === lastSentFingerprint
+      && now - lastSendAt < 12000 && !lastNativeError)) return;
   if (!nativePort) connect();
+  if (!nativePort) return;
   try {
-    nativePort?.postMessage({
-      type: "track", title: song.title, artist: song.artist,
-      url: song.url, artistUrl: song.artistUrl || "",
-      bio: song.bio || "", avatar: song.avatar || "", cover: song.cover || "",
-      elapsed: song.elapsed, duration: song.duration || 0,
-      playing: Boolean(current)
-    });
+    nativePort.postMessage(payload);
+    lastSentFingerprint = fingerprint;
+    lastSendAt = now;
   } catch (error) {
+    nativePort = null;
+    lastSentFingerprint = "";
+    retryAfter = now + 2000;
     console.warn("[RPC SoundCloud] Envoi échoué :", error);
   }
 }
@@ -241,8 +277,8 @@ setInterval(() => {
   for (const [tabId, track] of tracks) {
     if (now - track.updatedAt > 120000) tracks.delete(tabId);
   }
-  publish();
-}, 10000);
+  if (publishTimer === null) publishNow();
+}, 5000);
 
 // Temporary and permanently installed add-ons both recover open SoundCloud tabs
 // after the extension background context is restarted.
