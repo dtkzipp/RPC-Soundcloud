@@ -13,6 +13,7 @@ double lastPosition = 0;
 DateTimeOffset lastPositionTime = DateTimeOffset.MinValue;
 DateTimeOffset retryAfter = DateTimeOffset.MinValue;
 const int MinRpcIntervalSeconds = 4;
+bool discordConnected = false;
 
 while (true)
 {
@@ -69,18 +70,21 @@ while (true)
                 lastPosition = song.Elapsed;
                 lastPositionTime = now;
                 retryAfter = DateTimeOffset.MinValue;
+                discordConnected = true;
             }
-            await NativeMessaging.WriteAsync(output, new { ok = true, playing = valid }, CancellationToken.None);
+            await NativeMessaging.WriteAsync(output, new { ok = true, connected = discordConnected, playing = valid }, CancellationToken.None);
         }
         catch (Exception ex)
         {
             discord.Dispose();
+            discordConnected = false;
+            LocalLog.Write(ex);
             lastKey = null;
             lastPositionTime = DateTimeOffset.MinValue;
             retryAfter = DateTimeOffset.UtcNow.AddSeconds(5);
             Console.Error.WriteLine(ex);
             await NativeMessaging.WriteAsync(output,
-                new { ok = false, error = ex.Message }, CancellationToken.None);
+                new { ok = false, connected = false, error = ex.Message }, CancellationToken.None);
         }
     }
 }
