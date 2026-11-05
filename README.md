@@ -1,0 +1,63 @@
+# RPC SoundCloud — Discord Rich Presence pour Zen
+
+Projet pour Windows 11 / **Visual Studio 2026 (.NET 10)**. Une extension compatible Firefox/Zen détecte la lecture SoundCloud et transmet les informations à un petit exécutable Windows. Celui-ci met à jour l'activité Discord via IPC local.
+
+## Structure
+
+- `RPC-Soundcloud.slnx` : solution Visual Studio.
+- `src/RpcSoundcloud.Host/` : hôte Windows console Native Messaging et client Discord IPC.
+- `extension-zen/` : extension Firefox/Zen et détection du lecteur SoundCloud.
+- `scripts/install.ps1` : compilation et configuration du pont local.
+- `scripts/uninstall.ps1` : désinstallation du pont local.
+
+## Installation V0.1
+
+1. Installe Visual Studio 2026 / SDK .NET 10 et utilise Zen Browser et l'application Discord Desktop.
+2. Crée une application dans le [Discord Developer Portal](https://discord.com/developers/applications), puis copie son **Application ID** (identifiant public). Il ne faut **aucun bot token** ni identifiant de compte.
+3. Dans les paramètres Rich Presence de ton application Discord, crée si possible un asset nommé **`soundcloud`** pour afficher une image.
+4. Ouvre PowerShell dans ce dépôt :
+
+~~~powershell
+git clone https://github.com/DtkZipp/RPC-Soundcloud.git
+cd RPC-Soundcloud
+.\scripts\install.ps1 -DiscordApplicationId "TON_APPLICATION_ID"
+~~~
+
+5. Dans Zen Browser, ouvre **`about:debugging`**, choisis **Ce Firefox**, clique sur **Charger un module complémentaire temporaire**, puis sélectionne `extension-zen/manifest.json`.
+6. Ouvre Discord Desktop et assure-toi que l'affichage de ton activité est activé. Lance une musique sur `soundcloud.com`.
+
+Le script place la version publiée du programme Windows dans `%LOCALAPPDATA%\RPC-Soundcloud\host` et crée une association Native Messaging **dans le registre de l'utilisateur seulement**, sans droits administrateur. Le programme natif est lancé automatiquement par Zen, il n'y a pas besoin de le démarrer avec F5. Le dépôt ne contient pas de token secret.
+
+### Attention à l'extension temporaire
+
+Sur les navigateurs Firefox/Zen, une extension chargée depuis `about:debugging` doit généralement être rechargée après redémarrage du navigateur. Une installation permanente nécessite une extension signée et distribuée correctement.
+
+## Comportement actuel
+
+- Le lecteur SoundCloud est détecté à partir des éléments visibles sur la page (titre, artiste, statut lecture/pause, lien, position approximative).
+- Le titre et l'artiste alimentent une activité Discord de type **Listening**, avec un bouton pour ouvrir le morceau quand son lien est reconnu.
+- En pause ou à la fermeture du dernier onglet concerné, l'activité est effacée.
+- Si la connexion Discord manque, l'erreur est affichée dans la console de l'extension (`about:debugging`).
+- La pochette spécifique du titre n'est **pas encore** récupérée : on utilise seulement l'asset Discord `soundcloud`.
+- Le rendu est un Rich Presence tiers, pas l'intégration Spotify officielle. Pas d'écoute synchronisée Spotify.
+- Le projet **n'a pas encore de fenêtre graphique WPF** : la V0.1 vise une communication musicale minimale fiable avant d'ajouter un tableau de bord Windows.
+
+### Limites techniques
+
+Les classes CSS de SoundCloud peuvent changer : adapter `extension-zen/soundcloud.js` si la musique n'est pas détectée. Cette première version ne garantit pas encore une parité parfaite avec le vrai statut Spotify. Le code et les fichiers ont été créés dans GitHub ; **aucune compilation Windows ni aucun test SoundCloud → Discord sur ton PC n'a encore été effectué**.
+
+## Désinstallation
+
+Ferme Zen et lance depuis le dossier du dépôt :
+
+~~~powershell
+.\scripts\uninstall.ps1
+~~~
+
+Le script retire la clé du registre Native Messaging et l'exécutable publié, pas le dépôt cloné.
+
+## Documentation technique
+
+- [Mozilla — Native Messaging](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_messaging)
+- [Mozilla — Native manifests](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/Native_manifests)
+- [Discord — RPC over IPC](https://discord.com/developers/docs/topics/rpc)
