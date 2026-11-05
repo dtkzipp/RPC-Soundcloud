@@ -11,6 +11,8 @@ var lastUpdate = DateTimeOffset.MinValue;
 string? lastKey = null;
 double lastPosition = 0;
 DateTimeOffset lastPositionTime = DateTimeOffset.MinValue;
+DateTimeOffset retryAfter = DateTimeOffset.MinValue;
+const int MinRpcIntervalSeconds = 4;
 
 while (true)
 {
@@ -53,13 +55,20 @@ while (true)
             var seeked = valid && key == lastKey && lastPositionTime != DateTimeOffset.MinValue
                 && Math.Abs(song.Elapsed - expected) >= 4.0;
             var changed = key != lastKey;
-            if (changed || seeked || now - lastUpdate >= TimeSpan.FromSeconds(15))
+            // Rapid skipping can trigger Discord RPC rate limits. Always
+            // retain the newest message, but send at most once every 4 seconds.
+            // The extension republishes periodically, so skipped transitions
+            // are replaced by the latest song rather than queued stale songs.
+            if (now >= retryAfter &&
+                (changed || seeked || now - lastUpdate >= TimeSpan.FromSeconds(15)) &&
+                now - lastUpdate >= TimeSpan.FromSeconds(MinRpcIntervalSeconds))
             {
                 await discord.SetAsync(valid ? song : null, appId!, CancellationToken.None);
                 lastKey = key;
                 lastUpdate = now;
                 lastPosition = song.Elapsed;
                 lastPositionTime = now;
+                retryAfter = DateTimeOffset.MinValue;
             }
             await NativeMessaging.WriteAsync(output, new { ok = true, playing = valid }, CancellationToken.None);
         }
@@ -68,6 +77,7 @@ while (true)
             discord.Dispose();
             lastKey = null;
             lastPositionTime = DateTimeOffset.MinValue;
+            retryAfter = DateTimeOffset.UtcNow.AddSeconds(5);
             Console.Error.WriteLine(ex);
             await NativeMessaging.WriteAsync(output,
                 new { ok = false, error = ex.Message }, CancellationToken.None);
