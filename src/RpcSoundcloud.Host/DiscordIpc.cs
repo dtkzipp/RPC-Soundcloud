@@ -25,13 +25,14 @@ public sealed class DiscordIpc : IDisposable
                 ? parsed.ToString() : null;
             var start = DateTimeOffset.UtcNow.ToUnixTimeSeconds()
                 - (long)Math.Max(0, Math.Min(song.Elapsed, 24 * 60 * 60));
+            var cover = ValidCover(song.Cover) ? song.Cover : "soundcloud";
             activity = new
             {
                 type = 2,
                 details = Trim(song.Title, 125),
                 state = Trim(string.IsNullOrWhiteSpace(song.Artist) ? "SoundCloud" : song.Artist, 125),
                 timestamps = new { start },
-                assets = new { large_image = "soundcloud", large_text = "SoundCloud" },
+                assets = new { large_image = cover, large_text = Trim(song.Title, 125) },
                 buttons = safeUrl is null ? null : new[] { new { label = "Écouter sur SoundCloud", url = safeUrl } }
             };
         }
@@ -110,6 +111,20 @@ public sealed class DiscordIpc : IDisposable
         var data = new byte[size];
         await _pipe.ReadExactlyAsync(data, timeout.Token);
         return JsonDocument.Parse(data);
+    }
+
+    // Discord supports publicly reachable HTTPS URLs as Rich Presence artwork.
+    // SoundCloud serves the official artwork on its image CDN (sndcdn.com).
+    private static bool ValidCover(string? cover)
+    {
+        if (string.IsNullOrWhiteSpace(cover) || cover.Length > 300
+            || !Uri.TryCreate(cover, UriKind.Absolute, out var uri)
+            || uri.Scheme != Uri.UriSchemeHttps) return false;
+        var host = uri.Host;
+        return host.Equals("sndcdn.com", StringComparison.OrdinalIgnoreCase)
+            || host.EndsWith(".sndcdn.com", StringComparison.OrdinalIgnoreCase)
+            || host.Equals("soundcloud.com", StringComparison.OrdinalIgnoreCase)
+            || host.EndsWith(".soundcloud.com", StringComparison.OrdinalIgnoreCase);
     }
 
     private static string Trim(string value, int max) => value.Length > max ? value[..max] : value;
