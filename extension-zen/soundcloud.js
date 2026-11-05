@@ -1,6 +1,8 @@
 "use strict";
 // Track metadata from SoundCloud's bottom playback bar.
 let previous = "";
+let lastCompleteTrack = null;
+let lastCompleteAt = 0;
 
 function find(...selectors) {
   for (const selector of selectors) {
@@ -113,12 +115,25 @@ function capture() {
     artistUrl:soundcloudUrl(artistLink,true),
     cover:artworkUrl(),
     playing:playing && Boolean(title),
+    playerActive:playing,
     elapsed:times.elapsed,
     duration:times.duration
   };
 }
 function update() {
-  const snapshot = capture();
+  let snapshot = capture();
+  // During SPA navigation the player can remain active while the new title
+  // and artwork temporarily disappear. Keep the last complete song for up
+  // to three seconds, but never disguise an actual pause.
+  if (snapshot.title && snapshot.playing) {
+    lastCompleteTrack = snapshot;
+    lastCompleteAt = Date.now();
+  } else if (!snapshot.title && snapshot.playerActive
+      && lastCompleteTrack && Date.now() - lastCompleteAt < 3000) {
+    snapshot = {...lastCompleteTrack};
+  } else if (!snapshot.playerActive) {
+    lastCompleteTrack = null;
+  }
   const fingerprint = JSON.stringify(snapshot);
   if (fingerprint === previous) return;
   previous = fingerprint;
