@@ -30,9 +30,11 @@ public sealed class DiscordIpc : IDisposable
             var start = now - elapsed;
             // Both timestamps create a Listening progress bar. Without a known
             // duration, Discord shows only the elapsed listening timer.
-            object timestamps = duration > 0
-                ? new { start, end = start + duration }
-                : new { start };
+            object timestamps;
+            if (duration > 0)
+                timestamps = new { start, end = start + duration };
+            else
+                timestamps = new { start };
             var cover = ValidCover(song.Cover) ? song.Cover : "soundcloud";
 
             // Discord's state is the visible second line under the song title.
