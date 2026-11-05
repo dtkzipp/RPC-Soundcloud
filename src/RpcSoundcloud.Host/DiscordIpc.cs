@@ -25,11 +25,15 @@ public sealed class DiscordIpc : IDisposable
                 - (long)Math.Max(0, Math.Min(song.Elapsed, 24 * 60 * 60));
             var cover = ValidCover(song.Cover) ? song.Cover : "soundcloud";
 
-            // Discord shows the cover's large_text only as a hover tooltip,
-            // which can be up to 128 characters; no full biography panel exists.
+            // Discord's state is the visible second line under the song title.
+            // Use the profile's own short description, without inventing text.
             var bio = string.IsNullOrWhiteSpace(song.Bio)
-                ? null
-                : Trim(song.Bio.Trim().Replace("\r", " ").Replace("\n", " "), 128);
+                ? ""
+                : song.Bio.Trim().Replace("\r", " ").Replace("\n", " ");
+            var artist = string.IsNullOrWhiteSpace(song.Artist) ? "SoundCloud" : song.Artist.Trim();
+            var state = Trim(
+                string.IsNullOrWhiteSpace(bio) ? artist : artist + " — " + bio,
+                125);
             var buttons = new List<object>();
             if (trackUrl is not null)
                 buttons.Add(new { label = "Écouter sur SoundCloud", url = trackUrl });
@@ -40,9 +44,9 @@ public sealed class DiscordIpc : IDisposable
             {
                 type = 2,
                 details = Trim(song.Title, 125),
-                state = Trim(string.IsNullOrWhiteSpace(song.Artist) ? "SoundCloud" : song.Artist, 125),
+                state,
                 timestamps = new { start },
-                assets = new { large_image = cover, large_text = bio },
+                assets = new { large_image = cover },
                 buttons = buttons.Count == 0 ? null : buttons
             };
         }
