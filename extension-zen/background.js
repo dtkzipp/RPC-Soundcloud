@@ -24,11 +24,18 @@ function connect() {
 function publish() {
   const playing = [...tracks.values()].filter(track => track.playing && track.title);
   const current = playing.sort((a,b) => b.updatedAt - a.updatedAt)[0];
-  const snapshot = current || {title:"",artist:"",url:"",elapsed:0,playing:false};
+  const snapshot = current || {title:"",artist:"",url:"",cover:"",elapsed:0,playing:false};
   if (!nativePort) connect();
   try {
-    nativePort?.postMessage({type:"track",title:snapshot.title,artist:snapshot.artist,
-      url:snapshot.url,elapsed:snapshot.elapsed,playing:Boolean(current)});
+    nativePort?.postMessage({
+      type:"track",
+      title:snapshot.title,
+      artist:snapshot.artist,
+      url:snapshot.url,
+      cover:snapshot.cover || "",
+      elapsed:snapshot.elapsed,
+      playing:Boolean(current)
+    });
   } catch (error) {
     console.warn("[RPC SoundCloud] Envoi échoué :",error);
   }
