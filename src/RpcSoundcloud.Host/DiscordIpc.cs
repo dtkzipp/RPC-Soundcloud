@@ -2,6 +2,7 @@ using System.Buffers.Binary;
 using System.IO.Pipes;
 using System.Text;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace RpcSoundcloud.Host;
 
@@ -83,7 +84,10 @@ public sealed class DiscordIpc : IDisposable
     private async Task SendFrameAsync(int opcode, object payload, CancellationToken ct)
     {
         if (_pipe is not { IsConnected: true }) throw new IOException("Discord déconnecté.");
-        var json = JsonSerializer.SerializeToUtf8Bytes(payload);
+        var json = JsonSerializer.SerializeToUtf8Bytes(payload, new JsonSerializerOptions
+        {
+            DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull
+        });
         var bytes = new byte[json.Length + 8];
         BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(0, 4), opcode);
         BinaryPrimitives.WriteInt32LittleEndian(bytes.AsSpan(4, 4), json.Length);
