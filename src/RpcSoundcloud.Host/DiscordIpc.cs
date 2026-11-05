@@ -46,7 +46,11 @@ public sealed class DiscordIpc : IDisposable
                 details = Trim(song.Title, 125),
                 state,
                 timestamps = new { start },
-                assets = new { large_image = cover },
+                assets = new {
+                    large_image = cover,
+                    small_image = ValidCover(song.Avatar) ? song.Avatar : null,
+                    small_text = ValidCover(song.Avatar) ? Trim(artist, 125) : null
+                },
                 buttons = buttons.Count == 0 ? null : buttons
             };
         }

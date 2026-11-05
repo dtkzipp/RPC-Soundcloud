@@ -11,6 +11,7 @@ public sealed record SongSnapshot
     [JsonPropertyName("artistUrl")] public string ArtistUrl { get; init; } = "";
     [JsonPropertyName("bio")] public string Bio { get; init; } = "";
     [JsonPropertyName("cover")] public string Cover { get; init; } = "";
+    [JsonPropertyName("avatar")] public string Avatar { get; init; } = "";
     [JsonPropertyName("playing")] public bool Playing { get; init; }
     [JsonPropertyName("elapsed")] public double Elapsed { get; init; }
 }

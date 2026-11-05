@@ -76,6 +76,19 @@ git pull origin main
 
 La ville dépend des données publiques réellement exposées par SoundCloud. Si la page change ou que la bio n'est pas accessible, le nom de l'artiste reste affiché sans description. Discord ne prévoit qu'une seule ligne de texte supplémentaire sous le titre, donc les biographies longues sont tronquées.
 
+## Photo de profil artiste (V0.4)
+
+L’extension récupère aussi l’image publique `avatar_url` du profil de l’artiste sur SoundCloud. Le Rich Presence conserve **la pochette en grande image** et affiche, si Discord accepte l’URL, **l’avatar du profil en petite image superposée**. Le titre, l’artiste, la ville et les deux boutons restent inchangés.
+
+Mise à jour de l’installation existante :
+
+~~~powershell
+git pull origin main
+.\scripts\install.ps1 -DiscordApplicationId "1567987858822922350"
+~~~
+
+Dans Zen, ouvrir `about:debugging`, puis recharger l’extension. L’image de profil peut être absente ou non disponible sur certains profils ; le programme ne remplace pas la pochette du morceau. Il n’est **pas possible de modifier le fond complet** de la carte d’activité Discord.
+
 ## Désinstallation
 
 Ferme Zen et lance depuis le dossier du dépôt :
