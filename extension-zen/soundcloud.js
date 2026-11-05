@@ -23,9 +23,14 @@ function timeFrom(selectors) {
   for (const selector of selectors) {
     const element = document.querySelector(selector);
     if (!element) continue;
-    const value = parseClock(element.getAttribute("aria-label") ||
-      element.getAttribute("title") || element.textContent);
-    if (value !== null) return value;
+    for (const candidate of [
+      element.getAttribute("aria-label"),
+      element.getAttribute("title"),
+      element.textContent
+    ]) {
+      const value = parseClock(candidate);
+      if (value !== null) return value;
+    }
   }
   return null;
 }
