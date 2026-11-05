@@ -75,7 +75,7 @@ function extractBio(html, expectedArtist = "") {
   const candidates = [];
   const append = user => {
     if (!user || typeof user !== "object") return;
-    const description = cleanBio(user.description);
+    const description = cleanBio(user.city);
     if (!description) return;
     const name = String(user.username || user.full_name || "");
     candidates.push({description, name});
@@ -101,7 +101,7 @@ function extractBio(html, expectedArtist = "") {
   if (candidates.length) return candidates[0].description;
 
   // Do not use Open Graph descriptions: they often contain generic promotional
-  // text instead of the editable description displayed on an artist's profile.
+  // text instead of the editable city shown on an artist's profile.
   return "";
 }
 
@@ -137,7 +137,7 @@ function biography(profileUrl, trackUrl, artist) {
   }
 
   // Prefer the profile but also inspect track hydration: the track's
-  // embedded user object often includes the real public description.
+  // embedded user object often includes the public profile city.
   const key = profile || track;
   const previous = biographyCache.get(key);
   if (previous && Date.now() - previous.time
@@ -149,7 +149,7 @@ function biography(profileUrl, trackUrl, artist) {
     let bio = profile ? await fetchPublicBio(profile, artist) : "";
     if (!bio && track) bio = await fetchPublicBio(track, artist);
     biographyCache.set(key, {bio, time: Date.now()});
-    console.info("[RPC SoundCloud] Bio", bio ? "récupérée" : "indisponible",
+    console.info("[RPC SoundCloud] Ville", bio ? "récupérée" : "indisponible",
       "pour", artist, bio ? "(" + bio.length + " caractères)" : "");
     return bio;
   })().finally(() => inFlight.delete(key));
@@ -201,7 +201,7 @@ browser.runtime.onMessage.addListener((snapshot, sender) => {
       || latest.bio === bio) return;
     latest.bio = bio;
     publish();
-  }).catch(error => console.warn("[RPC SoundCloud] Bio :", error));
+  }).catch(error => console.warn("[RPC SoundCloud] Ville :", error));
 });
 
 browser.tabs.onRemoved.addListener(tabId => {
