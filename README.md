@@ -66,10 +66,10 @@ Préparer les ZIP à copier dans ton site :
 .\scripts\prepare-site.ps1
 ~~~
 
-Pour récupérer automatiquement le XPI 0.5.6 signé de Zen/Firefox depuis le lien Mozilla fourni :
+Pour le XPI 0.5.6 signé de Zen/Firefox, ouvre le Mozilla Developer Hub, puis RPC SoundCloud → Gérer les versions → 0.5.6 → fichier XPI. Enregistre-le sur ton PC. Certains liens directs copiés peuvent renvoyer une erreur 404. Ensuite :
 
 ~~~powershell
-.\scripts\download-zen-xpi.ps1
+.\scripts\download-zen-xpi.ps1 -LocalXpi "C:\Chemin\module-signe.xpi"
 ~~~
 
 Ou ajouter manuellement un autre XPI **signé** téléchargé depuis Mozilla :
