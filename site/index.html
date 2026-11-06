@@ -27,7 +27,7 @@
     .button.alt{background:#25252e;border:1px solid #42424c}
     .hint{color:var(--muted);font-size:13px}
     section{padding:28px 0 50px}h2{font-size:29px;letter-spacing:-.04em;margin-bottom:8px}
-    .lead{color:var(--muted);margin-top:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
+    .lead{color:var(--muted);margin-top:0}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:25px}
     .card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#1e1b1d,#14141b);padding:26px}
     .card h3{margin:7px 0;font-size:19px}.card p{color:var(--muted);font-size:14px}
     .chip{display:inline-block;padding:3px 10px;border-radius:30px;background:#38271d;color:#ff9c64;font-size:12px}
@@ -62,17 +62,16 @@
     <div class="cards">
       <article class="card"><span class="chip">Version Firefox</span><h3>Zen & Firefox</h3><p>Extension Firefox au format XPI. La version signée par Mozilla doit être téléchargée depuis sa distribution officielle.</p><a href="https://addons.mozilla.org/developers/">Signature Mozilla ↗</a></article>
       <article class="card"><span class="chip dim">Version Chromium</span><h3>Google Chrome</h3><p>Extension Manifest V3. Installation permanente via le Chrome Web Store après validation ; mode développeur pour les tests.</p><a href="https://chromewebstore.google.com/">Chrome Web Store ↗</a></article>
-      <article class="card"><span class="chip dim">Version Chromium</span><h3>Microsoft Edge</h3><p>La même base Manifest V3, à soumettre séparément à Edge Add-ons. Identifiant d’extension à enregistrer dans le compagnon Windows.</p><a href="https://microsoftedge.microsoft.com/addons/">Edge Add-ons ↗</a></article>
     </div>
   </section>
   <section id="installation">
     <h2>Installation en 3 étapes</h2>
     <ol class="steps">
       <li><strong>Installer le compagnon Windows</strong><span>Télécharge le paquet Windows depuis GitHub Releases lorsqu’il est publié, puis exécute son script d’installation.</span></li>
-      <li><strong>Ajouter l’extension</strong><span>Installe la version adaptée à ton navigateur. Chrome et Edge ont chacun leur propre identifiant.</span></li>
+      <li><strong>Ajouter l’extension</strong><span>Installe la version adaptée à Chrome ou à Firefox/Zen. Chrome a son propre identifiant d’extension.</span></li>
       <li><strong>Écouter sur SoundCloud</strong><span>Ouvre Discord Desktop, puis lance une musique sur soundcloud.com dans ton navigateur.</span></li>
     </ol>
-    <div class="notice"><strong>État du projet :</strong> la version Zen/Firefox est fonctionnelle. Les builds Chromium et l’installation multi-navigateurs sont en préparation et nécessitent encore des tests réels ainsi que les validations des boutiques. Les fichiers non publiés ne sont pas présentés comme des téléchargements prêts à installer.</div>
+    <div class="notice"><strong>État du projet :</strong> Zen et Chrome ont été testés avec succès. Les fichiers distribuables doivent encore être validés et publiés sur Mozilla et Chrome Web Store. Les fichiers non publiés ne sont pas présentés comme des téléchargements prêts à installer.</div>
   </section>
   <section>
     <h2>Respect de ta vie privée</h2>

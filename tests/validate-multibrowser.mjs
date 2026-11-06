@@ -30,7 +30,7 @@ assert.match(chromiumBuild, /extension-zen\\soundcloud\.js/);
 assert.match(nativeInstaller, /allowed_origins/);
 assert.match(nativeInstaller, /allowed_extensions/);
 assert.match(nativeInstaller, /Google\\Chrome/);
-assert.match(nativeInstaller, /Microsoft\\Edge/);
+assert.doesNotMatch(nativeInstaller, /Microsoft\\Edge|EdgeExtensionId/);
 assert.match(nativeInstaller, /'\^\[a-p\]\{32\}\$'/);
 assert.match(site, /id="installation"/);
 assert.match(site, /id="navigateurs"/);
