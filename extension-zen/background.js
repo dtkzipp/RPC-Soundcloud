@@ -1,5 +1,8 @@
 "use strict";
 
+// Firefox exposes browser; Chromium MV3 exposes chrome with promise-capable APIs.
+const browser = globalThis.browser || globalThis.chrome;
+
 const HOST = "com.dtkzipp.rpc_soundcloud";
 const tracks = new Map();
 const biographyCache = new Map();
@@ -119,7 +122,10 @@ function safeAvatar(input) {
 const emptyProfile = () => ({ bio: "", avatar: "" });
 
 function extractProfile(html, expectedArtist = "") {
-  const doc = new DOMParser().parseFromString(html, "text/html");
+  // Service workers in Chromium MV3 do not provide DOMParser.
+  // Extract only inline script bodies: the hydration parser handles the JSON.
+  const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script\s*>/gi)]
+    .map(match => match[1]);
   const candidates = [];
   const append = user => {
     if (!user || typeof user !== "object") return;
@@ -130,8 +136,7 @@ function extractProfile(html, expectedArtist = "") {
     candidates.push({bio, avatar, name});
   };
 
-  for (const script of doc.querySelectorAll("script:not([src])")) {
-    const content = script.textContent || "";
+  for (const content of scripts) {
     if (!content.includes("window.__sc_hydration")) continue;
     const hydration = hydrationArray(content);
     if (!Array.isArray(hydration)) continue;
