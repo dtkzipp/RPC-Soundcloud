@@ -1,4 +1,5 @@
 "use strict";
+const browser = globalThis.browser || globalThis.chrome;
 // Track metadata from SoundCloud's bottom playback bar.
 let previous = "";
 let lastCompleteTrack = null;
