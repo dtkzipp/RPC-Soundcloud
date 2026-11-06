@@ -48,7 +48,7 @@ Pour continuer à développer l'ancienne version Zen, le script .\scripts\instal
 - **Mozilla** : signature Unlisted avec un XPI signé.
 - **Chrome Web Store** : Unlisted signifie accessible à toute personne connaissant le lien ; Private restreint la diffusion aux utilisateurs autorisés. Les deux passent par validation de la boutique. Sur Windows, un site personnel ne peut pas installer silencieusement une extension Chrome classique.
 
-Aucune publication dans les boutiques n'est automatisée. Il faut les comptes développeur et leurs validations ; le projet ne contient aucun fichier XPI déjà signé ni lien de boutique Chrome/Edge.
+Aucune publication dans les boutiques n'est automatisée. Il faut les comptes développeur et leurs validations ; le projet ne contient aucun fichier XPI déjà signé ni lien de boutique Chrome.
 
 ## Site officiel statique
 
