@@ -1,132 +1,86 @@
-# RPC SoundCloud pour Discord — Zen Browser
+# RPC SoundCloud — Discord Rich Presence
 
-Extension compatible Zen/Firefox + hôte local Windows en **.NET 10**, conçu pour Visual Studio 2026. Le projet transmet la musique en cours sur SoundCloud à **Discord Desktop** via son interface RPC locale (sans bot, token utilisateur ni serveur).
+Projet indépendant de DtkZipp. Affiche automatiquement sur Discord Desktop le titre, l'artiste, la ville publique, les pochettes et la progression d'un morceau SoundCloud.
 
-## Fonctionnalités (0.5.6)
+## Compatibilité
 
-- Titre du morceau, artiste et **Ville** publique du profil (« Artiste — Ville »), si disponible.
-- Grande pochette du morceau et petit avatar du profil de l'artiste.
-- Boutons **Écouter sur SoundCloud** et **Profil de l'artiste**, lorsque les liens existent. Les boutons ne sont normalement pas visibles par la personne qui publie son activité.
-- Temps écoulé + durée totale de la piste avec timestamps de début/fin. Si la durée totale n'est pas fournie par SoundCloud, le temps écoulé seul reste affiché.
-- Mise à jour après un déplacement dans la piste, une pause ou une reprise ; en pause, l'activité est effacée.
-- Réémission périodique de la présence et reconnexion si Discord ou le petit hôte natif redémarre ; restauration des onglets SoundCloud après redémarrage de l'extension.
+| Navigateur | Source | Statut |
+|---|---|---|
+| Zen / Firefox | extension-zen/ (MV2, XPI) | 0.5.6 signé ; 0.6.0 à signer |
+| Chrome | extension-chromium/ (MV3) | En préparation, à tester |
+| Edge | même package Chromium MV3 | En préparation, à tester |
+| Brave, Opera, Vivaldi | base Chromium MV3 | À tester, non garanti |
+| Safari | — | Non pris en charge |
 
-## Installation / mise à jour de l'hôte Windows
+Le compagnon Windows (x64) est nécessaire. Il ne demande pas de token Discord. Les deux versions utilisent les mêmes scripts SoundCloud de extension-zen/.
 
-Prérequis : Windows 11, SDK .NET 10 ou Visual Studio 2026, Zen Browser et application Discord Desktop.
+## Construire les paquets
 
-1. L’Application ID public de RPC SoundCloud (`1567987858822922350`) est désormais intégré par défaut. Aucun bot token ni secret nécessaire.
-2. Cloner le dépôt ou faire `git pull origin main` dans le dossier déjà présent.
-3. Fermer Zen avant l'installation, puis lancer PowerShell à la racine :
-
-```powershell
-git pull origin main
-.\scripts\install.ps1
-```
-
-Le script compile le programme dans `%LOCALAPPDATA%\RPC-Soundcloud\host`, utilise l’Application ID par défaut et crée un manifeste Native Messaging dans HKCU (aucun accès administrateur requis). Le programme est lancé par l'extension, **pas à la main depuis Visual Studio**. Pour utiliser une autre application Discord, l’option `-DiscordApplicationId "AUTRE_ID"` reste disponible. Le fichier `config.json` local peut également remplacer la valeur intégrée.
-
-## Tester l'extension temporairement
-
-1. Dans Zen, ouvrir `about:debugging` → **Ce Firefox** → **Charger un module complémentaire temporaire**.
-2. Choisir `extension-zen/manifest.json`.
-3. Ouvrir Discord Desktop et lire un morceau sur `soundcloud.com`.
-4. Pour une mise à jour, ouvrir `about:debugging` et cliquer sur **Recharger** à côté de l'extension.
-
-Une extension temporaire disparaît généralement au redémarrage de Zen. Le projet comprend maintenant le **paquet pour la signature permanente**, mais une signature officielle Mozilla reste nécessaire.
-
-## Confidentialité et déclaration Mozilla
-
-Le manifeste contient désormais `browser_specific_settings.gecko.data_collection_permissions` pour la signature AMO. Comme l'extension lit les informations de lecture (titre, URL du morceau, état de lecture et images) et les transmet via le programme Windows à Discord, elle déclare les catégories requises `browsingActivity`, `websiteContent` et `websiteActivity` plutôt que de prétendre ne transmettre aucune donnée. Ces catégories concernent **la lecture SoundCloud** autorisée, pas la collecte de tout l'historique de navigation. Le code ne transmet pas de mots de passe ni de jetons Discord. La version minimale Firefox est 140 pour bénéficier du consentement natif lors de l'installation.
-
-## Installer l'extension de manière permanente
-
-1. À la racine du dépôt, préparer le paquet de l'extension :
-
-```powershell
-.\scripts\package-extension.ps1
-```
-
-2. Le script crée `dist/rpc-soundcloud-zen-0.5.6-unsigned.zip`. **Ce fichier n'est pas signé et ne doit pas être considéré comme une extension permanente installable.**
-3. Se connecter au [portail développeur de modules Firefox (AMO)](https://addons.mozilla.org/developers/), soumettre ce ZIP via une nouvelle extension **Non répertoriée / On your own (Unlisted)** pour demander la signature officielle de Mozilla.
-4. Une fois l'extension acceptée, télécharger le fichier **`.xpi` signé** fourni par Mozilla.
-5. Dans Zen, retirer d'abord l'extension temporaire si elle est chargée, puis ouvrir `about:addons` → roue dentée → **Installer un module depuis un fichier** et choisir le `.xpi` signé.
-6. Vérifier que l'extension reste présente après fermeture et réouverture de Zen.
-
-**Ce dépôt ne contient pas de `.xpi` signé.** La validation Mozilla dépend de leur service et des règles de distribution. Ne pas désactiver les vérifications de signature de Zen/Firefox. Le fichier `manifest.json` contient déjà un identifiant fixe correspondant à celui autorisé par l'hôte Windows.
-
-Référence : [Mozilla — signer et distribuer les extensions](https://extensionworkshop.com/documentation/publish/signing-and-distribution-overview/).
-
-## Architecture
-
-```text
-SoundCloud (lecteur dans Zen)
-  → extension-zen/soundcloud.js : titre, pause, position, durée, URL et pochette
-  → extension-zen/background.js : profil public, avatar, Ville, reconnexion
-  → Native Messaging : com.dtkzipp.rpc_soundcloud
-  → src/RpcSoundcloud.Host : exécutable Windows .NET 10
-  → Discord IPC SET_ACTIVITY : activité Listening, durée et images
-```
-
-Le flux audio n'est ni enregistré ni transmis. Seules des métadonnées publiques du lecteur et du profil sont envoyées à l'application Discord installée sur ton PC.
-
-## Correctif 0.5.6 — changements rapides
-
-- Les changements rapproches sont regroupes, pour eviter des appels Discord en rafale.
-- Les transitions temporaires vers un lecteur vide ne retirent pas immediatement l'activite.
-- Le programme Windows limite les mises a jour Discord a une toutes les quatre secondes, puis retente apres une erreur.
-- L'extension reverifie le morceau environ toutes les cinq secondes pour recuperer la piste la plus recente.
-- Les avances/retours dans un morceau restent detectes.
-
-**Important :** une extension deja installee en fichier XPI signe ne peut pas etre modifiee avec git pull. Il faudra signer la version 0.5.6 sur Mozilla, puis installer le nouveau XPI.
-
-Tester avec l'extension temporaire :
+Dans PowerShell, à la racine du dépôt :
 
 ~~~powershell
 git pull origin main
-.\scripts\install.ps1
+.\scripts\package-extension.ps1
+.\scripts\package-chromium.ps1
+.\scripts\package-windows.ps1
 ~~~
 
-Recharge ensuite l'extension temporaire dans about:debugging.
+Le ZIP Firefox 0.6.0 non signé doit être envoyé à Mozilla AMO en mode Unlisted, puis le XPI signé installé dans Zen/Firefox. La version 0.5.6 signée précédemment continue de fonctionner tant qu'elle n'est pas remplacée.
 
-## Version 0.5.6 — extension simplifiée
+Le paquet Chromium 0.6.0 est destiné aux boutiques Chrome Web Store et Edge Add-ons. Pour tester sans boutique, ouvrir chrome://extensions ou edge://extensions, activer le mode développeur, puis charger le dossier dist/rpc-soundcloud-chromium-unpacked. Ne pas essayer d'installer le ZIP non signé comme une extension permanente.
 
-Le popup d'état a été supprimé. L'extension fonctionne directement en arrière-plan pour synchroniser SoundCloud avec Discord. Aucun bouton ni panneau supplémentaire n'est nécessaire. Les journaux Windows restent accessibles dans `%LOCALAPPDATA%\RPC-Soundcloud\logs`.
+Le paquet Windows est un ZIP autonome : dist/rpc-soundcloud-windows-win-x64.zip. Le développeur a besoin du SDK .NET 10 pour le construire ; la personne qui le reçoit n'a besoin ni de Visual Studio ni du SDK.
 
-Pour une version XPI signée installée dans Zen, signer et installer la nouvelle version 0.5.6 via Mozilla.
+## Installation chez un ami
 
-## Icône SoundCloud (v0.5.6)
+Extraire le ZIP Windows et exécuter son install.ps1 dans PowerShell :
 
-Une icône au symbole SoundCloud (7 barres et nuage, noir sur orange) a été ajoutée au manifeste de l'extension pour apparaître dans `about:addons`. Elle n'ajoute pas de popup, ne change pas le fonctionnement du Rich Presence et ne nécessite pas de relancer l'installation Windows. SoundCloud est une marque de ses propriétaires ; cette extension est un projet tiers non officiel. Pour mettre à jour l'extension signée, soumettre la version 0.5.6 sur Mozilla puis installer le nouvel XPI.
+~~~powershell
+.\install.ps1
+.\install.ps1 -ChromeExtensionId "ID_CHROME"
+.\install.ps1 -EdgeExtensionId "ID_EDGE"
+~~~
 
-## Dépannage
+Les valeurs ID_CHROME et ID_EDGE sont des **repères à remplacer** par les véritables identifiants de l'extension (32 lettres a à p) affichés dans chrome://extensions et edge://extensions. L'installateur Windows enregistre Firefox automatiquement, et Chrome ou Edge uniquement si leur identifiant exact est donné. Il est possible de passer les deux paramètres ensemble.
 
-- Si l'activité ne s'affiche pas : vérifier que Discord Desktop est lancé, que l'activité est autorisée, puis regarder les erreurs de la console d'extension dans `about:debugging`.
-- Si la durée totale manque : les sélecteurs du lecteur SoundCloud peuvent avoir changé ; regarder `playbackTimes()` dans `extension-zen/soundcloud.js`.
-- **Pour une modification de l’extension seulement**, `git pull origin main` puis **Recharger** dans `about:debugging` suffit. **Pour une modification du code C# / programme Windows**, exécuter aussi `.\scripts\install.ps1` pour recompiler le programme installé.
-- Si Discord redémarre, la publication reprend lors d'une prochaine synchronisation (~10–15 secondes dans un cas normal).
-- Certains profils n'ont pas de ville ou d'avatar public ; le programme n'invente pas ces informations.
+Le programme Windows est copié dans %LOCALAPPDATA%\RPC-Soundcloud\host, puis lancé automatiquement par le navigateur grâce à Native Messaging. Ne pas le double-cliquer manuellement. Il utilise l'identifiant public de l'application Discord 1567987858822922350.
 
-## Désinstallation
+Pour continuer à développer l'ancienne version Zen, le script .\scripts\install.ps1 compile également l'hôte avec le SDK .NET 10, mais n'enregistre que Mozilla.
 
-Fermer Zen puis exécuter à la racine :
+## Publication des extensions
 
-```powershell
-.\scripts\uninstall.ps1
-```
+- **Mozilla** : signature Unlisted avec un XPI signé.
+- **Chrome Web Store** : Unlisted signifie accessible à toute personne connaissant le lien ; Private restreint la diffusion aux utilisateurs autorisés. Les deux passent par validation de la boutique. Sur Windows, un site personnel ne peut pas installer silencieusement une extension Chrome classique.
+- **Microsoft Edge Add-ons** : soumission séparée et identifiant distinct à enregistrer dans l'installateur.
+- **Autres navigateurs Chromium** : compatibilité à vérifier individuellement.
 
-Retirer aussi l'extension depuis `about:addons` si elle est installée. Cette commande ne supprime pas le code source du dépôt.
+Aucune publication dans les boutiques n'est automatisée. Il faut les comptes développeur et leurs validations ; le projet ne contient aucun fichier XPI déjà signé ni lien de boutique Chrome/Edge.
 
-## Vérification locale facultative
+## Site officiel statique
 
-Si Node.js est installé, tu peux lancer le test sans aucun serveur :
+Le dossier site/ contient une page web responsive. Elle peut être déployée sur Cloudflare Pages sans build : choisir site comme répertoire de sortie. Le site pointe vers GitHub Releases pour les futurs paquets vérifiés ; aucun faux lien de téléchargement ni installation automatique.
 
-```powershell
+## Vie privée
+
+L'extension lit seulement les métadonnées de lecture de soundcloud.com et les informations publiques nécessaires à l'activité Discord. Le programme Windows communique localement avec Discord Desktop. Aucun audio, mot de passe, token Discord ou historique général n'est demandé.
+
+## Tests
+
+~~~powershell
 node tests/validate-extension.mjs
-```
+node tests/validate-multibrowser.mjs
+~~~
 
-Il contrôle la syntaxe des scripts Zen, les identifiants Native Messaging, les champs utilisés par Discord et le calcul de durée sur un exemple de lecteur simulé.
+Ces tests contrôlent la structure et le code ; les variantes Chrome et Edge doivent encore être testées manuellement avec Discord, notamment pour les pauses, la progression et la reconnexion. GitHub Actions compile aussi le compagnon et construit les paquets.
 
-## État des tests
+## Dossiers
 
-Le projet dispose maintenant d'une vérification GitHub Actions pour la compilation Windows .NET 10 et les scripts de l'extension. **Je ne peux pas encore confirmer que la dernière compilation Windows réussit** : si l'installation locale échoue, récupérer la ligne exacte dans last-build.log. Les sélecteurs DOM de SoundCloud et le rendu exact de la barre de progression sur ton Discord restent à confirmer sur ton PC.
+- extension-zen/ : manifeste Firefox, scripts SoundCloud partagés et icône.
+- extension-chromium/ : manifeste Chromium MV3.
+- distribution/windows/ : installateur autonome multi-navigateurs.
+- scripts/ : packaging Firefox, Chromium et Windows.
+- site/ : site web statique.
+- src/RpcSoundcloud.Host/ : hôte .NET 10.
+- tests/ : validations.
+
+Projet non officiel, non affilié à SoundCloud ni Discord.
