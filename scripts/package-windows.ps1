@@ -26,7 +26,7 @@ Remplacer ID_CHROME par l'identifiant de 32 lettres a-p de l'extension,
 affiche dans chrome://extensions. Ne pas utiliser la valeur exemple.
 
 Ce paquet contient le programme Windows. L'extension est distribuee
-separement : XPI signe Mozilla ou lien Chrome Web Store.
+separement : XPI signe Mozilla ou ZIP Chrome a charger en mode developpeur.
 '@
 [System.IO.File]::WriteAllText((Join-Path $folder "LIRE-MOI.txt"), $instructions, [System.Text.UTF8Encoding]::new($false))
 
