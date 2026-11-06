@@ -46,6 +46,6 @@ assert.match(sitePackager, /site\\downloads/);
 assert.match(websiteReadme, /25 MiB/);
 assert.doesNotMatch(nativeInstaller, /ChromeExtensionId -and ChromeExtensionId/);
 assert.equal((nativeInstaller.match(/\$nativeHostName =/g) || []).length, 0);
-assert.match(site, /github\.com\/DtkZipp\/RPC-Soundcloud\/releases/);
+assert.doesNotMatch(site, /github\.com\/DtkZipp\/RPC-Soundcloud/);
 
 console.log("PASS: multi-browser manifests, shared scripts, host registration, website.");
