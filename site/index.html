@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="RPC SoundCloud : affiche ton écoute SoundCloud sur Discord avec les pochettes et la progression.">
+  <meta name="theme-color" content="#0b0b10">
+  <title>RPC SoundCloud — SoundCloud sur Discord</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>
+    :root{color-scheme:dark;--orange:#ff5500;--bg:#0b0b10;--panel:#17171e;--line:#2a2a34;--muted:#aaa9b4}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at 70% 8%,#392016 0,transparent 40%),var(--bg);color:#fafafa;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+    .wrap{width:min(1070px,calc(100% - 42px));margin:auto}
+    header{border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:15px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800}.brand svg{width:35px;height:35px}
+    .navlinks{display:flex;gap:20px;color:var(--muted);font-size:14px}
+    .hero{padding:95px 0 75px;max-width:800px}
+    .eyebrow{color:#ff9865;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
+    h1{font-size:clamp(42px,7vw,75px);line-height:1.05;letter-spacing:-.06em;margin:18px 0 22px}
+    h1 span{color:var(--orange)}
+    .intro{font-size:19px;color:#c4c3ca;max-width:690px}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}
+    .button{padding:12px 20px;border-radius:12px;font-weight:700;display:inline-block;background:var(--orange);color:#fff}
+    .button.alt{background:#25252e;border:1px solid #42424c}
+    .hint{color:var(--muted);font-size:13px}
+    section{padding:28px 0 50px}h2{font-size:29px;letter-spacing:-.04em;margin-bottom:8px}
+    .lead{color:var(--muted);margin-top:0}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:25px}
+    .card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#1e1b1d,#14141b);padding:26px}
+    .card h3{margin:7px 0;font-size:19px}.card p{color:var(--muted);font-size:14px}
+    .chip{display:inline-block;padding:3px 10px;border-radius:30px;background:#38271d;color:#ff9c64;font-size:12px}
+    .chip.dim{background:#26262c;color:#c3c2cc}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-left:20px}
+    .steps li{padding:8px}.steps strong{display:block}.steps span{color:var(--muted);font-size:14px}
+    .notice{border:1px solid #5b3b28;background:#241b19;border-radius:14px;padding:17px 21px;margin:22px 0;color:#eed2c5}
+    code{background:#25252b;padding:2px 6px;border-radius:5px;font-size:.9em}
+    footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}
+    @media(max-width:750px){.cards,.steps{grid-template-columns:1fr}.hero{padding:60px 0}.navlinks{gap:10px}}
+  </style>
+</head>
+<body>
+<header><nav class="wrap">
+  <a class="brand" href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#ff5500"/><path fill="#141414" d="M8 27h3v10H8zm5-5h3v15h-3zm5-5h3v20h-3zm5-3h3v23h-3zm5 0c9-9 18 0 15 8 8 4 6 15-3 15H28z"/></svg>RPC SoundCloud</a>
+  <div class="navlinks"><a href="#navigateurs">Navigateurs</a><a href="#installation">Installation</a><a href="https://github.com/DtkZipp/RPC-Soundcloud">GitHub</a></div>
+</nav></header>
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Discord Rich Presence · Windows</div>
+    <h1>Ta musique SoundCloud. <span>Sur Discord.</span></h1>
+    <p class="intro">Affiche automatiquement le titre, l’artiste, la pochette et la progression de ta musique SoundCloud dans ton activité Discord. Sans bot ni connexion à ton compte Discord.</p>
+    <div class="actions">
+      <a class="button" href="https://github.com/DtkZipp/RPC-Soundcloud/releases">Voir les téléchargements</a>
+      <a class="button alt" href="#installation">Comment installer ?</a>
+    </div>
+    <p class="hint">Projet indépendant, non affilié à SoundCloud ni Discord. Windows et Discord Desktop requis.</p>
+  </div>
+  <section id="navigateurs">
+    <h2>Pour ton navigateur</h2>
+    <p class="lead">Un même système, avec deux formats d’extension.</p>
+    <div class="cards">
+      <article class="card"><span class="chip">Version Firefox</span><h3>Zen & Firefox</h3><p>Extension Firefox au format XPI. La version signée par Mozilla doit être téléchargée depuis sa distribution officielle.</p><a href="https://addons.mozilla.org/developers/">Signature Mozilla ↗</a></article>
+      <article class="card"><span class="chip dim">Version Chromium</span><h3>Google Chrome</h3><p>Extension Manifest V3. Installation permanente via le Chrome Web Store après validation ; mode développeur pour les tests.</p><a href="https://chromewebstore.google.com/">Chrome Web Store ↗</a></article>
+      <article class="card"><span class="chip dim">Version Chromium</span><h3>Microsoft Edge</h3><p>La même base Manifest V3, à soumettre séparément à Edge Add-ons. Identifiant d’extension à enregistrer dans le compagnon Windows.</p><a href="https://microsoftedge.microsoft.com/addons/">Edge Add-ons ↗</a></article>
+    </div>
+  </section>
+  <section id="installation">
+    <h2>Installation en 3 étapes</h2>
+    <ol class="steps">
+      <li><strong>Installer le compagnon Windows</strong><span>Télécharge le paquet Windows depuis GitHub Releases lorsqu’il est publié, puis exécute son script d’installation.</span></li>
+      <li><strong>Ajouter l’extension</strong><span>Installe la version adaptée à ton navigateur. Chrome et Edge ont chacun leur propre identifiant.</span></li>
+      <li><strong>Écouter sur SoundCloud</strong><span>Ouvre Discord Desktop, puis lance une musique sur soundcloud.com dans ton navigateur.</span></li>
+    </ol>
+    <div class="notice"><strong>État du projet :</strong> la version Zen/Firefox est fonctionnelle. Les builds Chromium et l’installation multi-navigateurs sont en préparation et nécessitent encore des tests réels ainsi que les validations des boutiques. Les fichiers non publiés ne sont pas présentés comme des téléchargements prêts à installer.</div>
+  </section>
+  <section>
+    <h2>Respect de ta vie privée</h2>
+    <p class="lead">RPC SoundCloud lit uniquement les métadonnées de lecture SoundCloud nécessaires à l’activité (morceau, artiste, liens, images et progression). Le compagnon Windows communique avec l’application Discord installée localement. Aucun mot de passe, token Discord ou flux audio n’est nécessaire.</p>
+    <a href="https://github.com/DtkZipp/RPC-Soundcloud">Consulter le code source ↗</a>
+  </section>
+</main>
+<footer><div class="wrap">© RPC SoundCloud · Développé par DtkZipp · Projet non officiel · <a href="https://github.com/DtkZipp/RPC-Soundcloud">Code source</a></div></footer>
+</body></html>
