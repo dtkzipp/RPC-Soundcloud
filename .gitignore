@@ -6,3 +6,6 @@
 publish/
 *.log
 *.zip
+
+# ZIPs inside the public website are deliberate downloadable releases.
+!site/downloads/*.zip
