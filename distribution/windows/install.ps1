@@ -1,126 +1,78 @@
 param(
-  [string]$ChromeExtensionId = ""
+    [string]$ChromeExtensionId = ""
 )
 $ErrorActionPreference = "Stop"
 
-# This script lives next to host/ in the downloadable Windows package.
+# Native Messaging host installer for Windows 10/11, Chrome and Firefox/Zen.
+# Use this script from the extracted distribution ZIP, alongside host/.
 $sourceHost = Join-Path $PSScriptRoot "host\RpcSoundcloud.Host.exe"
-if (-not (Test-Path -LiteralPath $sourceHost)) {
-  throw "host\RpcSoundcloud.Host.exe introuvable. Utilise le paquet Windows complet."
+if (-not (Test-Path -LiteralPath $sourceHost -PathType Leaf)) {
+    throw "Fichier host\RpcSoundcloud.Host.exe introuvable : extrais le ZIP Windows complet."
 }
-if ($ChromeExtensionId -and $ChromeExtensionId -cnotmatch '^[a-p]{32}
+if ($ChromeExtensionId -and $ChromeExtensionId -cnotmatch '^[a-p]{32}$') {
+    throw "ID d'extension Chrome invalide : 32 lettres comprises entre a et p attendues."
+}
+
 $target = Join-Path $env:LOCALAPPDATA "RPC-Soundcloud"
 $hostDir = Join-Path $target "host"
-New-Item -ItemType Directory -Path $hostDir -Force | Out-Null
 $targetExe = Join-Path $hostDir "RpcSoundcloud.Host.exe"
+New-Item -ItemType Directory -Force -Path $hostDir | Out-Null
 
-# An already-installed host may be running under Zen. When its binary
-# matches the packaged one, there is no reason to replace or stop it:
-# we only need to register additional browser Native Messaging manifests.
+# Avoid replacing a running binary when it is identical to the packaged one.
 $copyRequired = $true
 if (Test-Path -LiteralPath $targetExe) {
-  $installedHash = (Get-FileHash -LiteralPath $targetExe -Algorithm SHA256).Hash
-  $packageHash = (Get-FileHash -LiteralPath $sourceHost -Algorithm SHA256).Hash
-  if ($installedHash -eq $packageHash) {
-    $copyRequired = $false
-    Write-Host "Compagnon Windows deja installe : fichier identique, copie ignoree." -ForegroundColor Cyan
-  }
+    if ((Get-FileHash -LiteralPath $targetExe -Algorithm SHA256).Hash -eq
+        (Get-FileHash -LiteralPath $sourceHost -Algorithm SHA256).Hash) {
+        $copyRequired = $false
+        Write-Host "Le compagnon Windows est deja a jour." -ForegroundColor Cyan
+    }
 }
 if ($copyRequired) {
-  $active = @(Get-Process -Name "RpcSoundcloud.Host" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Path -eq $targetExe })
-  if ($active.Count -gt 0) {
-    throw "Le programme RPC SoundCloud est utilise par un navigateur. Ferme Zen/Chrome, puis relance le script."
-  }
-  try {
-    Copy-Item -LiteralPath $sourceHost -Destination $targetExe -Force -ErrorAction Stop
-  }
-  catch {
-    throw "Impossible de mettre a jour le programme RPC SoundCloud. Ferme les navigateurs, puis relance le script. $($_.Exception.Message)"
-  }
+    $running = @(Get-Process -Name "RpcSoundcloud.Host" -ErrorAction SilentlyContinue |
+        Where-Object { $_.Path -eq $targetExe })
+    if ($running.Count -gt 0) {
+        throw "Le compagnon RPC est actif. Ferme Zen, Firefox et Chrome, puis relance l'installation."
+    }
+    try {
+        Copy-Item -LiteralPath $sourceHost -Destination $targetExe -Force -ErrorAction Stop
+    }
+    catch {
+        throw "Impossible de copier le programme Windows : $($_.Exception.Message)"
+    }
 }
 
-$nativeHostName = "com.dtkzipp.rpc_soundcloud"
-$common = @{ name=$nativeHostName; description="SoundCloud Discord Rich Presence"; path=$targetExe; type="stdio" }
-$mozilla = $common.Clone()
-$mozilla["allowed_extensions"] = @("rpc-soundcloud@dtkzipp.local")
-$mozillaPath = Join-Path $target "native-host-mozilla.json"
-[System.IO.File]::WriteAllText($mozillaPath, ($mozilla | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
-$mozillaKey = "HKCU:\Software\Mozilla\NativeMessagingHosts\$nativeHostName"
-New-Item -Path $mozillaKey -Force | Out-Null
-Set-Item -Path $mozillaKey -Value $mozillaPath
-Write-Host "Zen / Firefox : hote enregistre." -ForegroundColor Green
+$hostName = "com.dtkzipp.rpc_soundcloud"
+$common = @{
+    name = $hostName
+    description = "SoundCloud Discord Rich Presence"
+    path = $targetExe
+    type = "stdio"
+}
+$utf8 = [System.Text.UTF8Encoding]::new($false)
 
-# Chrome requires an exact, extension-specific allowed_origins entry.
+# Firefox/Zen share the same fixed extension ID.
+$firefoxManifest = $common.Clone()
+$firefoxManifest["allowed_extensions"] = @("rpc-soundcloud@dtkzipp.local")
+$firefoxPath = Join-Path $target "native-host-mozilla.json"
+[System.IO.File]::WriteAllText($firefoxPath, ($firefoxManifest | ConvertTo-Json -Depth 5), $utf8)
+$firefoxRegistry = "HKCU:\Software\Mozilla\NativeMessagingHosts\$hostName"
+New-Item -Path $firefoxRegistry -Force | Out-Null
+Set-Item -Path $firefoxRegistry -Value $firefoxPath
+Write-Host "Firefox / Zen : liaison installee." -ForegroundColor Green
+
+# Chrome's unpacked extension ID depends on the unpacked directory.
+# Only register a real 32-character ID explicitly supplied by the user.
 if ($ChromeExtensionId) {
-  $chrome = $common.Clone()
-  $chrome["allowed_origins"] = @("chrome-extension://$ChromeExtensionId/")
-  $manifestPath = Join-Path $target "native-host-chrome.json"
-  [System.IO.File]::WriteAllText($manifestPath, ($chrome | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
-  $key = "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$nativeHostName"
-  New-Item -Path $key -Force | Out-Null
-  Set-Item -Path $key -Value $manifestPath
-  Write-Host "Google Chrome : hote enregistre." -ForegroundColor Green
-} else {
-  Write-Host "Google Chrome : aucun ID fourni, inscription ignoree."
+    $chromeManifest = $common.Clone()
+    $chromeManifest["allowed_origins"] = @("chrome-extension://$ChromeExtensionId/")
+    $chromePath = Join-Path $target "native-host-chrome.json"
+    [System.IO.File]::WriteAllText($chromePath, ($chromeManifest | ConvertTo-Json -Depth 5), $utf8)
+    $chromeRegistry = "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$hostName"
+    New-Item -Path $chromeRegistry -Force | Out-Null
+    Set-Item -Path $chromeRegistry -Value $chromePath
+    Write-Host "Google Chrome : liaison installee pour $ChromeExtensionId." -ForegroundColor Green
 }
-Write-Host "Installation terminee. Ouvre Discord et SoundCloud dans ton navigateur."
-) {
-  throw "Identifiant Chrome invalide : $ChromeExtensionId (32 lettres a-p attendues)."
+else {
+    Write-Host "Google Chrome : utilise -ChromeExtensionId pour activer la liaison."
 }
-$target = Join-Path $env:LOCALAPPDATA "RPC-Soundcloud"
-$hostDir = Join-Path $target "host"
-New-Item -ItemType Directory -Path $hostDir -Force | Out-Null
-$targetExe = Join-Path $hostDir "RpcSoundcloud.Host.exe"
-
-# An already-installed host may be running under Zen. When its binary
-# matches the packaged one, there is no reason to replace or stop it:
-# we only need to register additional browser Native Messaging manifests.
-$copyRequired = $true
-if (Test-Path -LiteralPath $targetExe) {
-  $installedHash = (Get-FileHash -LiteralPath $targetExe -Algorithm SHA256).Hash
-  $packageHash = (Get-FileHash -LiteralPath $sourceHost -Algorithm SHA256).Hash
-  if ($installedHash -eq $packageHash) {
-    $copyRequired = $false
-    Write-Host "Compagnon Windows deja installe : fichier identique, copie ignoree." -ForegroundColor Cyan
-  }
-}
-if ($copyRequired) {
-  $active = @(Get-Process -Name "RpcSoundcloud.Host" -ErrorAction SilentlyContinue |
-    Where-Object { $_.Path -eq $targetExe })
-  if ($active.Count -gt 0) {
-    throw "Le programme RPC SoundCloud est utilise par un navigateur. Ferme Zen/Chrome, puis relance le script."
-  }
-  try {
-    Copy-Item -LiteralPath $sourceHost -Destination $targetExe -Force -ErrorAction Stop
-  }
-  catch {
-    throw "Impossible de mettre a jour le programme RPC SoundCloud. Ferme les navigateurs, puis relance le script. $($_.Exception.Message)"
-  }
-}
-
-$nativeHostName = "com.dtkzipp.rpc_soundcloud"
-$common = @{ name=$nativeHostName; description="SoundCloud Discord Rich Presence"; path=$targetExe; type="stdio" }
-$mozilla = $common.Clone()
-$mozilla["allowed_extensions"] = @("rpc-soundcloud@dtkzipp.local")
-$mozillaPath = Join-Path $target "native-host-mozilla.json"
-[System.IO.File]::WriteAllText($mozillaPath, ($mozilla | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
-$mozillaKey = "HKCU:\Software\Mozilla\NativeMessagingHosts\$nativeHostName"
-New-Item -Path $mozillaKey -Force | Out-Null
-Set-Item -Path $mozillaKey -Value $mozillaPath
-Write-Host "Zen / Firefox : hote enregistre." -ForegroundColor Green
-
-# Chrome requires the exact extension origin (no wildcard).
-if ($ChromeExtensionId) {
-  $chrome = $common.Clone()
-  $chrome["allowed_origins"] = @("chrome-extension://$ChromeExtensionId/")
-  $manifestPath = Join-Path $target "native-host-chrome.json"
-  [System.IO.File]::WriteAllText($manifestPath, ($chrome | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
-  $key = "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$nativeHostName"
-  New-Item -Path $key -Force | Out-Null
-  Set-Item -Path $key -Value $manifestPath
-  Write-Host "Google Chrome : hote enregistre." -ForegroundColor Green
-} else {
-  Write-Host "Google Chrome : pas d'identifiant fourni, inscription ignoree."
-}
-Write-Host "Installation terminee. Ouvre Discord et SoundCloud dans ton navigateur."
+Write-Host "Installation terminee. Ouvre Discord et SoundCloud dans ton navigateur." -ForegroundColor Green

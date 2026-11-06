@@ -3,81 +3,148 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RPC SoundCloud : affiche ton écoute SoundCloud sur Discord avec les pochettes et la progression.">
-  <meta name="theme-color" content="#0b0b10">
-  <title>RPC SoundCloud — SoundCloud sur Discord</title>
+  <meta name="description" content="RPC SoundCloud pour Discord : téléchargements directs Firefox, Zen, Chrome et compagnon Windows.">
+  <meta name="theme-color" content="#0b0c10">
+  <title>RPC SoundCloud — Téléchargements</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <style>
-    :root{color-scheme:dark;--orange:#ff5500;--bg:#0b0b10;--panel:#17171e;--line:#2a2a34;--muted:#aaa9b4}
-    *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(circle at 70% 8%,#392016 0,transparent 40%),var(--bg);color:#fafafa;font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+    :root{color-scheme:dark;--orange:#ff5500;--background:#0b0c10;--panel:#171820;--line:#30313c;--muted:#a8abb7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}
+    body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 65% -10%,#492314 0%,transparent 45%),var(--background);color:#f7f7f8}
     a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-    .wrap{width:min(1070px,calc(100% - 42px));margin:auto}
-    header{border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}
-    nav{display:flex;align-items:center;justify-content:space-between;padding:18px 0;gap:15px}
-    .brand{display:flex;align-items:center;gap:12px;font-weight:800}.brand svg{width:35px;height:35px}
-    .navlinks{display:flex;gap:20px;color:var(--muted);font-size:14px}
-    .hero{padding:95px 0 75px;max-width:800px}
-    .eyebrow{color:#ff9865;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px}
-    h1{font-size:clamp(42px,7vw,75px);line-height:1.05;letter-spacing:-.06em;margin:18px 0 22px}
-    h1 span{color:var(--orange)}
-    .intro{font-size:19px;color:#c4c3ca;max-width:690px}
-    .actions{display:flex;flex-wrap:wrap;gap:12px;margin:32px 0}
-    .button{padding:12px 20px;border-radius:12px;font-weight:700;display:inline-block;background:var(--orange);color:#fff}
-    .button.alt{background:#25252e;border:1px solid #42424c}
-    .hint{color:var(--muted);font-size:13px}
-    section{padding:28px 0 50px}h2{font-size:29px;letter-spacing:-.04em;margin-bottom:8px}
-    .lead{color:var(--muted);margin-top:0}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:25px}
-    .card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#1e1b1d,#14141b);padding:26px}
-    .card h3{margin:7px 0;font-size:19px}.card p{color:var(--muted);font-size:14px}
-    .chip{display:inline-block;padding:3px 10px;border-radius:30px;background:#38271d;color:#ff9c64;font-size:12px}
-    .chip.dim{background:#26262c;color:#c3c2cc}
-    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-left:20px}
-    .steps li{padding:8px}.steps strong{display:block}.steps span{color:var(--muted);font-size:14px}
-    .notice{border:1px solid #5b3b28;background:#241b19;border-radius:14px;padding:17px 21px;margin:22px 0;color:#eed2c5}
-    code{background:#25252b;padding:2px 6px;border-radius:5px;font-size:.9em}
-    footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--muted);font-size:13px}
-    @media(max-width:750px){.cards,.steps{grid-template-columns:1fr}.hero{padding:60px 0}.navlinks{gap:10px}}
+    .wrap{max-width:1090px;margin:auto;padding:0 23px}
+    header{border-bottom:1px solid var(--line);background:#101117aa;backdrop-filter:blur(14px)}
+    nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}.brand img{width:37px;height:37px;border-radius:10px}
+    .navlinks{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+    .hero{padding:90px 0 60px}.eyebrow{font-size:12px;text-transform:uppercase;color:#ff9b70;letter-spacing:.16em;font-weight:800}
+    h1{font-size:clamp(44px,7.2vw,78px);letter-spacing:-.065em;line-height:1.05;margin:18px 0 20px;max-width:850px}
+    h1 span{color:var(--orange)}.intro{font-size:19px;color:#bec0ca;max-width:680px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;padding:10px 18px;background:var(--orange);font-size:14px;color:white;font-weight:750;text-align:center}
+    .button.secondary{background:#292a34;border:1px solid #42434d}.button:hover{text-decoration:none;filter:brightness(1.1)}
+    .button.disabled{background:#303039;color:#9798a3;pointer-events:none;cursor:default;filter:none}
+    section{padding:28px 0 56px}h2{font-size:32px;letter-spacing:-.04em;margin:0 0 8px}
+    .lead{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
+    .card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1c1d26,#14151b);display:flex;flex-direction:column;gap:10px}
+    .card h3{font-size:21px;margin:0}.card p{font-size:14px;color:#b9b9c4;margin:0;flex:1}
+    .chip{font-size:12px;color:#ffab83;background:#3a241a;border-radius:30px;padding:3px 10px;align-self:flex-start}
+    .chip.dim{background:#292a36;color:#cccbd3}.file{font-size:12px;color:#92939e;overflow-wrap:anywhere}
+    .status{font-size:12px;color:var(--muted);min-height:22px}
+    .card .button{margin-top:2px}.notice{border:1px solid #67432a;background:#251b18;border-radius:14px;padding:16px 20px;color:#f4d4c2;margin:24px 0}
+    .guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
+    .guide{border:1px solid var(--line);border-radius:18px;padding:25px;background:#13141b}
+    .guide h3{margin:0 0 10px}.guide ol{padding-left:23px;color:#c5c4cf}.guide li{margin:12px 0}
+    code{font-size:.9em;background:#282a35;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
+    pre{background:#090a0f;border:1px solid var(--line);border-radius:12px;padding:13px;overflow-x:auto}
+    pre code{background:none;padding:0;white-space:pre-wrap}
+    .subtle{color:var(--muted);font-size:13px}.note{color:#ffbe9c;font-size:13px}
+    footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:13px}
+    @media(max-width:850px){.cards{grid-template-columns:1fr}.guides{grid-template-columns:1fr}.hero{padding:60px 0 35px}}
+    @media(max-width:530px){.navlinks{gap:9px;font-size:12px}.brand span{font-size:14px}}
   </style>
 </head>
 <body>
 <header><nav class="wrap">
-  <a class="brand" href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#ff5500"/><path fill="#141414" d="M8 27h3v10H8zm5-5h3v15h-3zm5-5h3v20h-3zm5-3h3v23h-3zm5 0c9-9 18 0 15 8 8 4 6 15-3 15H28z"/></svg>RPC SoundCloud</a>
-  <div class="navlinks"><a href="#navigateurs">Navigateurs</a><a href="#installation">Installation</a><a href="https://github.com/DtkZipp/RPC-Soundcloud">GitHub</a></div>
+  <a class="brand" href="#"><img src="./favicon.svg" alt=""><span>RPC SoundCloud</span></a>
+  <div class="navlinks"><a href="#telechargements">Téléchargements</a><a href="#installation">Installation</a></div>
 </nav></header>
 <main class="wrap">
-  <div class="hero">
-    <div class="eyebrow">Discord Rich Presence · Windows</div>
-    <h1>Ta musique SoundCloud. <span>Sur Discord.</span></h1>
-    <p class="intro">Affiche automatiquement le titre, l’artiste, la pochette et la progression de ta musique SoundCloud dans ton activité Discord. Sans bot ni connexion à ton compte Discord.</p>
-    <div class="actions">
-      <a class="button" href="https://github.com/DtkZipp/RPC-Soundcloud/releases">Voir les téléchargements</a>
-      <a class="button alt" href="#installation">Comment installer ?</a>
-    </div>
-    <p class="hint">Projet indépendant, non affilié à SoundCloud ni Discord. Windows et Discord Desktop requis.</p>
-  </div>
-  <section id="navigateurs">
-    <h2>Pour ton navigateur</h2>
-    <p class="lead">Un même système, avec deux formats d’extension.</p>
+  <section class="hero">
+    <div class="eyebrow">Discord Rich Presence · Windows · Gratuit</div>
+    <h1>Ton SoundCloud.<br><span>Ton activité Discord.</span></h1>
+    <p class="intro">Affiche le titre, l'artiste, la pochette et la progression des morceaux que tu écoutes sur SoundCloud. Pour Google Chrome, Firefox et Zen.</p>
+    <div class="actions"><a class="button" href="#telechargements">Choisir un téléchargement</a><a class="button secondary" href="#installation">Guide d'installation</a></div>
+    <p class="subtle">Extension indépendante et non officielle. Nécessite Windows x64 et Discord Desktop. Aucun token Discord demandé.</p>
+  </section>
+  <section id="telechargements">
+    <h2>Téléchargements directs</h2>
+    <p class="lead">Tu télécharges directement les fichiers déposés sur ce site. Les boutons restent désactivés tant que les fichiers ne sont pas ajoutés.</p>
     <div class="cards">
-      <article class="card"><span class="chip">Version Firefox</span><h3>Zen & Firefox</h3><p>Extension Firefox au format XPI. La version signée par Mozilla doit être téléchargée depuis sa distribution officielle.</p><a href="https://addons.mozilla.org/developers/">Signature Mozilla ↗</a></article>
-      <article class="card"><span class="chip dim">Version Chromium</span><h3>Google Chrome</h3><p>Extension Manifest V3. Installation permanente via le Chrome Web Store après validation ; mode développeur pour les tests.</p><a href="https://chromewebstore.google.com/">Chrome Web Store ↗</a></article>
+      <article class="card">
+        <span class="chip">Firefox · Zen · v0.5.6</span>
+        <h3>Extension Firefox / Zen</h3>
+        <p>Version 0.5.6 signée par Mozilla. Installation via <code>about:addons</code> → roue dentée → Installer un module depuis un fichier.</p>
+        <span class="file">rpc-soundcloud-firefox.xpi</span>
+        <a class="button disabled" data-file="rpc-soundcloud-firefox.xpi" aria-disabled="true" tabindex="-1">Fichier non disponible</a>
+        <span class="status" data-status="rpc-soundcloud-firefox.xpi" aria-live="polite">Vérification du fichier…</span>
+      </article>
+      <article class="card">
+        <span class="chip dim">Google Chrome · v0.6.0</span>
+        <h3>Extension Chrome</h3>
+        <p>Version 0.6.0. Fichier ZIP à extraire, puis à charger dans <code>chrome://extensions</code> avec le mode développeur. Aucun compte Chrome Web Store requis.</p>
+        <span class="file">rpc-soundcloud-chrome.zip</span>
+        <a class="button disabled" data-file="rpc-soundcloud-chrome.zip" aria-disabled="true" tabindex="-1">Fichier non disponible</a>
+        <span class="status" data-status="rpc-soundcloud-chrome.zip" aria-live="polite">Vérification du fichier…</span>
+      </article>
+      <article class="card">
+        <span class="chip dim">Windows x64</span>
+        <h3>Compagnon Windows</h3>
+        <p>Programme local requis pour communiquer avec Discord Desktop. À installer en plus de l'extension de ton navigateur.</p>
+        <span class="file">rpc-soundcloud-windows.zip</span>
+        <a class="button disabled" data-file="rpc-soundcloud-windows.zip" aria-disabled="true" tabindex="-1">Fichier non disponible</a>
+        <span class="status" data-status="rpc-soundcloud-windows.zip" aria-live="polite">Vérification du fichier…</span>
+      </article>
     </div>
+    <div class="notice"><strong>Pourquoi un compagnon Windows ?</strong> Une extension ne peut pas communiquer directement avec le Discord installé sur Windows. Le compagnon est un petit programme local qui reçoit les informations de SoundCloud depuis le navigateur et les envoie à Discord. Tu l’installes une seule fois, puis il se lance automatiquement. <br><br><strong>À savoir :</strong> la version Chrome téléchargée directement nécessite le mode développeur. Le ZIP Chrome ne s'installe pas comme une extension Web Store. Les extensions ne se mettent pas à jour automatiquement : il faut télécharger puis recharger les nouvelles versions.</div>
   </section>
   <section id="installation">
-    <h2>Installation en 3 étapes</h2>
-    <ol class="steps">
-      <li><strong>Installer le compagnon Windows</strong><span>Télécharge le paquet Windows depuis GitHub Releases lorsqu’il est publié, puis exécute son script d’installation.</span></li>
-      <li><strong>Ajouter l’extension</strong><span>Installe la version adaptée à Chrome ou à Firefox/Zen. Chrome a son propre identifiant d’extension.</span></li>
-      <li><strong>Écouter sur SoundCloud</strong><span>Ouvre Discord Desktop, puis lance une musique sur soundcloud.com dans ton navigateur.</span></li>
-    </ol>
-    <div class="notice"><strong>État du projet :</strong> Zen et Chrome ont été testés avec succès. Les fichiers distribuables doivent encore être validés et publiés sur Mozilla et Chrome Web Store. Les fichiers non publiés ne sont pas présentés comme des téléchargements prêts à installer.</div>
+    <h2>Comment installer ?</h2>
+    <p class="lead">Télécharge toujours les deux éléments : ton extension de navigateur et le compagnon Windows.</p>
+    <div class="guides">
+      <article class="guide">
+        <h3>Firefox / Zen</h3>
+        <ol>
+          <li>Télécharge le fichier <code>.xpi</code> signé depuis cette page.</li>
+          <li>Ouvre <code>about:addons</code> → paramètres → <strong>Installer un module depuis un fichier</strong>.</li>
+          <li>Extrais le ZIP Windows et ouvre PowerShell dans son dossier.</li>
+          <li>Exécute <code>.\install.ps1</code> (dans une session PowerShell où les scripts locaux sont autorisés).</li>
+          <li>Ouvre Discord Desktop et lance un morceau sur SoundCloud.</li>
+        </ol>
+      </article>
+      <article class="guide">
+        <h3>Google Chrome</h3>
+        <ol>
+          <li>Télécharge et <strong>extrais</strong> le ZIP Chrome dans un dossier que tu conserveras.</li>
+          <li>Ouvre <code>chrome://extensions</code> → active <strong>Mode développeur</strong> → <strong>Charger l'extension non empaquetée</strong>.</li>
+          <li>Sélectionne le dossier extrait contenant <code>manifest.json</code>, puis copie les 32 lettres de l'<strong>identifiant</strong> affiché par Chrome.</li>
+          <li>Extrais le ZIP Windows et ouvre PowerShell dans son dossier. Exécute cette commande en remplaçant l'exemple par ton identifiant :</li>
+        </ol>
+        <pre><code>.\install.ps1 -ChromeExtensionId "TON_IDENTIFIANT"</code></pre>
+        <p class="note">L'identifiant dépend de l'installation. Garde le même dossier extrait pour conserver l'extension lors des prochaines mises à jour.</p>
+        <p class="subtle">Rouvre Chrome et Discord, puis écoute SoundCloud.</p>
+      </article>
+    </div>
+    <p class="subtle">Le compagnon Windows est exécuté localement via Native Messaging lorsque l'extension en a besoin. Ne l'ouvre pas manuellement. En cas d'avertissement SmartScreen, vérifie que le fichier vient bien de la source du projet avant de décider de l'exécuter.</p>
   </section>
   <section>
-    <h2>Respect de ta vie privée</h2>
-    <p class="lead">RPC SoundCloud lit uniquement les métadonnées de lecture SoundCloud nécessaires à l’activité (morceau, artiste, liens, images et progression). Le compagnon Windows communique avec l’application Discord installée localement. Aucun mot de passe, token Discord ou flux audio n’est nécessaire.</p>
-    <a href="https://github.com/DtkZipp/RPC-Soundcloud">Consulter le code source ↗</a>
+    <h2>Confidentialité</h2>
+    <p class="lead">RPC SoundCloud utilise les informations de lecture et de profil publiques nécessaires à ton activité Discord. Le compagnon communique localement avec Discord Desktop : ni mot de passe, ni token Discord, ni transfert de l'audio.</p>
+    <p><a href="./privacy.html">Lire notre politique de confidentialité</a></p>
   </section>
 </main>
-<footer><div class="wrap">© RPC SoundCloud · Développé par DtkZipp · Projet non officiel · <a href="./privacy.html">Confidentialité</a> · <a href="https://github.com/DtkZipp/RPC-Soundcloud">Code source</a></div></footer>
-</body></html>
+<footer><div class="wrap">© RPC SoundCloud · DtkZipp · Non affilié à SoundCloud ni Discord · <a href="./privacy.html">Confidentialité</a></div></footer>
+<script>
+  // Static hosting only: upload a file in downloads/ and its download button
+  // activates automatically. Do not show fake downloads when an asset is absent.
+  for (const button of document.querySelectorAll("[data-file]")) {
+    const filename = button.dataset.file;
+    const path = "./downloads/" + filename;
+    const status = document.querySelector('[data-status="' + filename + '"]');
+    fetch(path, {method:"HEAD", cache:"no-store"}).then(response => {
+      if (!response.ok) throw new Error("Fichier absent");
+      button.href = path;
+      button.setAttribute("download", filename);
+      button.removeAttribute("aria-disabled");
+      button.removeAttribute("tabindex");
+      button.classList.remove("disabled");
+      button.textContent = "Télécharger";
+      status.textContent = "Disponible";
+    }).catch(() => {
+      button.textContent = "Bientôt disponible";
+      status.textContent = "Fichier pas encore ajouté sur le site";
+    });
+  }
+</script>
+</body>
+</html>
