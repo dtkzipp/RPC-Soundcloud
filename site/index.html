@@ -3,148 +3,223 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="RPC SoundCloud pour Discord : téléchargements directs Firefox, Zen, Chrome et compagnon Windows.">
-  <meta name="theme-color" content="#0b0c10">
-  <title>RPC SoundCloud — Téléchargements</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0d0e11">
+  <meta name="description" content="RPC SoundCloud : affiche ton écoute SoundCloud dans ton activité Discord. Extensions Chrome, Zen et Firefox pour Windows.">
+  <title>RPC SoundCloud — SoundCloud sur Discord</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <style>
-    :root{color-scheme:dark;--orange:#ff5500;--background:#0b0c10;--panel:#171820;--line:#30313c;--muted:#a8abb7}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}
-    body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 65% -10%,#492314 0%,transparent 45%),var(--background);color:#f7f7f8}
-    a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-    .wrap{max-width:1090px;margin:auto;padding:0 23px}
-    header{border-bottom:1px solid var(--line);background:#101117aa;backdrop-filter:blur(14px)}
-    nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-    .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em}.brand img{width:37px;height:37px;border-radius:10px}
-    .navlinks{display:flex;gap:22px;font-size:14px;color:var(--muted)}
-    .hero{padding:90px 0 60px}.eyebrow{font-size:12px;text-transform:uppercase;color:#ff9b70;letter-spacing:.16em;font-weight:800}
-    h1{font-size:clamp(44px,7.2vw,78px);letter-spacing:-.065em;line-height:1.05;margin:18px 0 20px;max-width:850px}
-    h1 span{color:var(--orange)}.intro{font-size:19px;color:#bec0ca;max-width:680px}
-    .actions{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0}
-    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;border-radius:12px;padding:10px 18px;background:var(--orange);font-size:14px;color:white;font-weight:750;text-align:center}
-    .button.secondary{background:#292a34;border:1px solid #42434d}.button:hover{text-decoration:none;filter:brightness(1.1)}
-    .button.disabled{background:#303039;color:#9798a3;pointer-events:none;cursor:default;filter:none}
-    section{padding:28px 0 56px}h2{font-size:32px;letter-spacing:-.04em;margin:0 0 8px}
-    .lead{color:var(--muted);margin:0}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}
-    .card{padding:24px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,#1c1d26,#14151b);display:flex;flex-direction:column;gap:10px}
-    .card h3{font-size:21px;margin:0}.card p{font-size:14px;color:#b9b9c4;margin:0;flex:1}
-    .chip{font-size:12px;color:#ffab83;background:#3a241a;border-radius:30px;padding:3px 10px;align-self:flex-start}
-    .chip.dim{background:#292a36;color:#cccbd3}.file{font-size:12px;color:#92939e;overflow-wrap:anywhere}
-    .status{font-size:12px;color:var(--muted);min-height:22px}
-    .card .button{margin-top:2px}.notice{border:1px solid #67432a;background:#251b18;border-radius:14px;padding:16px 20px;color:#f4d4c2;margin:24px 0}
-    .guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:24px}
-    .guide{border:1px solid var(--line);border-radius:18px;padding:25px;background:#13141b}
-    .guide h3{margin:0 0 10px}.guide ol{padding-left:23px;color:#c5c4cf}.guide li{margin:12px 0}
-    code{font-size:.9em;background:#282a35;border-radius:6px;padding:2px 6px;overflow-wrap:anywhere}
-    pre{background:#090a0f;border:1px solid var(--line);border-radius:12px;padding:13px;overflow-x:auto}
-    pre code{background:none;padding:0;white-space:pre-wrap}
-    .subtle{color:var(--muted);font-size:13px}.note{color:#ffbe9c;font-size:13px}
-    footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--muted);font-size:13px}
-    @media(max-width:850px){.cards{grid-template-columns:1fr}.guides{grid-template-columns:1fr}.hero{padding:60px 0 35px}}
-    @media(max-width:530px){.navlinks{gap:9px;font-size:12px}.brand span{font-size:14px}}
+    :root {
+      color-scheme: dark;
+      --bg: #0d0e11;
+      --surface: #16171c;
+      --surface-hover: #1c1d23;
+      --border: #2b2c33;
+      --text: #f5f5f7;
+      --muted: #92949e;
+      --accent: #ff641b;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse 60% 440px at 50% -140px, #42201466, transparent), var(--bg);
+      color: var(--text);
+      font: 15px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    .container { width: min(1080px, calc(100% - 48px)); margin: auto; }
+    .topbar { height: 72px; border-bottom: 1px solid #ffffff0d; }
+    .topbar .container { height: 100%; display: flex; align-items: center; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 750; font-size: 16px; letter-spacing: -.03em; user-select: none; cursor: default; }
+    .brand img { width: 38px; height: 38px; }
+    main { padding-bottom: 72px; }
+
+    .hero { text-align: center; padding: 100px 0 76px; }
+    .eyebrow { color: #ff9a69; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; font-weight: 750; }
+    h1 { font-size: clamp(41px, 6.1vw, 67px); font-weight: 770; line-height: 1.12; letter-spacing: -.055em; margin: 18px auto 16px; }
+    h1 span { color: var(--accent); }
+    .intro { color: #b8bac3; font-size: 17px; max-width: 570px; margin: 0 auto; }
+    .primary-link { display: inline-flex; align-items: center; justify-content: center; padding: 12px 22px; margin-top: 29px; background: var(--accent); color: white; border-radius: 11px; font-size: 14px; font-weight: 750; text-decoration: none; transition: background .18s, transform .18s; }
+    .primary-link:hover { background: #ff7a3c; transform: translateY(-1px); }
+
+    .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 21px; }
+    h2 { margin: 0; font-size: 25px; font-weight: 740; letter-spacing: -.035em; }
+    .muted { color: var(--muted); }
+    .section-caption { margin: 0; color: var(--muted); font-size: 13px; }
+    .downloads { scroll-margin-top: 30px; }
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+    .card { min-width: 0; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); padding: 24px; display: flex; flex-direction: column; min-height: 258px; }
+    .card:hover { border-color: #484953; background: var(--surface-hover); }
+    .card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 23px; }
+    .app-icon { width: 42px; height: 42px; border: 1px solid #ffffff12; background: #26272e; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; }
+    .app-icon svg { width: 23px; height: 23px; }
+    .version { font-size: 12px; color: #aaaab5; background: #25262d; border: 1px solid #34343d; padding: 3px 9px; border-radius: 8px; }
+    .card h3 { margin: 0; font-size: 19px; font-weight: 730; letter-spacing: -.03em; }
+    .card p { color: #a3a5af; font-size: 13px; margin: 5px 0 26px; }
+    .download-button { display: block; margin-top: auto; padding: 12px 14px; text-align: center; text-decoration: none; color: white; background: #303138; border: 1px solid #45464e; border-radius: 10px; font-size: 13px; font-weight: 730; transition: background .18s; }
+    .download-button:hover { background: #42434d; }
+    .download-button.disabled { background: #24252b; border-color: #2f3038; color: #8e909a; pointer-events: none; }
+    .availability { display: block; text-align: center; min-height: 19px; margin-top: 9px; font-size: 11px; color: #858791; }
+
+    .install { scroll-margin-top: 35px; margin-top: 75px; }
+    .install-lead { font-size: 13px; color: var(--muted); margin: 5px 0 21px; }
+    .guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 15px; }
+    .guide { background: #131419; border: 1px solid var(--border); padding: 24px 26px; border-radius: 17px; }
+    .guide h3 { font-size: 16px; margin: 0 0 12px; font-weight: 720; }
+    .guide ol { color: #b2b4bd; margin: 0; padding-left: 21px; font-size: 13px; }
+    .guide li { padding-left: 4px; margin: 10px 0; }
+    .guide li::marker { color: #ff8750; font-weight: 700; }
+    code { background: #25262d; color: #dedfe7; padding: 2px 5px; border-radius: 5px; overflow-wrap: anywhere; font-size: .93em; }
+    .command { background: #0c0d11; border: 1px solid #35363d; border-radius: 9px; padding: 11px 12px; margin-top: 15px; overflow-x: auto; }
+    .command code { background: none; padding: 0; font-size: 12px; white-space: nowrap; }
+    .help { margin: 22px 0 0; color: #9ea0aa; font-size: 13px; }
+
+    footer { border-top: 1px solid #ffffff12; padding: 26px 0 34px; color: #797b86; font-size: 12px; }
+    .footer-content { display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    footer a { color: #a8a9b2; text-decoration: none; }
+    footer a:hover { color: #fff; text-decoration: underline; }
+
+    @media (max-width: 850px) {
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 210px; }
+      .card-head { margin-bottom: 14px; }
+      .hero { padding: 75px 0 60px; }
+    }
+    @media (max-width: 660px) {
+      .guide-grid { grid-template-columns: 1fr; }
+      .container { width: min(100% - 32px, 1080px); }
+      .section-heading { display: block; }
+      .section-caption { margin-top: 3px; }
+      .footer-content { flex-wrap: wrap; }
+      .hero { padding: 66px 0 53px; }
+      .intro { font-size: 15px; }
+    }
   </style>
 </head>
 <body>
-<header><nav class="wrap">
-  <a class="brand" href="#"><img src="./favicon.svg" alt=""><span>RPC SoundCloud</span></a>
-  <div class="navlinks"><a href="#telechargements">Téléchargements</a><a href="#installation">Installation</a></div>
-</nav></header>
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">Discord Rich Presence · Windows · Gratuit</div>
-    <h1>Ton SoundCloud.<br><span>Ton activité Discord.</span></h1>
-    <p class="intro">Affiche le titre, l'artiste, la pochette et la progression des morceaux que tu écoutes sur SoundCloud. Pour Google Chrome, Firefox et Zen.</p>
-    <div class="actions"><a class="button" href="#telechargements">Choisir un téléchargement</a><a class="button secondary" href="#installation">Guide d'installation</a></div>
-    <p class="subtle">Extension indépendante et non officielle. Nécessite Windows x64 et Discord Desktop. Aucun token Discord demandé.</p>
-  </section>
-  <section id="telechargements">
-    <h2>Téléchargements directs</h2>
-    <p class="lead">Tu télécharges directement les fichiers déposés sur ce site. Les boutons Chrome et Zen s'activent quand leurs fichiers sont publiés. Le compagnon Windows est hébergé séparément sur Cloudflare R2.</p>
-    <div class="cards">
-      <article class="card">
-        <span class="chip">Firefox · Zen · v0.5.6</span>
-        <h3>Extension Firefox / Zen</h3>
-        <p>Version 0.5.6 signée par Mozilla. Installation via <code>about:addons</code> → roue dentée → Installer un module depuis un fichier.</p>
-        <span class="file">rpc-soundcloud-firefox.xpi</span>
-        <a class="button disabled" data-file="rpc-soundcloud-firefox.xpi" aria-disabled="true" tabindex="-1">Fichier non disponible</a>
-        <span class="status" data-status="rpc-soundcloud-firefox.xpi" aria-live="polite">Vérification du fichier…</span>
-      </article>
-      <article class="card">
-        <span class="chip dim">Google Chrome · v0.6.0</span>
-        <h3>Extension Chrome</h3>
-        <p>Version 0.6.0. Fichier ZIP à extraire, puis à charger dans <code>chrome://extensions</code> avec le mode développeur. Aucun compte Chrome Web Store requis.</p>
-        <span class="file">rpc-soundcloud-chrome.zip</span>
-        <a class="button disabled" data-file="rpc-soundcloud-chrome.zip" aria-disabled="true" tabindex="-1">Fichier non disponible</a>
-        <span class="status" data-status="rpc-soundcloud-chrome.zip" aria-live="polite">Vérification du fichier…</span>
-      </article>
-      <article class="card">
-        <span class="chip dim">Windows x64</span>
-        <h3>Compagnon Windows</h3>
-        <p>Programme local requis pour communiquer avec Discord Desktop. À installer en plus de l'extension de ton navigateur.</p>
-        <span class="file">rpc-soundcloud-windows.zip</span>
-        <a class="button" href="https://pub-7935a2d3a6604575b2b469d72f35c4fa.r2.dev/rpc-soundcloud-windows.zip" rel="noopener noreferrer">Télécharger Windows</a>
-        <span class="status">Hébergé sur Cloudflare R2 · Vérifie le téléchargement</span>
-      </article>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand">
+        <img src="./favicon.svg" alt="" width="38" height="38">
+        <span>RPC SoundCloud</span>
+      </div>
     </div>
-    <div class="notice"><strong>Pourquoi un compagnon Windows ?</strong> Une extension ne peut pas communiquer directement avec le Discord installé sur Windows. Le compagnon est un petit programme local qui reçoit les informations de SoundCloud depuis le navigateur et les envoie à Discord. Tu l’installes une seule fois, puis il se lance automatiquement. <br><br><strong>À savoir :</strong> la version Chrome téléchargée directement nécessite le mode développeur. Le ZIP Chrome ne s'installe pas comme une extension Web Store. Les extensions ne se mettent pas à jour automatiquement : il faut télécharger puis recharger les nouvelles versions.</div>
-  </section>
-  <section id="installation">
-    <h2>Comment installer ?</h2>
-    <p class="lead">Télécharge toujours les deux éléments : ton extension de navigateur et le compagnon Windows.</p>
-    <div class="guides">
-      <article class="guide">
-        <h3>Firefox / Zen</h3>
-        <ol>
-          <li>Télécharge le fichier <code>.xpi</code> signé depuis cette page.</li>
-          <li>Ouvre <code>about:addons</code> → paramètres → <strong>Installer un module depuis un fichier</strong>.</li>
-          <li>Extrais le ZIP Windows et ouvre PowerShell dans son dossier.</li>
-          <li>Exécute <code>.\install.ps1</code> (dans une session PowerShell où les scripts locaux sont autorisés).</li>
-          <li>Ouvre Discord Desktop et lance un morceau sur SoundCloud.</li>
-        </ol>
-      </article>
-      <article class="guide">
-        <h3>Google Chrome</h3>
-        <ol>
-          <li>Télécharge et <strong>extrais</strong> le ZIP Chrome dans un dossier que tu conserveras.</li>
-          <li>Ouvre <code>chrome://extensions</code> → active <strong>Mode développeur</strong> → <strong>Charger l'extension non empaquetée</strong>.</li>
-          <li>Sélectionne le dossier extrait contenant <code>manifest.json</code>, puis copie les 32 lettres de l'<strong>identifiant</strong> affiché par Chrome.</li>
-          <li>Extrais le ZIP Windows et ouvre PowerShell dans son dossier. Exécute cette commande en remplaçant l'exemple par ton identifiant :</li>
-        </ol>
-        <pre><code>.\install.ps1 -ChromeExtensionId "TON_IDENTIFIANT"</code></pre>
-        <p class="note">L'identifiant dépend de l'installation. Garde le même dossier extrait pour conserver l'extension lors des prochaines mises à jour.</p>
-        <p class="subtle">Rouvre Chrome et Discord, puis écoute SoundCloud.</p>
-      </article>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">SoundCloud × Discord</div>
+      <h1>Ta musique. <span>Ton statut.</span></h1>
+      <p class="intro">Affiche automatiquement ton écoute SoundCloud sur Discord, avec la pochette et la progression en temps réel.</p>
+      <a class="primary-link" href="#telechargements">Télécharger RPC SoundCloud</a>
+    </section>
+
+    <section class="downloads" id="telechargements">
+      <div class="section-heading">
+        <h2>Téléchargements</h2>
+        <p class="section-caption">Windows 64 bits · Discord Desktop requis</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card-head">
+            <span class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffb275" stroke-width="1.7"><path d="M5 4h14v16H5z"/><path d="m9 8 6 4-6 4z" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="version">v0.5.6</span>
+          </div>
+          <h3>Firefox / Zen</h3>
+          <p>Extension signée par Mozilla · fichier XPI</p>
+          <a class="download-button disabled" data-file="rpc-soundcloud-firefox.xpi" aria-disabled="true" tabindex="-1">Indisponible</a>
+          <span class="availability" data-status="rpc-soundcloud-firefox.xpi" aria-live="polite">Vérification…</span>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#ffb275" stroke-width="1.7"/><circle cx="12" cy="12" r="3" stroke="#ffb275" stroke-width="1.7"/><path d="M12 3h6M4.2 7.5l3.2 5.2M15.1 20.4l3.4-5.6" stroke="#ffb275" stroke-width="1.7" stroke-linecap="round"/></svg>
+            </span>
+            <span class="version">v0.6.0</span>
+          </div>
+          <h3>Google Chrome</h3>
+          <p>Extension ZIP · installation manuelle</p>
+          <a class="download-button disabled" data-file="rpc-soundcloud-chrome.zip" aria-disabled="true" tabindex="-1">Indisponible</a>
+          <span class="availability" data-status="rpc-soundcloud-chrome.zip" aria-live="polite">Vérification…</span>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <span class="app-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#ffb275" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h4l2 3h4"/></svg>
+            </span>
+            <span class="version">Windows</span>
+          </div>
+          <h3>Compagnon Windows</h3>
+          <p>Liaison automatique entre ton navigateur et Discord</p>
+          <a class="download-button" href="https://pub-7935a2d3a6604575b2b469d72f35c4fa.r2.dev/rpc-soundcloud-windows.zip" rel="noopener noreferrer">Télécharger · ZIP</a>
+          <span class="availability">À installer une seule fois</span>
+        </article>
+      </div>
+      <p class="help">Installe l'extension de ton navigateur <strong>et</strong> le compagnon Windows. Le compagnon démarre ensuite automatiquement.</p>
+    </section>
+
+    <section class="install" id="installation">
+      <h2>Installation</h2>
+      <p class="install-lead">Choisis ton navigateur et suis les étapes.</p>
+      <div class="guide-grid">
+        <article class="guide">
+          <h3>Firefox / Zen</h3>
+          <ol>
+            <li>Ouvre <code>about:addons</code> et installe le fichier XPI avec la roue dentée.</li>
+            <li>Extrais le ZIP Windows, puis ouvre PowerShell dans ce dossier.</li>
+            <li>Exécute <code>.\install.ps1</code>.</li>
+            <li>Ouvre Discord et écoute SoundCloud.</li>
+          </ol>
+        </article>
+        <article class="guide">
+          <h3>Google Chrome</h3>
+          <ol>
+            <li>Extrais le ZIP Chrome et garde son dossier sur ton PC.</li>
+            <li>Dans <code>chrome://extensions</code>, active le mode développeur puis charge le dossier extrait.</li>
+            <li>Copie l'identifiant de l'extension affiché par Chrome.</li>
+            <li>Extrais le ZIP Windows, ouvre PowerShell dans ce dossier et exécute :</li>
+          </ol>
+          <div class="command"><code>.\install.ps1 -ChromeExtensionId "TON_IDENTIFIANT"</code></div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-content">
+      <span>© 2026 RPC SoundCloud · DtkZipp</span>
+      <span>Projet indépendant · <a href="./privacy.html">Confidentialité</a></span>
     </div>
-    <p class="subtle">Le compagnon Windows est exécuté localement via Native Messaging lorsque l'extension en a besoin. Ne l'ouvre pas manuellement. En cas d'avertissement SmartScreen, vérifie que le fichier vient bien de la source du projet avant de décider de l'exécuter.</p>
-  </section>
-  <section>
-    <h2>Confidentialité</h2>
-    <p class="lead">RPC SoundCloud utilise les informations de lecture et de profil publiques nécessaires à ton activité Discord. Le compagnon communique localement avec Discord Desktop : ni mot de passe, ni token Discord, ni transfert de l'audio.</p>
-    <p><a href="./privacy.html">Lire notre politique de confidentialité</a></p>
-  </section>
-</main>
-<footer><div class="wrap">© RPC SoundCloud · DtkZipp · Non affilié à SoundCloud ni Discord · <a href="./privacy.html">Confidentialité</a></div></footer>
-<script>
-  // Static hosting only: upload a file in downloads/ and its download button
-  // activates automatically. Do not show fake downloads when an asset is absent.
-  for (const button of document.querySelectorAll("[data-file]")) {
-    const filename = button.dataset.file;
-    const path = "./downloads/" + filename;
-    const status = document.querySelector('[data-status="' + filename + '"]');
-    fetch(path, {method:"HEAD", cache:"no-store"}).then(response => {
-      if (!response.ok) throw new Error("Fichier absent");
-      button.href = path;
-      button.setAttribute("download", filename);
-      button.removeAttribute("aria-disabled");
-      button.removeAttribute("tabindex");
-      button.classList.remove("disabled");
-      button.textContent = "Télécharger";
-      status.textContent = "Disponible";
-    }).catch(() => {
-      button.textContent = "Bientôt disponible";
-      status.textContent = "Fichier pas encore ajouté sur le site";
-    });
-  }
-</script>
+  </footer>
+
+  <script>
+    // Never offer a broken download: activate only when the file exists.
+    for (const button of document.querySelectorAll("[data-file]")) {
+      const filename = button.dataset.file;
+      const path = "./downloads/" + filename;
+      const status = document.querySelector('[data-status="' + filename + '"]');
+      fetch(path, {method:"HEAD", cache:"no-store"}).then(response => {
+        if (!response.ok) throw new Error("File not found");
+        button.href = path;
+        button.setAttribute("download", filename);
+        button.removeAttribute("aria-disabled");
+        button.removeAttribute("tabindex");
+        button.classList.remove("disabled");
+        button.textContent = "Télécharger · ZIP".replace("ZIP", filename.endsWith(".xpi") ? "XPI" : "ZIP");
+        status.textContent = "Disponible";
+      }).catch(() => {
+        button.textContent = "Indisponible";
+        status.textContent = "Fichier pas encore publié";
+      });
+    }
+  </script>
 </body>
 </html>
