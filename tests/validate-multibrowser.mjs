@@ -10,6 +10,8 @@ const player = read("extension-zen/soundcloud.js");
 const chromiumBuild = read("scripts/package-chromium.ps1");
 const nativeInstaller = read("distribution/windows/install.ps1");
 const site = read("site/index.html");
+const sitePackager = read("scripts/prepare-site.ps1");
+const websiteReadme = read("site/downloads/README.md");
 
 assert.equal(firefox.version, chromium.version);
 assert.equal(firefox.manifest_version, 2);
@@ -33,7 +35,17 @@ assert.match(nativeInstaller, /Google\\Chrome/);
 assert.doesNotMatch(nativeInstaller, /Microsoft\\Edge|EdgeExtensionId/);
 assert.match(nativeInstaller, /'\^\[a-p\]\{32\}\$'/);
 assert.match(site, /id="installation"/);
-assert.match(site, /id="navigateurs"/);
+assert.match(site, /id="telechargements"/);
+assert.match(site, /rpc-soundcloud-chrome\.zip/);
+assert.match(site, /rpc-soundcloud-firefox\.xpi/);
+assert.match(site, /rpc-soundcloud-windows\.zip/);
+assert.match(site, /method:"HEAD"/);
+assert.doesNotMatch(site, /Chrome Web Store|Microsoft Edge/);
+assert.match(sitePackager, /SignedFirefoxXpi/);
+assert.match(sitePackager, /site\\downloads/);
+assert.match(websiteReadme, /25 MiB/);
+assert.doesNotMatch(nativeInstaller, /ChromeExtensionId -and ChromeExtensionId/);
+assert.equal((nativeInstaller.match(/\$nativeHostName =/g) || []).length, 0);
 assert.match(site, /github\.com\/DtkZipp\/RPC-Soundcloud\/releases/);
 
 console.log("PASS: multi-browser manifests, shared scripts, host registration, website.");
