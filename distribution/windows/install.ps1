@@ -110,23 +110,17 @@ New-Item -Path $mozillaKey -Force | Out-Null
 Set-Item -Path $mozillaKey -Value $mozillaPath
 Write-Host "Zen / Firefox : hote enregistre." -ForegroundColor Green
 
-# Chrome and Edge require extension-specific, exact allowed_origins, not wildcards.
-$settings = @(
-  @{ id=$ChromeExtensionId; folder="Google\Chrome"; filename="native-host-chrome.json"; browser="Chrome" },
-  @{ id=$EdgeExtensionId; folder="Microsoft\Edge"; filename="native-host-edge.json"; browser="Edge" }
-)
-foreach ($setting in $settings) {
-  if (-not $setting.id) {
-    Write-Host "$($setting.browser) : pas d'ID fourni, inscription ignoree."
-    continue
-  }
-  $chromium = $common.Clone()
-  $chromium["allowed_origins"] = @("chrome-extension://$($setting.id)/")
-  $manifestPath = Join-Path $target $setting.filename
-  [System.IO.File]::WriteAllText($manifestPath, ($chromium | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
-  $key = "HKCU:\Software\$($setting.folder)\NativeMessagingHosts\$nativeHostName"
+# Chrome requires the exact extension origin (no wildcard).
+if ($ChromeExtensionId) {
+  $chrome = $common.Clone()
+  $chrome["allowed_origins"] = @("chrome-extension://$ChromeExtensionId/")
+  $manifestPath = Join-Path $target "native-host-chrome.json"
+  [System.IO.File]::WriteAllText($manifestPath, ($chrome | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
+  $key = "HKCU:\Software\Google\Chrome\NativeMessagingHosts\$nativeHostName"
   New-Item -Path $key -Force | Out-Null
   Set-Item -Path $key -Value $manifestPath
-  Write-Host "$($setting.browser) : hote enregistre." -ForegroundColor Green
+  Write-Host "Google Chrome : hote enregistre." -ForegroundColor Green
+} else {
+  Write-Host "Google Chrome : pas d'identifiant fourni, inscription ignoree."
 }
 Write-Host "Installation terminee. Ouvre Discord et SoundCloud dans ton navigateur."
