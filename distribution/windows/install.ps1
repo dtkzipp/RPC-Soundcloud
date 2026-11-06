@@ -30,7 +30,7 @@ $common = @{ name=$nativeHostName; description="SoundCloud Discord Rich Presence
 $mozilla = $common.Clone()
 $mozilla["allowed_extensions"] = @("rpc-soundcloud@dtkzipp.local")
 $mozillaPath = Join-Path $target "native-host-mozilla.json"
-$mozilla | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $mozillaPath -Encoding UTF8
+[System.IO.File]::WriteAllText($mozillaPath, ($mozilla | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
 $mozillaKey = "HKCU:\Software\Mozilla\NativeMessagingHosts\$nativeHostName"
 New-Item -Path $mozillaKey -Force | Out-Null
 Set-Item -Path $mozillaKey -Value $mozillaPath
@@ -49,7 +49,7 @@ foreach ($setting in $settings) {
   $chromium = $common.Clone()
   $chromium["allowed_origins"] = @("chrome-extension://$($setting.id)/")
   $manifestPath = Join-Path $target $setting.filename
-  $chromium | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath $manifestPath -Encoding UTF8
+  [System.IO.File]::WriteAllText($manifestPath, ($chromium | ConvertTo-Json -Depth 5), [System.Text.UTF8Encoding]::new($false))
   $key = "HKCU:\Software\$($setting.folder)\NativeMessagingHosts\$nativeHostName"
   New-Item -Path $key -Force | Out-Null
   Set-Item -Path $key -Value $manifestPath
