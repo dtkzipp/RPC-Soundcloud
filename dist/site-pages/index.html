@@ -53,7 +53,7 @@
     .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
     .card { min-width: 0; border: 1px solid var(--border); border-radius: 17px; background: var(--surface); padding: 24px; display: flex; flex-direction: column; min-height: 258px; }
     .card:hover { border-color: #484953; background: var(--surface-hover); }
-    .card-head { display: flex; justify-content: flex-end; align-items: center; margin-bottom: 23px; }
+    .card-title { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 7px; }
     .version { font-size: 12px; color: #aaaab5; background: #25262d; border: 1px solid #34343d; padding: 3px 9px; border-radius: 8px; }
     .card h3 { margin: 0; font-size: 19px; font-weight: 730; letter-spacing: -.03em; }
     .card p { color: #a3a5af; font-size: 13px; margin: 5px 0 26px; }
@@ -83,7 +83,7 @@
     @media (max-width: 850px) {
       .cards { grid-template-columns: 1fr; }
       .card { min-height: 210px; }
-      .card-head { margin-bottom: 14px; }
+      .card-title { margin-bottom: 7px; }
       .hero { padding: 75px 0 60px; }
     }
     @media (max-width: 660px) {
@@ -123,30 +123,21 @@
 
       <div class="cards">
         <article class="card">
-          <div class="card-head">
-            <span class="version">v0.5.6</span>
-          </div>
-          <h3>Firefox / Zen</h3>
+          <div class="card-title"><h3>Firefox / Zen</h3><span class="version">v0.5.6</span></div>
           <p>Extension signée par Mozilla · fichier XPI</p>
           <a class="download-button disabled" data-file="rpc-soundcloud-firefox.xpi" aria-disabled="true" tabindex="-1">Indisponible</a>
           <span class="availability" data-status="rpc-soundcloud-firefox.xpi" aria-live="polite">Vérification…</span>
         </article>
 
         <article class="card">
-          <div class="card-head">
-            <span class="version">v0.6.0</span>
-          </div>
-          <h3>Google Chrome</h3>
+          <div class="card-title"><h3>Google Chrome</h3><span class="version">v0.6.0</span></div>
           <p>Extension ZIP · installation manuelle</p>
           <a class="download-button disabled" data-file="rpc-soundcloud-chrome.zip" aria-disabled="true" tabindex="-1">Indisponible</a>
           <span class="availability" data-status="rpc-soundcloud-chrome.zip" aria-live="polite">Vérification…</span>
         </article>
 
         <article class="card">
-          <div class="card-head">
-            <span class="version">Windows</span>
-          </div>
-          <h3>Compagnon Windows</h3>
+          <div class="card-title"><h3>Compagnon Windows</h3><span class="version">Windows</span></div>
           <p>Liaison automatique entre ton navigateur et Discord</p>
           <a class="download-button" href="https://pub-7935a2d3a6604575b2b469d72f35c4fa.r2.dev/rpc-soundcloud-windows.zip" rel="noopener noreferrer">Télécharger · ZIP</a>
           <span class="availability">À installer une seule fois</span>
