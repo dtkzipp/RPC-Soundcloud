@@ -53,26 +53,26 @@
   <section class="hero">
     <div class="eyebrow">Discord Rich Presence · Windows · Gratuit</div>
     <h1>Ton SoundCloud.<br><span>Ton activité Discord.</span></h1>
-    <p class="intro">Affiche le titre, l'artiste, la pochette et la progression des morceaux que tu écoutes sur SoundCloud. Pour Chrome, Firefox et Zen.</p>
-    <div class="actions"><a class="button" href="#telechargements">Télécharger RPC SoundCloud</a><a class="button secondary" href="#installation">Guide d'installation</a></div>
-    <p class="subtle">Extension indépendante et non officielle. Nécessite Windows x64 et Discord Desktop. Aucune connexion Discord supplémentaire ni token demandé.</p>
+    <p class="intro">Affiche le titre, l'artiste, la pochette et la progression des morceaux que tu écoutes sur SoundCloud. Pour Google Chrome, Firefox et Zen.</p>
+    <div class="actions"><a class="button" href="#telechargements">Choisir un téléchargement</a><a class="button secondary" href="#installation">Guide d'installation</a></div>
+    <p class="subtle">Extension indépendante et non officielle. Nécessite Windows x64 et Discord Desktop. Aucun token Discord demandé.</p>
   </section>
   <section id="telechargements">
     <h2>Téléchargements directs</h2>
-    <p class="lead">Les fichiers sont hébergés ici, sur ce site. Les boutons s'activent automatiquement dès que les fichiers correspondants sont ajoutés.</p>
+    <p class="lead">Tu télécharges directement les fichiers déposés sur ce site. Les boutons restent désactivés tant que les fichiers ne sont pas ajoutés.</p>
     <div class="cards">
       <article class="card">
-        <span class="chip">Firefox · Zen</span>
+        <span class="chip">Firefox · Zen · v0.5.6</span>
         <h3>Extension Firefox / Zen</h3>
-        <p>Fichier XPI signé par Mozilla. Installation via <code>about:addons</code> → roue dentée → Installer un module depuis un fichier.</p>
+        <p>Version 0.5.6 signée par Mozilla. Installation via <code>about:addons</code> → roue dentée → Installer un module depuis un fichier.</p>
         <span class="file">rpc-soundcloud-firefox.xpi</span>
         <a class="button disabled" data-file="rpc-soundcloud-firefox.xpi" aria-disabled="true" tabindex="-1">Fichier non disponible</a>
         <span class="status" data-status="rpc-soundcloud-firefox.xpi" aria-live="polite">Vérification du fichier…</span>
       </article>
       <article class="card">
-        <span class="chip dim">Google Chrome</span>
+        <span class="chip dim">Google Chrome · v0.6.0</span>
         <h3>Extension Chrome</h3>
-        <p>Fichier ZIP à extraire, puis à charger dans <code>chrome://extensions</code> avec le mode développeur. Aucun compte Chrome Web Store requis.</p>
+        <p>Version 0.6.0. Fichier ZIP à extraire, puis à charger dans <code>chrome://extensions</code> avec le mode développeur. Aucun compte Chrome Web Store requis.</p>
         <span class="file">rpc-soundcloud-chrome.zip</span>
         <a class="button disabled" data-file="rpc-soundcloud-chrome.zip" aria-disabled="true" tabindex="-1">Fichier non disponible</a>
         <span class="status" data-status="rpc-soundcloud-chrome.zip" aria-live="polite">Vérification du fichier…</span>
@@ -86,7 +86,7 @@
         <span class="status" data-status="rpc-soundcloud-windows.zip" aria-live="polite">Vérification du fichier…</span>
       </article>
     </div>
-    <div class="notice"><strong>À savoir :</strong> la version Chrome téléchargée directement nécessite le mode développeur. Le ZIP Chrome ne s'installe pas comme une extension Web Store. Les extensions ne se mettent pas à jour automatiquement : il faut télécharger puis recharger les nouvelles versions.</div>
+    <div class="notice"><strong>Pourquoi un compagnon Windows ?</strong> Une extension ne peut pas communiquer directement avec le Discord installé sur Windows. Le compagnon est un petit programme local qui reçoit les informations de SoundCloud depuis le navigateur et les envoie à Discord. Tu l’installes une seule fois, puis il se lance automatiquement. <br><br><strong>À savoir :</strong> la version Chrome téléchargée directement nécessite le mode développeur. Le ZIP Chrome ne s'installe pas comme une extension Web Store. Les extensions ne se mettent pas à jour automatiquement : il faut télécharger puis recharger les nouvelles versions.</div>
   </section>
   <section id="installation">
     <h2>Comment installer ?</h2>
@@ -115,7 +115,7 @@
         <p class="subtle">Rouvre Chrome et Discord, puis écoute SoundCloud.</p>
       </article>
     </div>
-    <p class="subtle">Le programme Windows est exécuté localement via Native Messaging lorsque l'extension en a besoin. Ne l'ouvre pas manuellement. En cas d'avertissement SmartScreen, vérifie que le fichier vient bien de la source du projet avant de décider de l'exécuter.</p>
+    <p class="subtle">Le compagnon Windows est exécuté localement via Native Messaging lorsque l'extension en a besoin. Ne l'ouvre pas manuellement. En cas d'avertissement SmartScreen, vérifie que le fichier vient bien de la source du projet avant de décider de l'exécuter.</p>
   </section>
   <section>
     <h2>Confidentialité</h2>
@@ -123,7 +123,7 @@
     <p><a href="./privacy.html">Lire notre politique de confidentialité</a></p>
   </section>
 </main>
-<footer><div class="wrap">© RPC SoundCloud · DtkZipp · Non affilié à SoundCloud ni Discord · <a href="./privacy.html">Confidentialité</a> · <a href="https://github.com/DtkZipp/RPC-Soundcloud">Code source</a></div></footer>
+<footer><div class="wrap">© RPC SoundCloud · DtkZipp · Non affilié à SoundCloud ni Discord · <a href="./privacy.html">Confidentialité</a></div></footer>
 <script>
   // Static hosting only: upload a file in downloads/ and its download button
   // activates automatically. Do not show fake downloads when an asset is absent.
