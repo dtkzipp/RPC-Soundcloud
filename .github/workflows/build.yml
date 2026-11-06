@@ -17,4 +17,13 @@ jobs:
         with:
           node-version: '22'
       - name: Check browser extension
-        run: node tests/validate-extension.mjs
+        run: |
+          node tests/validate-extension.mjs
+          node tests/validate-multibrowser.mjs
+
+      - name: Build Chromium extension archive
+        shell: pwsh
+        run: ./scripts/package-chromium.ps1
+      - name: Build Windows standalone package
+        shell: pwsh
+        run: ./scripts/package-windows.ps1
