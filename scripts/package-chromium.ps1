@@ -12,7 +12,38 @@ New-Item -ItemType Directory -Path (Join-Path $chromium "icons") -Force | Out-Nu
 Copy-Item (Join-Path $root "extension-chromium\manifest.json") (Join-Path $chromium "manifest.json") -Force
 Copy-Item (Join-Path $root "extension-zen\background.js") (Join-Path $chromium "background.js") -Force
 Copy-Item (Join-Path $root "extension-zen\soundcloud.js") (Join-Path $chromium "soundcloud.js") -Force
-Copy-Item (Join-Path $root "extension-zen\icons\soundcloud.svg") (Join-Path $chromium "icons\soundcloud.svg") -Force
+# Chrome does not support SVG files for icons declared by the manifest.
+# Draw simple SoundCloud-inspired raster PNGs using Windows System.Drawing.
+Add-Type -AssemblyName System.Drawing
+foreach ($size in @(16, 32, 48, 128)) {
+  $bitmap = [System.Drawing.Bitmap]::new($size, $size)
+  $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+  $orange = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(255, 85, 0))
+  $ink = [System.Drawing.SolidBrush]::new([System.Drawing.Color]::FromArgb(19, 19, 19))
+  try {
+    $graphics.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::AntiAlias
+    $graphics.ScaleTransform($size / 128.0, $size / 128.0)
+    $graphics.FillRectangle($orange, 0, 0, 128, 128)
+    foreach ($bar in @(
+      @(12, 74, 5, 29), @(20, 67, 5, 36), @(28, 60, 5, 43),
+      @(36, 55, 5, 48), @(44, 51, 5, 52), @(52, 46, 5, 57)
+    )) {
+      $graphics.FillRectangle($ink, $bar[0], $bar[1], $bar[2], $bar[3])
+    }
+    $graphics.FillEllipse($ink, 55, 42, 45, 51)
+    $graphics.FillEllipse($ink, 84, 58, 33, 35)
+    $graphics.FillRectangle($ink, 58, 75, 44, 28)
+    $graphics.FillEllipse($ink, 60, 74, 55, 29)
+    $imagePath = Join-Path $chromium "icons\icon-$size.png"
+    $bitmap.Save($imagePath, [System.Drawing.Imaging.ImageFormat]::Png)
+  }
+  finally {
+    $graphics.Dispose()
+    $orange.Dispose()
+    $ink.Dispose()
+    $bitmap.Dispose()
+  }
+}
 
 $manifest = Get-Content (Join-Path $chromium "manifest.json") -Raw | ConvertFrom-Json
 $version = $manifest.version
