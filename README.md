@@ -66,7 +66,13 @@ Préparer les ZIP à copier dans ton site :
 .\scripts\prepare-site.ps1
 ~~~
 
-Ajouter le XPI **signé** téléchargé depuis Mozilla :
+Pour récupérer automatiquement le XPI 0.5.6 signé de Zen/Firefox depuis le lien Mozilla fourni :
+
+~~~powershell
+.\scripts\download-zen-xpi.ps1
+~~~
+
+Ou ajouter manuellement un autre XPI **signé** téléchargé depuis Mozilla :
 
 ~~~powershell
 .\scripts\prepare-site.ps1 -SkipBuild -SignedFirefoxXpi "C:\Chemin\module-signe.xpi"
