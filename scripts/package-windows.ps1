@@ -17,18 +17,16 @@ RPC SoundCloud - Compagnon Windows
 
 1. Extraire tout le ZIP dans un dossier.
 2. Ouvrir PowerShell dans ce dossier.
-3. Pour Zen/Firefox : .\install.ps1
+3. Pour Zen / Firefox : .\install.ps1
 4. Pour Chrome : .\install.ps1 -ChromeExtensionId "ID_CHROME"
-5. Pour Edge : .\install.ps1 -EdgeExtensionId "ID_EDGE"
-   Pour les deux : combiner les deux paramètres.
-6. Installer également l'extension dans le navigateur.
-7. Ouvrir Discord Desktop et écouter SoundCloud.
+5. Installer egalement l'extension correspondante dans le navigateur.
+6. Ouvrir Discord Desktop et ecouter SoundCloud.
 
-Les IDs de 32 lettres a-p se trouvent dans chrome://extensions
-et edge://extensions. Ne pas utiliser les mots ID_CHROME ou ID_EDGE
-littéralement ; attendre un vrai ID, différent selon le navigateur.
+Remplacer ID_CHROME par l'identifiant de 32 lettres a-p de l'extension,
+affiche dans chrome://extensions. Ne pas utiliser la valeur exemple.
 
-Ce paquet ne contient pas d'extension signée ou publiée en boutique.
+Ce paquet contient le programme Windows. L'extension est distribuee
+separement : XPI signe Mozilla ou lien Chrome Web Store.
 '@
 [System.IO.File]::WriteAllText((Join-Path $folder "LIRE-MOI.txt"), $instructions, [System.Text.UTF8Encoding]::new($false))
 
