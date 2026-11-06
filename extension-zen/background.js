@@ -334,9 +334,24 @@ setInterval(() => {
 
 // Temporary and permanently installed add-ons both recover open SoundCloud tabs
 // after the extension background context is restarted.
-browser.tabs.query({url:"*://soundcloud.com/*"}).then(tabs => {
-  for (const tab of tabs) {
-    if (tab.id !== undefined)
-      browser.tabs.sendMessage(tab.id, {type:"request-snapshot"}).catch(() => {});
-  }
-}).catch(() => {});
+function recoverSoundCloudTabs() {
+  browser.tabs.query({url:"*://soundcloud.com/*"}).then(tabs => {
+    for (const tab of tabs) {
+      if (tab.id !== undefined)
+        browser.tabs.sendMessage(tab.id, {type:"request-snapshot"}).catch(() => {});
+    }
+  }).catch(() => {});
+}
+recoverSoundCloudTabs();
+
+// Chromium MV3 service workers may be suspended while idle. An alarm wakes
+// the worker periodically to restore tabs and the native messaging connection.
+if (browser.alarms) {
+  browser.alarms.create("rpc-soundcloud-heartbeat", {periodInMinutes: 1});
+  browser.alarms.onAlarm.addListener(alarm => {
+    if (alarm.name !== "rpc-soundcloud-heartbeat") return;
+    recoverSoundCloudTabs();
+    if (!nativePort && Date.now() >= retryAfter) connect();
+    publishNow();
+  });
+}
