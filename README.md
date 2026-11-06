@@ -24,7 +24,7 @@ git pull origin main
 
 Le ZIP Firefox 0.6.0 non signé doit être envoyé à Mozilla AMO en mode Unlisted, puis le XPI signé installé dans Zen/Firefox. La version 0.5.6 signée précédemment continue de fonctionner tant qu'elle n'est pas remplacée.
 
-Le paquet Chromium 0.6.0 est destiné au Chrome Web Store. Pour tester sans boutique, ouvrir chrome://extensions, activer le mode développeur, puis charger le dossier dist/rpc-soundcloud-chromium-unpacked. Ne pas essayer d'installer le ZIP non signé comme une extension permanente.
+Le paquet Chromium 0.6.0 est destiné à l'installation manuelle depuis le site. Pour tester sans boutique, ouvrir chrome://extensions, activer le mode développeur, puis charger le dossier dist/rpc-soundcloud-chromium-unpacked. Ne pas essayer d'installer le ZIP non signé comme une extension permanente.
 
 Le paquet Windows est un ZIP autonome : dist/rpc-soundcloud-windows-win-x64.zip. Le développeur a besoin du SDK .NET 10 pour le construire ; la personne qui le reçoit n'a besoin ni de Visual Studio ni du SDK.
 
@@ -43,16 +43,53 @@ Le programme Windows est copié dans %LOCALAPPDATA%\RPC-Soundcloud\host, puis la
 
 Pour continuer à développer l'ancienne version Zen, le script .\scripts\install.ps1 compile également l'hôte avec le SDK .NET 10, mais n'enregistre que Mozilla.
 
-## Publication des extensions
+## Distribution directe, sans Chrome Web Store
 
-- **Mozilla** : signature Unlisted avec un XPI signé.
-- **Chrome Web Store** : Unlisted signifie accessible à toute personne connaissant le lien ; Private restreint la diffusion aux utilisateurs autorisés. Les deux passent par validation de la boutique. Sur Windows, un site personnel ne peut pas installer silencieusement une extension Chrome classique.
+Le projet propose maintenant une distribution **depuis ton propre site**,
+sans frais d'inscription Chrome. Les fichiers ne sont pas encore publiés
+tant qu'ils n'ont pas été construits et placés dans le site.
 
-Aucune publication dans les boutiques n'est automatisée. Il faut les comptes développeur et leurs validations ; le projet ne contient aucun fichier XPI déjà signé ni lien de boutique Chrome.
+- **Firefox / Zen :** signer l'extension 0.6.0 en mode Unlisted sur Mozilla,
+  puis ajouter le fichier **XPI signé** au site. Le ZIP Firefox non signé
+  ne fonctionne pas comme installation permanente.
+- **Google Chrome :** fournir un ZIP à extraire et charger manuellement
+  depuis chrome://extensions → Mode développeur → Charger l'extension
+  non empaquetée. Cette installation n'est pas une installation classique
+  Chrome Web Store et ne bénéficie pas de mises à jour automatiques.
+- **Windows :** fournir le compagnon autonome, nécessaire aux deux navigateurs.
+  Sur Chrome, chaque utilisateur doit recopier l'identifiant de sa propre
+  extension dans le script d'installation.
+
+Préparer les ZIP à copier dans ton site :
+
+~~~powershell
+.\scripts\prepare-site.ps1
+~~~
+
+Ajouter le XPI **signé** téléchargé depuis Mozilla :
+
+~~~powershell
+.\scripts\prepare-site.ps1 -SkipBuild -SignedFirefoxXpi "C:\Chemin\module-signe.xpi"
+~~~
+
+Le dossier **site/downloads/** attend ces noms exacts :
+
+- rpc-soundcloud-firefox.xpi
+- rpc-soundcloud-chrome.zip
+- rpc-soundcloud-windows.zip
+
+Le site active automatiquement un bouton quand le fichier existe, sans
+afficher de faux téléchargements. Tu peux déposer les fichiers manuellement.
+
+**Limite Cloudflare Pages : 25 MiB maximum par fichier.** Le ZIP Windows
+autonome peut dépasser cette limite. Dans ce cas, il faudra utiliser un
+stockage de téléchargement adapté (comme R2) et relier le bouton au fichier.
 
 ## Site officiel statique
 
-Le dossier site/ contient une page web responsive. Elle peut être déployée sur Cloudflare Pages sans build : choisir site comme répertoire de sortie. Le site pointe vers GitHub Releases pour les futurs paquets vérifiés ; aucun faux lien de téléchargement ni installation automatique.
+Le dossier site/ contient la page de téléchargement et le guide des deux
+navigateurs. Déploiement sur un hébergeur statique ; pour Cloudflare Pages,
+utiliser site comme dossier de sortie, sans build.
 
 ## Vie privée
 
@@ -65,7 +102,7 @@ node tests/validate-extension.mjs
 node tests/validate-multibrowser.mjs
 ~~~
 
-Ces tests contrôlent la structure et le code ; la variante Chrome a été testée avec Discord sur le poste de développement ; la distribution via la boutique reste à valider, notamment pour les pauses, la progression et la reconnexion. GitHub Actions compile aussi le compagnon et construit les paquets.
+Ces tests contrôlent la structure et le code ; la variante Chrome a été testée avec Discord sur le poste de développement ; la distribution manuelle à partir d'un autre PC reste à vérifier. GitHub Actions compile aussi le compagnon et construit les paquets.
 
 ## Dossiers
 
