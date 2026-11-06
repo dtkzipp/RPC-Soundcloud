@@ -19,11 +19,31 @@ $hostDir = Join-Path $target "host"
 New-Item -ItemType Directory -Path $hostDir -Force | Out-Null
 $targetExe = Join-Path $hostDir "RpcSoundcloud.Host.exe"
 
-# An old host may still be connected to Zen/Discord. Stop only our own host.
-Get-Process -Name "RpcSoundcloud.Host" -ErrorAction SilentlyContinue |
-  Where-Object { $_.Path -eq $targetExe } |
-  Stop-Process -Force
-Copy-Item -LiteralPath $sourceHost -Destination $targetExe -Force
+# An already-installed host may be running under Zen. When its binary
+# matches the packaged one, there is no reason to replace or stop it:
+# we only need to register additional browser Native Messaging manifests.
+$copyRequired = $true
+if (Test-Path -LiteralPath $targetExe) {
+  $installedHash = (Get-FileHash -LiteralPath $targetExe -Algorithm SHA256).Hash
+  $packageHash = (Get-FileHash -LiteralPath $sourceHost -Algorithm SHA256).Hash
+  if ($installedHash -eq $packageHash) {
+    $copyRequired = $false
+    Write-Host "Compagnon Windows deja installe : fichier identique, copie ignoree." -ForegroundColor Cyan
+  }
+}
+if ($copyRequired) {
+  $active = @(Get-Process -Name "RpcSoundcloud.Host" -ErrorAction SilentlyContinue |
+    Where-Object { $_.Path -eq $targetExe })
+  if ($active.Count -gt 0) {
+    throw "Le programme RPC SoundCloud est utilise par un navigateur. Ferme Zen/Chrome, puis relance le script."
+  }
+  try {
+    Copy-Item -LiteralPath $sourceHost -Destination $targetExe -Force -ErrorAction Stop
+  }
+  catch {
+    throw "Impossible de mettre a jour le programme RPC SoundCloud. Ferme les navigateurs, puis relance le script. $($_.Exception.Message)"
+  }
+}
 
 $nativeHostName = "com.dtkzipp.rpc_soundcloud"
 $common = @{ name=$nativeHostName; description="SoundCloud Discord Rich Presence"; path=$targetExe; type="stdio" }
