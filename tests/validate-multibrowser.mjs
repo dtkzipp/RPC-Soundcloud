@@ -15,6 +15,8 @@ assert.equal(firefox.version, chromium.version);
 assert.equal(firefox.manifest_version, 2);
 assert.equal(chromium.manifest_version, 3);
 assert.equal(chromium.background.service_worker, "background.js");
+for (const path of Object.values(chromium.icons)) assert.match(path, /\.png$/);
+assert.match(read("scripts/package-chromium.ps1"), /icon-\$size\.png/);
 assert.deepEqual(chromium.permissions.includes("nativeMessaging"), true);
 assert.ok(chromium.host_permissions.includes("https://soundcloud.com/*"));
 assert.ok(chromium.content_scripts[0].matches.includes("https://soundcloud.com/*"));
