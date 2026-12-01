@@ -1,0 +1,43 @@
+# Build outputs
+dist/
+build/
+**/bin/
+**/obj/
+**/publish/
+**/artifacts/
+
+# IDE
+.vs/
+.vscode/
+.history/
+
+# Dependencies
+node_modules/
+
+# C# / .NET / WPF
+**/*.cs
+**/*.csproj
+**/*.sln
+**/*.slnx
+**/*.xaml
+
+# PowerShell
+**/*.ps1
+
+# Assets
+**/*.svg
+**/*.png
+**/*.ico
+
+# Generated packages
+**/*.exe
+**/*.dll
+**/*.zip
+**/*.xpi
+**/*.pdb
+
+# Local files
+**/*.log
+**/*.tmp
+.env*
+.gitignore

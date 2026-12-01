@@ -1,39 +1,30 @@
 {
   "manifest_version": 2,
-  "name": "RPC SoundCloud — Zen / Firefox",
-  "version": "0.6.0",
-  "description": "Affiche automatiquement SoundCloud sur Discord : pochette, artiste, ville, progression et boutons.",
-  "permissions": [
-    "nativeMessaging",
-    "tabs",
-    "*://soundcloud.com/*"
-  ],
+  "name": "RPC SoundCloud",
+  "version": "0.7.0",
+  "description": "Connect your SoundCloud listening activity to Discord Rich Presence.",
+  "permissions": ["nativeMessaging", "tabs", "alarms", "*://soundcloud.com/*"],
   "browser_specific_settings": {
     "gecko": {
       "id": "rpc-soundcloud@dtkzipp.local",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
-        "required": [
-          "browsingActivity",
-          "websiteContent",
-          "websiteActivity"
-        ]
+        "required": ["browsingActivity", "websiteContent", "websiteActivity"]
       }
     }
   },
   "background": {
-    "scripts": [
-      "background.js"
-    ]
+    "scripts": ["background.js"]
+  },
+  "browser_action": {
+    "default_title": "RPC SoundCloud",
+    "default_popup": "setup.html",
+    "default_icon": "icons/soundcloud.svg"
   },
   "content_scripts": [
     {
-      "matches": [
-        "*://soundcloud.com/*"
-      ],
-      "js": [
-        "soundcloud.js"
-      ],
+      "matches": ["*://soundcloud.com/*"],
+      "js": ["soundcloud.js"],
       "run_at": "document_idle",
       "all_frames": false
     }

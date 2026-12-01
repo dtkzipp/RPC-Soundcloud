@@ -26,10 +26,6 @@
 *.xpi
 *.crx
 
-# Website downloads
-/site/downloads/*
-!/site/downloads/README.md
-
 # Node.js
 node_modules/
 coverage/

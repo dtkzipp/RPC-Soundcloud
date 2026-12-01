@@ -56,4 +56,4 @@ finally { $zipCheck.Dispose() }
 
 Write-Host "Mozilla-compatible ZIP created: $archive" -ForegroundColor Green
 Write-Host "Every ZIP entry uses forward slashes."
-Write-Host "Upload this unsigned ZIP to Mozilla for Unlisted signing."
+Write-Host "Upload this unsigned ZIP to Mozilla Add-ons."

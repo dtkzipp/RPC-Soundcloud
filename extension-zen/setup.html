@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RPC SoundCloud</title>
+    <link rel="stylesheet" href="setup.css" />
+    <script src="setup.js" defer></script>
+  </head>
+
+  <body>
+    <main>
+      <header>
+        <img src="icons/soundcloud.svg" alt="" />
+        <div>
+          <h1>RPC SoundCloud</h1>
+          <p>Discord Rich Presence</p>
+        </div>
+      </header>
+
+      <section class="connection">
+        <div class="status-row">
+          <span>Windows companion</span>
+          <span class="status" id="host-status">Checking</span>
+        </div>
+
+        <div class="status-row">
+          <span>Discord connection</span>
+          <span class="status" id="discord-status">Checking</span>
+        </div>
+      </section>
+
+      <section class="track">
+        <span class="label">Currently playing</span>
+        <strong id="track-title">No active track</strong>
+      </section>
+
+      <p class="message" id="message" aria-live="polite">
+        Checking your connection...
+      </p>
+
+      <div class="actions">
+        <a
+          id="download"
+          class="primary"
+          target="_blank"
+          rel="noopener noreferrer"
+          hidden
+        >
+          Download Windows companion
+        </a>
+
+        <button id="refresh">Refresh connection</button>
+      </div>
+
+      <footer>RPC SoundCloud · v0.7.0</footer>
+    </main>
+  </body>
+</html>

@@ -1,43 +1,405 @@
 <!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Confidentialité — RPC SoundCloud</title>
-  <meta name="description" content="Politique de confidentialité de RPC SoundCloud.">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <style>
-    :root{color-scheme:dark}
-    *{box-sizing:border-box}
-    body{margin:0;background:#0d0e11;color:#f5f5f7;font:15px/1.8 system-ui,-apple-system,"Segoe UI",sans-serif}
-    header{border-bottom:1px solid #ffffff10;padding:19px max(24px,calc((100% - 800px)/2))}
-    header a{color:#f5f5f7;text-decoration:none;font-weight:650}
-    header a:hover{color:#ff955d}
-    main{width:min(800px,calc(100% - 48px));margin:65px auto 95px}
-    h1{font-size:clamp(36px,6vw,50px);letter-spacing:-.045em;line-height:1.15}
-    h2{font-size:20px;line-height:1.3;margin-top:34px;letter-spacing:-.02em}
-    p{color:#b2b4be}small{color:#8b8e99}
-  </style>
-</head>
-<body>
-<header><a href="./index.html">← RPC SoundCloud</a></header>
-<main>
-<h1>Confidentialité</h1>
-<small>Projet indépendant RPC SoundCloud — version du document : novembre 2026</small>
-<h2>Finalité</h2>
-<p>RPC SoundCloud affiche sur l'application Discord Desktop l'activité musicale en cours sur soundcloud.com.</p>
-<h2>Informations utilisées</h2>
-<p>Sur les pages SoundCloud ouvertes, l'extension lit l'état de lecture, le titre du morceau, l'artiste, les liens de piste et de profil, les visuels et la progression. Pour afficher l'artiste, elle peut aussi consulter sa ville et son avatar publics.</p>
-<h2>Transmission des informations</h2>
-<p>Ces informations sont envoyées par Native Messaging au compagnon Windows installé localement, puis à l'application Discord Desktop via la connexion inter-processus locale de Discord afin d'afficher l'activité. Les métadonnées affichées dans Discord peuvent être visibles selon les réglages de confidentialité du compte Discord.</p>
-<h2>Stockage et données non demandées</h2>
-<p>L'extension conserve temporairement en mémoire des informations de lecture et met en cache certaines données publiques du profil pour limiter les requêtes. Le projet n'exige pas de mot de passe, de token Discord, d'accès au microphone ou de transfert de l'audio de la musique. Le code ne prévoit pas de serveur de collecte propre à RPC SoundCloud.</p>
-<h2>Contrôles</h2>
-<p>Tu peux arrêter la transmission en mettant la lecture en pause, en désactivant l'extension, en fermant Discord ou en désactivant le partage de l'activité dans les réglages Discord. Tu peux supprimer l'extension et désinstaller le compagnon Windows.</p>
-<h2>Services tiers</h2>
-<p>SoundCloud et Discord appliquent leurs propres conditions et politiques de confidentialité lorsque tu utilises leurs services.</p>
-<h2>À propos</h2>
-<p>RPC SoundCloud est un projet indépendant développé par DtkZipp, sans affiliation avec SoundCloud ou Discord. Les téléchargements sont proposés depuis ce site.</p>
-</main>
-</body>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Privacy Policy — RPC SoundCloud</title>
+
+    <meta
+      name="description"
+      content="Learn how RPC SoundCloud processes playback information and protects your privacy."
+    />
+
+    <meta name="theme-color" content="#101012" />
+
+    <link rel="icon" href="./favicon.svg" />
+
+    <style>
+      :root {
+        color-scheme: dark;
+        --background: #101012;
+        --surface: #18181c;
+        --border: #ffffff12;
+        --text: #f4f4f5;
+        --muted: #9c9ca6;
+        --accent: #ff671f;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--text);
+        font-family: "Segoe UI", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      header {
+        border-bottom: 1px solid var(--border);
+      }
+
+      nav {
+        width: min(850px, calc(100% - 40px));
+        min-height: 76px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 15px;
+        font-weight: 650;
+      }
+
+      .brand img {
+        width: 32px;
+        height: 32px;
+      }
+
+      .back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        text-decoration: none;
+        transition: color 180ms ease;
+      }
+
+      .back:hover {
+        color: var(--text);
+      }
+
+      .back svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      main {
+        width: min(850px, calc(100% - 40px));
+        margin: 65px auto 80px;
+      }
+
+      .heading {
+        padding-bottom: 28px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .category {
+        color: var(--accent);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      h1 {
+        font-size: clamp(36px, 6vw, 48px);
+        font-weight: 700;
+        letter-spacing: -0.04em;
+        margin: 12px 0;
+      }
+
+      .updated {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      section {
+        margin-top: 32px;
+      }
+
+      h2 {
+        font-size: 19px;
+        font-weight: 600;
+        margin: 0 0 12px;
+      }
+
+      p,
+      li {
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      li {
+        margin-bottom: 5px;
+      }
+
+      a {
+        color: #ff9a68;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      code {
+        overflow-wrap: anywhere;
+        color: #d5d5db;
+        background: var(--surface);
+        border-radius: 4px;
+        padding: 3px 6px;
+        font-size: 12px;
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.7;
+      }
+
+      @media (max-width: 600px) {
+        main {
+          margin-top: 40px;
+        }
+
+        .brand {
+          font-size: 13px;
+        }
+
+        .back {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <nav>
+        <div class="brand">
+          <img src="./favicon.svg" alt="" />
+          RPC SoundCloud
+        </div>
+
+        <a class="back" href="./index.html">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="m12 19-7-7 7-7M19 12H5" />
+          </svg>
+
+          Back to home
+        </a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="heading">
+        <span class="category">Legal & Privacy</span>
+        <h1>Privacy Policy</h1>
+        <span class="updated"> Last updated: December 1, 2026 </span>
+      </div>
+
+      <section>
+        <h2>1. Overview</h2>
+
+        <p>
+          RPC SoundCloud is an independent browser extension and Windows
+          companion designed to display SoundCloud listening activity through
+          Discord Rich Presence.
+        </p>
+      </section>
+
+      <section>
+        <h2>2. Information processed</h2>
+
+        <p>
+          To provide its functionality, the extension processes playback
+          information from SoundCloud, including:
+        </p>
+
+        <ul>
+          <li>Track title and artist name.</li>
+          <li>Playback status, position and duration.</li>
+          <li>Track and artist profile URLs.</li>
+          <li>Track artwork and public artist avatars.</li>
+          <li>Public artist profile information, including city.</li>
+        </ul>
+
+        <p>
+          Public artist profile information may be retrieved directly from
+          SoundCloud without authentication.
+        </p>
+      </section>
+
+      <section>
+        <h2>3. Data transmission</h2>
+
+        <p>
+          Playback information is transmitted to the locally installed Windows
+          companion through Native Messaging. The companion communicates with
+          Discord Desktop using local inter-process communication.
+        </p>
+
+        <p>
+          Discord may display and process this information according to its own
+          privacy policy and your account's activity visibility settings.
+        </p>
+
+        <p>
+          RPC SoundCloud does not operate a dedicated telemetry or playback data
+          collection server.
+        </p>
+      </section>
+
+      <section>
+        <h2>4. Local storage and diagnostics</h2>
+
+        <p>
+          Playback information, connection events and public artist metadata may
+          be temporarily retained in memory to support synchronization and
+          reduce network requests.
+        </p>
+
+        <p>
+          The Windows companion may create local diagnostic logs containing
+          timestamps and error messages to assist troubleshooting.
+        </p>
+
+        <p>
+          These logs are stored locally in:
+          <code>%LOCALAPPDATA%\RPC-Soundcloud\logs</code>. They are not
+          automatically uploaded to the developer.
+        </p>
+      </section>
+
+      <section>
+        <h2>5. Information not requested</h2>
+
+        <p>RPC SoundCloud does not request:</p>
+
+        <ul>
+          <li>Discord authentication tokens.</li>
+          <li>Account passwords or login credentials.</li>
+          <li>Microphone or camera access.</li>
+          <li>Audio recordings or music file uploads.</li>
+          <li>General browsing history.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Browser permissions</h2>
+
+        <p>
+          The extension uses browser permissions to detect SoundCloud tabs, read
+          playback information, maintain its connection and communicate with the
+          Windows companion.
+        </p>
+
+        <p>
+          These permissions support the extension's Rich Presence functionality.
+        </p>
+      </section>
+
+      <section>
+        <h2>7. User controls</h2>
+
+        <p>
+          You can stop sharing your listening activity by disabling the
+          extension or changing your Discord activity privacy settings.
+        </p>
+
+        <p>
+          You can remove RPC SoundCloud by uninstalling the browser extension
+          and using the Windows companion installer's uninstall option.
+        </p>
+      </section>
+
+      <section>
+        <h2>8. Third-party services</h2>
+
+        <p>
+          SoundCloud, Discord, Mozilla and Cloudflare operate their own services
+          and apply their respective privacy policies.
+        </p>
+
+        <p>
+          Website hosting and software downloads may involve standard network
+          and infrastructure logs processed by the hosting provider.
+        </p>
+
+        <ul>
+          <li>
+            <a
+              href="https://soundcloud.com/pages/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              SoundCloud Privacy Policy
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://discord.com/privacy"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Discord Privacy Policy
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.mozilla.org/privacy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Mozilla Privacy Policy
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="https://www.cloudflare.com/privacypolicy/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Cloudflare Privacy Policy
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>9. Changes to this policy</h2>
+
+        <p>
+          This policy may be updated when the functionality or data processing
+          practices of RPC SoundCloud change. The revision date is displayed at
+          the top of this page.
+        </p>
+      </section>
+
+      <section>
+        <h2>10. About the project</h2>
+
+        <p>
+          RPC SoundCloud is independently developed by DtkZipp. It is not
+          affiliated with or endorsed by SoundCloud, Discord, Mozilla or Zen
+          Browser.
+        </p>
+      </section>
+
+      <footer>RPC SoundCloud · Privacy Policy</footer>
+    </main>
+  </body>
 </html>

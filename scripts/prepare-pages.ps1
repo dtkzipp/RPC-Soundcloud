@@ -1,25 +1,53 @@
-param([string]$OutputDirectory = "")
+
+param(
+    [string]$OutputDirectory = ""
+)
+
 $ErrorActionPreference = "Stop"
-$root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-if (-not $OutputDirectory) { $OutputDirectory = Join-Path $root "dist\site-pages" }
-$source = Join-Path $root "site"
-if (Test-Path -LiteralPath $OutputDirectory) { Remove-Item -LiteralPath $OutputDirectory -Recurse -Force }
-New-Item -ItemType Directory -Path (Join-Path $OutputDirectory "downloads") -Force | Out-Null
-foreach ($name in @("index.html","privacy.html","favicon.svg")) {
-  $src = Join-Path $source $name
-  if (-not (Test-Path -LiteralPath $src -PathType Leaf)) { throw "Fichier requis absent : $src" }
-  Copy-Item -LiteralPath $src -Destination (Join-Path $OutputDirectory $name) -Force
+
+$root = (Resolve-Path (
+    Join-Path $PSScriptRoot ".."
+)).Path
+
+$site = Join-Path $root "site"
+
+if (-not $OutputDirectory) {
+    $OutputDirectory = Join-Path $root "dist\site-pages"
 }
-foreach ($name in @("rpc-soundcloud-firefox.xpi","rpc-soundcloud-chrome.zip")) {
-  $src = Join-Path $source "downloads\$name"
-  if (Test-Path -LiteralPath $src -PathType Leaf) {
-    $file = Get-Item -LiteralPath $src
-    if ($file.Length -gt 25MB) { throw "$name depasse 25 Mio, limite Cloudflare Pages." }
-    Copy-Item -LiteralPath $src -Destination (Join-Path $OutputDirectory "downloads\$name") -Force
-    Write-Host "Inclus : $name" -ForegroundColor Green
-  } else { Write-Warning "$name absent : son bouton restera indisponible sur le site." }
+
+New-Item -ItemType Directory `
+    -Path $OutputDirectory -Force | Out-Null
+
+$legacyDownloads = Join-Path $OutputDirectory "downloads"
+
+if (Test-Path -LiteralPath $legacyDownloads) {
+    Remove-Item -LiteralPath $legacyDownloads -Recurse -Force
 }
-# The Windows ZIP is hosted on R2, never upload the 30 MiB file to Pages.
-Write-Host "Dossier pret a deployer : $OutputDirectory" -ForegroundColor Green
-Write-Host "Cloudflare Pages : Workers & Pages > Creer > Pages > Televersement direct."
-Write-Host "Glisse ce dossier dans Cloudflare Pages, pas le dossier site original."
+
+$files = @(
+    "index.html",
+    "privacy.html",
+    "favicon.svg"
+)
+
+foreach ($file in $files) {
+    $source = Join-Path $site $file
+
+    if (-not (Test-Path -LiteralPath $source -PathType Leaf)) {
+        throw "Required website file missing: $file"
+    }
+
+    Copy-Item -LiteralPath $source `
+        -Destination $OutputDirectory -Force
+}
+
+Write-Host ""
+Write-Host "Website successfully prepared." -ForegroundColor Green
+Write-Host ""
+Write-Host "Deployment directory:"
+Write-Host $OutputDirectory
+Write-Host ""
+Write-Host "Extension distribution: Mozilla Add-ons"
+Write-Host "Windows distribution: Cloudflare R2"
+Write-Host "Website hosting: Cloudflare Pages"
+Write-Host ""

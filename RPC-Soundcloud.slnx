@@ -1,3 +1,6 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/RpcSoundcloud.Setup/RpcSoundcloud.Setup.csproj" />
+  </Folder>
   <Project Path="src/RpcSoundcloud.Host/RpcSoundcloud.Host.csproj" />
 </Solution>

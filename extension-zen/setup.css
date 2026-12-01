@@ -1,0 +1,171 @@
+:root {
+  color-scheme: dark;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: #141416;
+  color: #f5f5f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  min-width: 340px;
+  margin: 0;
+}
+
+main {
+  width: 360px;
+  max-width: 100%;
+  margin: auto;
+  padding: 20px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #ffffff12;
+}
+
+header img {
+  width: 42px;
+  height: 42px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+header p {
+  margin: 5px 0 0;
+  font-size: 12px;
+  color: #92929c;
+}
+
+.connection,
+.track {
+  margin-top: 16px;
+  padding: 14px;
+  background: #1d1d21;
+  border: 1px solid #ffffff12;
+  border-radius: 10px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.status-row + .status-row {
+  margin-top: 15px;
+}
+
+.status {
+  color: #b0b0ba;
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid currentColor;
+  font-size: 10px;
+}
+
+.status[data-state="success"] {
+  color: #82d9a6;
+}
+
+.status[data-state="error"] {
+  color: #ed8989;
+}
+
+.status[data-state="pending"] {
+  color: #ebbd78;
+}
+
+.track {
+  display: grid;
+  gap: 8px;
+}
+
+.label {
+  color: #92929c;
+  font-size: 11px;
+}
+
+.track strong {
+  font-size: 13px;
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}
+
+.message {
+  margin: 15px 0;
+  color: #a4a4ae;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: grid;
+  gap: 8px;
+}
+
+button,
+.primary {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ffffff12;
+  border-radius: 8px;
+  background: #252529;
+  color: white;
+  font-size: 12px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 160ms ease;
+}
+
+.primary {
+  background: #e96518;
+}
+
+button:hover {
+  background: #343439;
+}
+
+.primary:hover {
+  background: #f4772e;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+footer {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 10px;
+  color: #777780;
+}
+
+@media (min-width: 600px) {
+  main {
+    width: 440px;
+    margin: 60px auto;
+    padding: 28px;
+    background: #19191d;
+    border: 1px solid #ffffff15;
+    border-radius: 16px;
+  }
+}
