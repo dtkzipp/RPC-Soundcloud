@@ -87,13 +87,49 @@
         </article>
       </section>
 
-      <div class="note">
-        <h3>Windows security</h3>
+      <aside class="security-notice">
+        <div class="security-heading">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+            <path d="M12 8v4M12 16h.01" />
+          </svg>
+          <h3>Important security notice</h3>
+        </div>
+
         <p>
-          The installer is currently unsigned. Windows SmartScreen may display a
-          security warning.
+          The Windows installer is currently unsigned due to the cost of
+          obtaining a code-signing certificate. RPC SoundCloud is a free and
+          independently developed project.
         </p>
-      </div>
+
+        <p>
+          Windows SmartScreen may display a security warning. For transparency,
+          the source code and build instructions are publicly available for
+          independent inspection and compilation.
+        </p>
+
+        <p>Public source code does not constitute a security guarantee.</p>
+
+        <a
+          class="security-link"
+          href="https://github.com/dtkzipp/RPC-Soundcloud"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          View source code
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
+      </aside>
     </main>
 
     <footer>
@@ -101,6 +137,14 @@
         <div class="footer-content">
           <span>RPC SoundCloud &copy; 2026</span>
           <div class="footer-links">
+            <a
+              href="https://github.com/dtkzipp/RPC-Soundcloud"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source code
+            </a>
+
             <a href="./privacy.html">Privacy Policy</a>
           </div>
         </div>

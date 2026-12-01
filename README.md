@@ -1,44 +1,94 @@
 # RPC SoundCloud
 
-Discord Rich Presence integration for SoundCloud, designed for Firefox and Zen Browser on Windows.
+![Version](https://img.shields.io/badge/version-0.7.1-FF5500)
+![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)
+![Firefox](https://img.shields.io/badge/Firefox-140%2B-FF7139)
+![Maintained](https://img.shields.io/badge/maintained-yes-2ea44f)
+
+A Discord Rich Presence integration for SoundCloud, designed for Firefox and Zen Browser on Windows.
+
+Independently created and developed by **DtkZipp**.
+
+[Official website](https://rpc-soundcloud.pages.dev/) ·
+[Downloads](https://rpc-soundcloud.pages.dev/downloads.html) ·
+[Installation guide](https://rpc-soundcloud.pages.dev/installation.html) ·
+[Privacy Policy](https://rpc-soundcloud.pages.dev/privacy.html)
+
+## Overview
+
+RPC SoundCloud connects your SoundCloud listening activity to Discord Rich Presence through a browser extension and a lightweight Windows companion.
+
+The integration communicates locally with Discord Desktop without requiring account credentials or authentication tokens.
 
 ## Features
 
 - Real-time track and artist information.
-- Track artwork and artist avatar.
+- Track artwork and artist avatars.
 - Playback progress and timestamps.
 - Direct links to SoundCloud.
 - Automatic connection and recovery.
+- Connection status interface.
 - Windows companion with a graphical installer.
-- No Discord token required.
+- No Discord authentication token required.
+- No dedicated telemetry server.
 
 ## Compatibility
 
 | Component        | Requirements                           |
 | ---------------- | -------------------------------------- |
-| Browser          | Firefox 140+ or compatible Zen Browser |
 | Operating system | Windows 10 / 11 (x64)                  |
+| Browser          | Firefox 140+ or compatible Zen Browser |
 | Discord          | Desktop application                    |
 | SoundCloud       | Web player                             |
 
 ## Installation
 
-1. Install the RPC SoundCloud browser extension.
-2. Download and run the Windows companion installer.
-3. Open Discord Desktop.
-4. Visit SoundCloud and play a track.
+1. Visit the official RPC SoundCloud website.
+2. Install the browser extension.
+3. Download and install the Windows companion.
+4. Open Discord Desktop.
+5. Visit SoundCloud and play a track.
 
-The Windows companion is launched automatically by the browser through Native Messaging.
+The Windows companion is launched automatically through Native Messaging.
+
+[Download RPC SoundCloud](https://rpc-soundcloud.pages.dev/downloads.html)
+
+## Windows Security & Code Signing
+
+> [!IMPORTANT]
+> The Windows installer is currently unsigned. Windows SmartScreen may display a security warning.
+
+RPC SoundCloud is a free and independently developed project.
+
+Due to the cost of obtaining a code-signing certificate, Authenticode signing is currently not financially accessible to the developer.
+
+For transparency, the source code and build instructions are publicly available for independent inspection and compilation.
+
+Public source code does not constitute a security guarantee. Users should evaluate the software before installing it.
+
+Code signing may be introduced in a future release.
 
 ## Architecture
 
-RPC SoundCloud consists of three components:
+RPC SoundCloud consists of three main components:
 
-- **Browser extension:** retrieves SoundCloud playback metadata.
-- **Native host:** communicates locally with Discord through IPC.
-- **Windows installer:** installs and configures the native host.
+- **Browser extension:** retrieves SoundCloud playback metadata and manages synchronization.
+- **Native host:** communicates locally with Discord Desktop through IPC.
+- **Windows installer:** installs and configures the native messaging host.
 
-## Development
+## Technology Stack
+
+- C#
+- .NET 10
+- WPF / XAML
+- JavaScript
+- HTML / CSS
+- PowerShell
+- WebExtensions API
+- Native Messaging
+- Discord IPC
+
+## Building from Source
 
 ### Requirements
 
@@ -47,30 +97,40 @@ RPC SoundCloud consists of three components:
 - PowerShell
 - Firefox or Zen Browser
 
-### Build
+### Clone the repository
 
-From the repository root:
+```powershell
+git clone https://github.com/dtkzipp/RPC-Soundcloud.git
+cd RPC-Soundcloud
+```
+
+### Build the browser extension
 
 ```powershell
 .\scripts\package-extension.ps1
+```
+
+### Build the Windows companion
+
+```powershell
 .\scripts\package-windows.ps1
 ```
 
-### Prepare distribution
+Generated packages are available in the `dist/` directory.
+
+### Prepare website distribution
 
 ```powershell
 .\scripts\prepare-site.ps1
 ```
 
-Generated packages are available in the `dist/` directory.
-
-### Tests
+### Run validation tests
 
 ```powershell
 node tests/validate-extension.mjs
 ```
 
-## Project structure
+## Project Structure
 
 ```text
 RPC-Soundcloud/
@@ -82,20 +142,57 @@ RPC-Soundcloud/
 │   └── RpcSoundcloud.Setup/
 ├── tests/
 ├── .gitignore
+├── .prettierignore
 ├── README.md
 └── RPC-Soundcloud.slnx
 ```
 
 ## Privacy
 
-The extension processes SoundCloud playback metadata to provide Discord Rich Presence.
+RPC SoundCloud processes SoundCloud playback metadata to provide Discord Rich Presence.
 
-Native communication with Discord Desktop takes place locally. No Discord token or account credentials are required.
+Native communication with Discord Desktop takes place locally.
 
-See the privacy policy in `site/privacy.html` for additional information.
+The project does not request Discord authentication tokens, account passwords, microphone access or camera access.
+
+For more information, read the [Privacy Policy](https://rpc-soundcloud.pages.dev/privacy.html).
+
+## Feedback & Issues
+
+Bug reports and feature suggestions can be submitted through [GitHub Issues](https://github.com/dtkzipp/RPC-Soundcloud/issues).
+
+Please include relevant information about your operating system, browser and extension version.
+
+Do not include personal credentials or sensitive information.
+
+## Changelog
+
+See [CHANGELOG.md](./CHANGELOG.md) for version history
+and release notes.
+
+## Author & Credits
+
+**DtkZipp — Original creator and developer.**
+
+## License
+
+RPC SoundCloud is distributed under a custom
+Non-Commercial Source License.
+
+The project is free to use, inspect, modify and redistribute
+for non-commercial purposes.
+
+Commercial exploitation, paid redistribution and removal
+of the original attribution are prohibited.
+
+See the [LICENSE](./LICENSE) file for full terms.
+
+Copyright © 2026 DtkZipp.
+
+Third-party components and trademarks remain the property of their respective owners.
 
 ## Disclaimer
 
-RPC SoundCloud is an independent project developed by DtkZipp.
+RPC SoundCloud is an independent project.
 
-It is not affiliated with or endorsed by SoundCloud, Discord, Mozilla or Zen Browser.
+It is not affiliated with, sponsored by or endorsed by SoundCloud, Discord, Mozilla or Zen Browser.

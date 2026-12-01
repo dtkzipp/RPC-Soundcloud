@@ -74,9 +74,9 @@ assert.equal(runInNewContext('parseClock("invalid")', context), null);
 const times = runInNewContext("playbackTimes()", context);
 assert.equal(times.elapsed, 96);
 assert.equal(times.duration, 243);
-// RPC SoundCloud 0.7.0
+// RPC SoundCloud 0.7.1
 
-assert.equal(manifest.version, "0.7.0");
+assert.equal(manifest.version, "0.7.1");
 assert.equal(manifest.name, "RPC SoundCloud");
 
 assert.ok(manifest.permissions.includes("nativeMessaging"));
@@ -102,7 +102,7 @@ assert.match(setupJs, /get-status/);
 assert.match(setupJs, /force-sync/);
 assert.match(setupJs, /RPC-SoundCloud-Setup\.exe/);
 
-console.log("PASS: RPC SoundCloud 0.7.0 setup validation.");
+console.log("PASS: RPC SoundCloud 0.7.1 setup validation.");
 console.log(
   "PASS: manifest/native host ids, JavaScript syntax, duration parsing, Discord fields, reconnect/seek support.",
 );

@@ -1,7 +1,8 @@
 {
   "manifest_version": 2,
   "name": "RPC SoundCloud",
-  "version": "0.7.0",
+  "version": "0.7.1",
+  "homepage_url": "https://rpc-soundcloud.pages.dev/",
   "description": "Connect your SoundCloud listening activity to Discord Rich Presence.",
   "permissions": ["nativeMessaging", "tabs", "alarms", "*://soundcloud.com/*"],
   "browser_specific_settings": {

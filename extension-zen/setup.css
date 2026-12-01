@@ -169,3 +169,46 @@ footer {
     border-radius: 16px;
   }
 }
+
+/* Project resources */
+
+.resource-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #ffffff12;
+}
+
+.resource-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #a4a4ae;
+  font-size: 11px;
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.resource-links a:hover,
+.resource-links a:focus-visible {
+  color: #ff9a68;
+}
+
+.resource-icon {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+footer {
+  margin-top: 14px;
+}

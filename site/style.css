@@ -638,3 +638,82 @@ img {
     width: 100%;
   }
 }
+
+/* GitHub source link */
+
+.button:has(.github-icon) {
+  gap: 8px;
+}
+
+.github-icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+
+/* Windows security notice */
+
+.security-notice {
+  margin-block: 24px;
+  padding: 22px 24px;
+  background: #f8c57508;
+  border: 1px solid #f8c57530;
+  border-radius: 12px;
+}
+
+.security-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f8c575;
+}
+
+.security-heading svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.security-heading h3 {
+  margin: 0;
+  color: inherit;
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.security-notice p {
+  margin: 12px 0;
+  color: #c5c5ce;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.security-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+  color: #f8c575;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 180ms ease;
+}
+
+.security-link svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.security-link:hover {
+  color: #ffe2b5;
+}
