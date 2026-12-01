@@ -1,726 +1,107 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Connect your SoundCloud listening activity to Discord Rich Presence."
+      content="Connect your SoundCloud listening activity to Discord."
     />
     <meta name="theme-color" content="#101012" />
-    <title>RPC SoundCloud — Discord Rich Presence</title>
+    <title>Discord Rich Presence — RPC SoundCloud</title>
     <link rel="icon" href="./favicon.svg" />
-
-    <style>
-      :root {
-        color-scheme: dark;
-        --background: #101012;
-        --surface: #18181c;
-        --border: #ffffff12;
-        --text: #f4f4f5;
-        --muted: #9c9ca6;
-        --accent: #ff671f;
-        --green: #81d6a5;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        background:
-          radial-gradient(ellipse at 50% 0%, #ff671f0c, transparent 45%),
-          var(--background);
-        color: var(--text);
-        font-family: "Segoe UI", Arial, sans-serif;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      a {
-        color: inherit;
-        text-decoration: none;
-      }
-
-      button,
-      a {
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      .container {
-        width: min(1080px, calc(100% - 48px));
-        margin: auto;
-      }
-
-      .navigation {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        min-height: 76px;
-        border-bottom: 1px solid var(--border);
-      }
-
-      .brand {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        font-size: 15px;
-        font-weight: 650;
-      }
-
-      .brand img {
-        width: 34px;
-        height: 34px;
-      }
-
-      .nav-links {
-        display: flex;
-        gap: 28px;
-        color: var(--muted);
-        font-size: 13px;
-      }
-
-      .nav-links a:hover {
-        color: white;
-      }
-
-      .hero {
-        padding: 105px 0 90px;
-        text-align: center;
-      }
-
-      .version {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 7px 12px;
-        background: #ff671f09;
-        border: 1px solid #ff671f30;
-        border-radius: 7px;
-        color: #ff9a68;
-        font-size: 12px;
-      }
-
-      .version::before {
-        content: "";
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: var(--accent);
-        box-shadow: 0 0 9px var(--accent);
-      }
-
-      h1 {
-        margin: 24px auto 18px;
-        max-width: 760px;
-        font-size: clamp(36px, 6vw, 65px);
-        font-weight: 700;
-        letter-spacing: -0.045em;
-        line-height: 1.1;
-      }
-
-      h1 span {
-        color: var(--accent);
-      }
-
-      .hero p {
-        max-width: 570px;
-        margin: auto;
-        color: var(--muted);
-        font-size: 16px;
-        line-height: 1.8;
-      }
-
-      .hero-actions {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 30px;
-      }
-
-      .button {
-        display: inline-flex;
-        justify-content: center;
-        align-items: center;
-        gap: 9px;
-        min-height: 44px;
-        padding: 12px 20px;
-        border-radius: 9px;
-        border: 1px solid var(--border);
-        background: #222226;
-        color: white;
-        font-size: 13px;
-        font-weight: 600;
-        transition:
-          background 180ms ease,
-          transform 180ms ease;
-      }
-
-      .button:hover {
-        background: #303035;
-        transform: translateY(-2px);
-      }
-
-      .button.primary {
-        background: #e85a16;
-        border-color: #ff7b3840;
-      }
-
-      .button.primary:hover {
-        background: #f46b25;
-      }
-
-      .button[aria-disabled="true"] {
-        opacity: 0.45;
-        cursor: not-allowed;
-        pointer-events: none;
-      }
-
-      .button svg {
-        width: 17px;
-        height: 17px;
-      }
-
-      .compatibility {
-        margin-top: 22px;
-        color: #777780;
-        font-size: 12px;
-      }
-
-      .section {
-        padding: 35px 0 65px;
-        scroll-margin-top: 30px;
-      }
-
-      .section-heading {
-        margin-bottom: 24px;
-      }
-
-      h2 {
-        font-size: 25px;
-        font-weight: 650;
-        letter-spacing: -0.025em;
-        margin: 0 0 8px;
-      }
-
-      .section-heading p {
-        color: var(--muted);
-        font-size: 13px;
-        margin: 0;
-        line-height: 1.7;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 13px;
-        padding: 24px;
-        transition: border-color 180ms ease;
-      }
-
-      .card:hover {
-        border-color: #ffffff26;
-      }
-
-      .feature-icon {
-        width: 40px;
-        height: 40px;
-        display: grid;
-        place-items: center;
-        background: #ff671f0d;
-        border: 1px solid #ff671f20;
-        border-radius: 9px;
-        color: var(--accent);
-        margin-bottom: 18px;
-      }
-
-      .feature-icon svg {
-        width: 19px;
-        height: 19px;
-      }
-
-      .card h3 {
-        font-size: 15px;
-        margin: 0 0 10px;
-      }
-
-      .card p {
-        margin: 0;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.7;
-      }
-
-      .downloads-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 14px;
-      }
-
-      .download-card {
-        display: flex;
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .download-card .button {
-        margin-top: auto;
-      }
-
-      .download-header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .download-header h3 {
-        margin: 0;
-      }
-
-      .tag {
-        color: var(--muted);
-        background: #ffffff06;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 5px 8px;
-        font-size: 11px;
-      }
-
-      .download-note {
-        color: var(--muted);
-        font-size: 12px;
-        margin-top: 15px;
-        line-height: 1.7;
-      }
-
-      .steps {
-        display: grid;
-        gap: 12px;
-      }
-
-      .step {
-        display: flex;
-        align-items: center;
-        gap: 18px;
-        padding: 19px;
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 11px;
-      }
-
-      .step-number {
-        flex: 0 0 37px;
-        height: 37px;
-        display: grid;
-        place-items: center;
-        border: 1px solid #ff671f25;
-        background: #ff671f0c;
-        color: #ff945d;
-        border-radius: 8px;
-        font-size: 13px;
-        font-weight: 600;
-      }
-
-      .step h3 {
-        margin: 0 0 5px;
-        font-size: 14px;
-      }
-
-      .step p {
-        color: var(--muted);
-        margin: 0;
-        font-size: 13px;
-        line-height: 1.6;
-      }
-
-      .privacy-note {
-        display: flex;
-        align-items: flex-start;
-        gap: 15px;
-        margin-bottom: 65px;
-      }
-
-      .privacy-note svg {
-        flex-shrink: 0;
-        width: 21px;
-        height: 21px;
-        color: var(--green);
-      }
-
-      .privacy-note p {
-        line-height: 1.7;
-      }
-
-      .privacy-note a {
-        color: #ff9a68;
-      }
-
-      footer {
-        border-top: 1px solid var(--border);
-        padding: 26px 0 35px;
-      }
-
-      .footer-content {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 18px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .footer-links {
-        display: flex;
-        gap: 18px;
-      }
-
-      .disclaimer {
-        color: #707078;
-        font-size: 11px;
-        line-height: 1.7;
-        margin: 18px 0 0;
-      }
-
-      @media (max-width: 720px) {
-        .container {
-          width: calc(100% - 32px);
-        }
-
-        .nav-links {
-          display: none;
-        }
-
-        .hero {
-          padding: 75px 0 55px;
-        }
-
-        .grid,
-        .downloads-grid {
-          grid-template-columns: 1fr;
-        }
-
-        .hero-actions .button {
-          width: 100%;
-        }
-
-        .section {
-          padding-bottom: 40px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        html {
-          scroll-behavior: auto;
-        }
-
-        * {
-          transition: none !important;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="./style.css" />
   </head>
-
+  <script src="./script.js" defer></script>
   <body>
-    <div class="container">
-      <nav class="navigation">
+    <header>
+      <nav class="container navigation" aria-label="Main navigation">
         <div class="brand">
           <img src="./favicon.svg" alt="" />
-          RPC SoundCloud
+          <span>RPC SoundCloud</span>
         </div>
-
         <div class="nav-links">
-          <a href="#features">Features</a>
-          <a href="#downloads">Downloads</a>
-          <a href="#installation">Installation</a>
+          <a href="./index.html" aria-current="page">Home</a>
+          <a href="./features.html">Features</a>
+          <a href="./downloads.html">Downloads</a>
+          <a href="./installation.html">Installation</a>
         </div>
       </nav>
+    </header>
 
-      <main>
-        <section class="hero">
-          <span class="version">Version 0.7.0</span>
+    <main class="container">
+      <section class="hero">
+        <div>
+          <span class="eyebrow">Version 0.7.0</span>
+          <h1>Your music.<br /><span>Beyond SoundCloud.</span></h1>
+          <p>Display your SoundCloud activity on Discord in real time.</p>
 
-          <h1>
-            Your music.<br />
-            <span>Your Discord presence.</span>
-          </h1>
-
-          <p>
-            Bring your SoundCloud listening activity to Discord with real-time
-            Rich Presence and seamless integration.
-          </p>
-
-          <div class="hero-actions">
-            <a class="button primary" href="#downloads"> Get started </a>
-
-            <a class="button" href="#installation"> Installation guide </a>
+          <div class="actions">
+            <a class="button primary" href="./downloads.html"> Get started </a>
+            <a class="button" href="./features.html"> Explore features </a>
           </div>
 
-          <div class="compatibility">Windows x64 · Firefox · Zen Browser</div>
-        </section>
-
-        <section class="section" id="features">
-          <div class="section-heading">
-            <h2>Features</h2>
-            <p>
-              Designed to make your listening activity part of your Discord
-              profile.
-            </p>
-          </div>
-
-          <div class="grid">
-            <article class="card">
-              <div class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="M3 12h3l3-7 4 14 3-7h5" />
-                </svg>
-              </div>
-
-              <h3>Real-time presence</h3>
-
-              <p>
-                Automatically display your current track, artist and playback
-                progress on Discord.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <rect x="3" y="3" width="18" height="18" rx="3" />
-                  <circle cx="8.5" cy="8.5" r="1.5" />
-                  <path d="m21 15-5-5L5 21" />
-                </svg>
-              </div>
-
-              <h3>Rich track information</h3>
-
-              <p>
-                Showcase track artwork, artist information and direct links to
-                SoundCloud.
-              </p>
-            </article>
-
-            <article class="card">
-              <div class="feature-icon">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                >
-                  <path d="m13 2-9 12h7l-1 8 10-12h-7z" />
-                </svg>
-              </div>
-
-              <h3>Seamless integration</h3>
-
-              <p>
-                The Windows companion starts automatically through your browser
-                when required.
-              </p>
-            </article>
-          </div>
-        </section>
-
-        <section class="section" id="downloads">
-          <div class="section-heading">
-            <h2>Downloads</h2>
-            <p>Both components are required to enable Discord Rich Presence.</p>
-          </div>
-
-          <div class="downloads-grid">
-            <article class="card download-card">
-              <div class="download-header">
-                <h3>Browser extension</h3>
-                <span class="tag">Firefox / Zen</span>
-              </div>
-
-              <p>
-                Connect your SoundCloud playback activity to the Windows
-                companion.
-              </p>
-
-              <a
-                class="button primary"
-                id="extension-download"
-                aria-disabled="true"
-              >
-                Coming soon on Firefox Add-ons
-              </a>
-            </article>
-
-            <article class="card download-card">
-              <div class="download-header">
-                <h3>Windows companion</h3>
-                <span class="tag">Windows x64</span>
-              </div>
-
-              <p>
-                Native Discord integration with automatic browser configuration.
-              </p>
-
-              <a class="button" id="windows-download" aria-disabled="true">
-                Installer coming soon
-              </a>
-            </article>
-          </div>
-
-          <p class="download-note">
-            Requires Discord Desktop and a compatible Firefox-based browser
-            supporting Native Messaging.
-          </p>
-        </section>
-
-        <section class="section" id="installation">
-          <div class="section-heading">
-            <h2>Installation</h2>
-            <p>A simple one-time setup.</p>
-          </div>
-
-          <div class="steps">
-            <article class="step">
-              <span class="step-number">01</span>
-              <div>
-                <h3>Install the browser extension</h3>
-                <p>Get RPC SoundCloud from Firefox Add-ons.</p>
-              </div>
-            </article>
-
-            <article class="step">
-              <span class="step-number">02</span>
-              <div>
-                <h3>Install the Windows companion</h3>
-                <p>
-                  Download and run the installer, then follow the on-screen
-                  instructions.
-                </p>
-              </div>
-            </article>
-
-            <article class="step">
-              <span class="step-number">03</span>
-              <div>
-                <h3>Start listening</h3>
-                <p>
-                  Open Discord Desktop, visit SoundCloud and play your favorite
-                  tracks.
-                </p>
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <article class="card privacy-note">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-
-          <div>
-            <h3>Privacy by design</h3>
-            <p>
-              No Discord token required. No developer-operated tracking service.
-              Communication with the Discord desktop client takes place locally.
-              Read our
-              <a href="./privacy.html">Privacy Policy</a>
-              for more information.
-            </p>
-          </div>
-        </article>
-      </main>
-
-      <footer>
-        <div class="footer-content">
-          <span>© <span id="year"></span> RPC SoundCloud</span>
-
-          <div class="footer-links">
-            <a href="./privacy.html">Privacy Policy</a>
-            <a href="#installation">Installation</a>
+          <div class="compatibility">
+            Windows x64 &middot; Firefox &middot; Zen Browser
           </div>
         </div>
 
+        <div class="preview">
+          <div class="preview-heading">
+            <span>Rich Presence preview</span>
+            <span class="online">Example</span>
+          </div>
+
+          <div class="presence">
+            <strong>Listening to SoundCloud</strong>
+
+            <div class="track">
+              <div class="artwork">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 12v3M6 9v9M9 5v15M12 8v9M15 4v16M18 8v9M21 11v4"
+                  />
+                </svg>
+              </div>
+
+              <div class="track-info">
+                <strong>Your favorite track</strong>
+                <p>Artist name</p>
+
+                <div class="progress"><span></span></div>
+
+                <div class="times">
+                  <span>01:24</span>
+                  <span>03:20</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <span>RPC SoundCloud &copy; 2026</span>
+          <div class="footer-links">
+            <a href="./privacy.html">Privacy Policy</a>
+          </div>
+        </div>
         <p class="disclaimer">
           An independent project. Not affiliated with or endorsed by SoundCloud,
           Discord, Mozilla or Zen Browser.
         </p>
-      </footer>
-    </div>
-
-    <script>
-      "use strict";
-
-      const config = {
-        extensionUrl: "",
-        windowsUrl:
-          "https://pub-ebdc514ce16c4787b05ea0c4b2f1c58c.r2.dev/RPC-SoundCloud-Setup.exe",
-        windowsAvailable: true,
-      };
-
-      function enableDownload(id, url, label) {
-        if (!url) return;
-
-        const button = document.getElementById(id);
-
-        button.href = url;
-        button.textContent = label;
-        button.removeAttribute("aria-disabled");
-        button.target = "_blank";
-        button.rel = "noopener noreferrer";
-      }
-
-      if (config.extensionUrl) {
-        enableDownload(
-          "extension-download",
-          config.extensionUrl,
-          "Get the extension",
-        );
-      }
-
-      if (config.windowsAvailable) {
-        enableDownload(
-          "windows-download",
-          config.windowsUrl,
-          "Download for Windows",
-        );
-      }
-
-      document.getElementById("year").textContent = new Date().getFullYear();
-    </script>
+      </div>
+    </footer>
   </body>
 </html>

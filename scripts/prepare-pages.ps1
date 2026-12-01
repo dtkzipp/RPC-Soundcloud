@@ -26,8 +26,13 @@ if (Test-Path -LiteralPath $legacyDownloads) {
 
 $files = @(
     "index.html",
+    "features.html",
+    "downloads.html",
+    "installation.html",
     "privacy.html",
-    "favicon.svg"
+    "favicon.svg",
+    "style.css",
+    "script.js"
 )
 
 foreach ($file in $files) {
