@@ -1,11 +1,62 @@
+# .NET build outputs
 **/bin/
 **/obj/
+**/publish/
+**/TestResults/
+**/artifacts/
+
+# Visual Studio
 .vs/
 *.user
 *.suo
-publish/
-*.log
-*.zip
+*.sln.docstates
 
-# ZIPs inside the public website are deliberate downloadable releases.
-!site/downloads/*.zip
+# Visual Studio Code
+.vscode/
+.history/
+
+# Distribution packages
+/dist/
+/build/
+*.exe
+*.dll
+*.pdb
+*.msi
+*.zip
+*.xpi
+*.crx
+
+# Website downloads
+/site/downloads/*
+!/site/downloads/README.md
+
+# Node.js
+node_modules/
+coverage/
+npm-debug.log*
+
+# Local configuration
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.ps1
+
+# Cloudflare
+.wrangler/
+.dev.vars
+.dev.vars.*
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
