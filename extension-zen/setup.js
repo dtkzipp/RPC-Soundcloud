@@ -1,7 +1,7 @@
 "use strict";
 
 const DOWNLOAD_URL =
-  "https://pub-7935a2d3a6604575b2b469d72f35c4fa.r2.dev/RPC-SoundCloud-Setup.exe";
+  "https://pub-ebdc514ce16c4787b05ea0c4b2f1c58c.r2.dev/RPC-SoundCloud-Setup.exe";
 
 const hostStatus = document.getElementById("host-status");
 const discordStatus = document.getElementById("discord-status");
