@@ -48,9 +48,9 @@ public sealed class DiscordIpc : IDisposable
                 125);
             var buttons = new List<object>();
             if (trackUrl is not null)
-                buttons.Add(new { label = "Écouter sur SoundCloud", url = trackUrl });
+                buttons.Add(new { label = "Listen on SoundCloud", url = trackUrl });
             if (artistUrl is not null)
-                buttons.Add(new { label = "Profil de l'artiste", url = artistUrl });
+                buttons.Add(new { label = "View Artist Profile", url = artistUrl });
 
             activity = new
             {
@@ -58,7 +58,8 @@ public sealed class DiscordIpc : IDisposable
                 details = Trim(song.Title, 125),
                 state,
                 timestamps,
-                assets = new {
+                assets = new
+                {
                     large_image = cover,
                     small_image = ValidCover(song.Avatar) ? song.Avatar : null,
                     small_text = ValidCover(song.Avatar) ? Trim(artist, 125) : null

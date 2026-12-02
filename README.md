@@ -20,6 +20,32 @@ RPC SoundCloud connects your SoundCloud listening activity to Discord Rich Prese
 
 The integration communicates locally with Discord Desktop without requiring account credentials or authentication tokens.
 
+## Discord Rich Presence
+
+<table>
+  <tr>
+    <th>Your view</th>
+    <th>Public view</th>
+  </tr>
+  <tr>
+    <td>
+      <img src="./assets/discord-own-view.png" alt="Personal Rich Presence view" width="350" />
+    </td>
+    <td>
+      <img src="./assets/discord-public-view.png" alt="Public Rich Presence view" width="350" />
+    </td>
+  </tr>
+</table>
+
+Other Discord users can interact with your listening activity
+through two dedicated buttons:
+
+- **Listen on SoundCloud** — Open the currently playing track on SoundCloud.
+- **View Artist Profile** — Visit the artist's SoundCloud profile.
+
+Both buttons update automatically based on the current track
+when their corresponding URLs are available.
+
 ## Features
 
 - Real-time track and artist information.
