@@ -30,6 +30,7 @@ $files = @(
     "downloads.html",
     "installation.html",
     "privacy.html",
+    "404.html",
     "favicon.svg",
     "style.css",
     "script.js"
@@ -44,6 +45,13 @@ foreach ($file in $files) {
 
     Copy-Item -LiteralPath $source `
         -Destination $OutputDirectory -Force
+}
+
+$assets = Join-Path $site "assets"
+
+if (Test-Path -LiteralPath $assets) {
+    Copy-Item -LiteralPath $assets `
+        -Destination $OutputDirectory -Recurse -Force
 }
 
 Write-Host ""

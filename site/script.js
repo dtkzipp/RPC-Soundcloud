@@ -22,3 +22,195 @@ document.addEventListener("keydown", (e) => {
     e.preventDefault();
   }
 });
+
+/* Discord Rich Presence preview */
+
+function initPresencePreview() {
+  const preview = document.getElementById("rpc-preview");
+
+  if (!preview) return;
+
+  const tracks = [
+    {
+      title: "LOT OF ME",
+      artist: "Lil Tecca",
+      cover: "./assets/covers/WE LOVE YOU TECCA.webp",
+      avatar: "./assets/artists/Lil Tecca.webp",
+      duration: 123,
+    },
+    {
+      title: "regarde mes mains j'étais obligé de trap",
+      artist: "Lester",
+      cover: "./assets/covers/Lester.webp",
+      avatar: "./assets/artists/Lester.webp",
+      duration: 93,
+    },
+    {
+      title: "Who Knows",
+      artist: "Daniel Caesar",
+      cover: "./assets/covers/Who knows.webp",
+      avatar: "./assets/artists/Daniel Caesar.webp",
+      duration: 226,
+    },
+    {
+      title: "Cum Say Henlo",
+      artist: "GPF & S3RL",
+      cover: "./assets/covers/Cum Say Henlo.webp",
+      avatar: "./assets/artists/GPF.webp",
+      duration: 228,
+    },
+    {
+      title: "two faced",
+      artist: "purc",
+      cover: "./assets/covers/Two faced.webp",
+      avatar: "./assets/artists/purc.webp",
+      duration: 356,
+    },
+  ];
+
+  const title = document.getElementById("preview-title");
+  const artist = document.getElementById("preview-artist");
+  const cover = document.getElementById("preview-cover");
+  const avatar = document.getElementById("preview-avatar");
+  const progress = document.getElementById("preview-progress");
+  const elapsed = document.getElementById("preview-elapsed");
+  const duration = document.getElementById("preview-duration");
+  const previous = document.getElementById("preview-previous");
+  const next = document.getElementById("preview-next");
+  const counter = document.getElementById("preview-counter");
+
+  let currentIndex = 0;
+  let startedAt = Date.now();
+
+  let trackAnimations = [];
+
+  function animateTrackChange() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+
+    trackAnimations.forEach((animation) => animation.cancel());
+
+    const artwork = preview.querySelector(".artwork");
+    const trackInfo = preview.querySelector(".track-info");
+
+    trackAnimations = [artwork, trackInfo].map((element, index) =>
+      element.animate(
+        [
+          {
+            opacity: 0,
+            transform: "translateY(7px)",
+          },
+          {
+            opacity: 1,
+            transform: "translateY(0)",
+          },
+        ],
+        {
+          duration: 450,
+          delay: index * 45,
+          easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+          fill: "backwards",
+        },
+      ),
+    );
+  }
+
+  function formatTime(seconds) {
+    const minutes = Math.floor(seconds / 60);
+    const remaining = Math.floor(seconds % 60);
+
+    return (
+      String(minutes).padStart(2, "0") +
+      ":" +
+      String(remaining).padStart(2, "0")
+    );
+  }
+
+  function prepareImage(element, source, alt) {
+    element.hidden = true;
+    element.alt = alt;
+    element.src = source;
+
+    if (element.complete && element.naturalWidth > 0) {
+      element.hidden = false;
+    }
+  }
+
+  [cover, avatar].forEach((image) => {
+    image.addEventListener("load", () => {
+      image.hidden = false;
+    });
+
+    image.addEventListener("error", () => {
+      image.hidden = true;
+    });
+  });
+
+  function preloadImages() {
+    tracks.forEach((track) => {
+      const coverImage = new Image();
+      const avatarImage = new Image();
+
+      coverImage.src = track.cover;
+      avatarImage.src = track.avatar;
+    });
+  }
+
+  function loadTrack(index, position = 0) {
+    currentIndex = ((index % tracks.length) + tracks.length) % tracks.length;
+
+    const track = tracks[currentIndex];
+
+    title.textContent = track.title;
+    title.title = track.title;
+    artist.textContent = track.artist;
+
+    prepareImage(cover, track.cover, `${track.title} cover`);
+    prepareImage(avatar, track.avatar, track.artist);
+
+    duration.textContent = formatTime(track.duration);
+    counter.textContent = `${currentIndex + 1} / ${tracks.length}`;
+
+    startedAt = Date.now() - position * 1000;
+
+    progress.style.transition = "none";
+
+    updateProgress();
+    animateTrackChange();
+
+    requestAnimationFrame(() => {
+      progress.style.removeProperty("transition");
+    });
+  }
+
+  function updateProgress() {
+    const track = tracks[currentIndex];
+
+    const position = Math.max(0, (Date.now() - startedAt) / 1000);
+
+    if (position >= track.duration) {
+      loadTrack(currentIndex + 1);
+      return;
+    }
+
+    elapsed.textContent = formatTime(position);
+
+    progress.style.width = `${(position / track.duration) * 100}%`;
+  }
+
+  previous.addEventListener("click", () => {
+    loadTrack(currentIndex - 1);
+  });
+
+  next.addEventListener("click", () => {
+    loadTrack(currentIndex + 1);
+  });
+
+  preloadImages();
+  loadTrack(0, 24);
+
+  setInterval(updateProgress, 250);
+}
+
+initPresencePreview();

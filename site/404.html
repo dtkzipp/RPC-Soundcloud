@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#101012" />
+
+    <title>404 — RPC SoundCloud</title>
+
+    <base href="/" />
+
+    <script>
+      if (
+        ["localhost", "127.0.0.1"].includes(location.hostname) &&
+        location.pathname.startsWith("/site/")
+      ) {
+        document.querySelector("base").href = "/site/";
+      }
+    </script>
+
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+
+  <body class="error-page">
+    <main class="error-content">
+      <img class="error-logo" src="./favicon.svg" alt="RPC SoundCloud" />
+
+      <span class="eyebrow">Page not found</span>
+
+      <h1 class="error-code">404</h1>
+
+      <h2>Lost in the sound.</h2>
+
+      <p>The page you're looking for doesn't exist.</p>
+
+      <a class="button primary" href="./index.html">
+        <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5m7-7-7 7 7 7" />
+        </svg>
+        Back to home
+      </a>
+    </main>
+
+    <footer>
+      <div class="container error-footer">RPC SoundCloud &copy; 2026</div>
+    </footer>
+  </body>
+</html>
