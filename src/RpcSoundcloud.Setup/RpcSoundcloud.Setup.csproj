@@ -7,12 +7,14 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <AssemblyName>RPC-SoundCloud-Setup</AssemblyName>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <Version>0.8.1</Version>
     <Product>RPC SoundCloud</Product>
     <Company>dtkzipp</Company>
   </PropertyGroup>
 
   <ItemGroup>
+    <Resource Include="Assets\app.ico" />
   <EmbeddedResource
     Include="../../dist/setup-payload/RpcSoundcloud.Host.exe"
     LogicalName="RpcSoundcloud.Host.exe"
