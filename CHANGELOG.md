@@ -2,6 +2,16 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.1]
+
+- Refined installer layout, typography and integration details.
+- Visual update for testing the Windows installer upgrade from 0.8.0.
+- Browser extension unchanged.
+
+## Windows [0.8.0]
+
+- Versioned Windows updates through GitHub Releases with SHA-256 verification.
+
 ## [0.7.1] - Unreleased
 
 ### Added

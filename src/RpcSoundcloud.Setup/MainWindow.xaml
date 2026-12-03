@@ -2,8 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="RPC SoundCloud Setup"
-        Width="520"
-        Height="450"
+        Width="580"
+        Height="530"
         ResizeMode="NoResize"
         WindowStartupLocation="CenterScreen"
         Background="#141416"
@@ -30,7 +30,7 @@
                 <Setter.Value>
                     <ControlTemplate TargetType="Button">
                         <Border Background="{TemplateBinding Background}"
-                                CornerRadius="7"
+                                CornerRadius="9"
                                 Padding="{TemplateBinding Padding}">
                             <ContentPresenter
                                 HorizontalAlignment="Center"
@@ -62,8 +62,11 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
+            <Border Background="#332218" CornerRadius="7" Padding="10,5" HorizontalAlignment="Left" Margin="0,0,0,12">
+                <TextBlock Text="WINDOWS COMPANION" Foreground="#FF9D60" FontSize="10" FontWeight="SemiBold"/>
+            </Border>
             <TextBlock Text="RPC SoundCloud"
-                       FontSize="26"
+                       FontSize="30"
                        FontWeight="SemiBold"/>
 
             <TextBlock x:Name="VersionText" Text="Windows Companion"
@@ -76,7 +79,7 @@
         </StackPanel>
 
         <StackPanel Grid.Row="1"
-                    Margin="0,24,0,10">
+                    Margin="0,20,0,10">
 
             <TextBlock x:Name="StatusTitle"
                        Text="Ready to install"
@@ -90,13 +93,14 @@
                        FontSize="13"
                        Margin="0,10,0,22"/>
 
-            <Border Background="#1E1E22"
+            <Border Background="#1C1C20"
                     BorderBrush="#323238"
                     BorderThickness="1"
                     CornerRadius="10"
                     Padding="16">
 
                 <StackPanel>
+                    <TextBlock Text="Integration details" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,14"/>
                     <TextBlock Text="✓  Firefox and Zen Browser"
                                Foreground="#84D9A6"
                                Margin="0,0,0,10"/>
@@ -106,7 +110,8 @@
                                Margin="0,0,0,10"/>
 
                     <TextBlock Text="✓  No administrator access required"
-                               Foreground="#84D9A6"/>
+                               Foreground="#84D9A6" Margin="0,0,0,10"/>
+                    <TextBlock Text="✓  Versioned updates via GitHub" Foreground="#84D9A6"/>
                 </StackPanel>
 
             </Border>
@@ -126,7 +131,7 @@
 
         </StackPanel>
 
-        <Grid Grid.Row="2">
+        <Grid Grid.Row="2" Margin="0,12,0,0">
             <StackPanel Orientation="Horizontal"
                         HorizontalAlignment="Left">
 
@@ -146,7 +151,7 @@
 
                 <Button x:Name="InstallButton"
                         Content="Install"
-                        Background="#EA651B"
+                        Background="#F97316"
                         Click="Install_Click"/>
 
             </StackPanel>
