@@ -2,6 +2,12 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.3]
+
+- Permanent installer and Start menu shortcut.
+- Optional Windows notification when a newer release is detected by the companion.
+- Uninstall support when launched from the installed shortcut.
+
 ## Windows [0.8.2]
 
 - Added the branded multi-resolution Windows installer icon.

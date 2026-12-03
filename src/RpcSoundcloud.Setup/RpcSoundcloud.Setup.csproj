@@ -6,14 +6,17 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>RPC-SoundCloud-Setup</AssemblyName>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>0.8.2</Version>
+    <Version>0.8.3</Version>
     <Product>RPC SoundCloud</Product>
     <Company>dtkzipp</Company>
   </PropertyGroup>
 
   <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
     <Resource Include="Assets\app.ico" />
   <EmbeddedResource
     Include="../../dist/setup-payload/RpcSoundcloud.Host.exe"

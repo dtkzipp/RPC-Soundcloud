@@ -15,6 +15,8 @@ DateTimeOffset retryAfter = DateTimeOffset.MinValue;
 const int MinRpcIntervalSeconds = 4;
 bool discordConnected = false;
 
+_ = UpdateCheck.RunAsync();
+
 while (true)
 {
     JsonDocument? message;

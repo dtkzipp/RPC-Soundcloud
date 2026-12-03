@@ -222,6 +222,7 @@ public partial class MainWindow : Window
     {
         EnsureHostStopped();
 
+        InstalledLauncher.RemoveShortcut();
         Registry.CurrentUser.DeleteSubKeyTree(
             RegistryPath,
             false);
@@ -291,6 +292,7 @@ public partial class MainWindow : Window
         try
         {
             await Task.Run(Install);
+            InstalledLauncher.Install();
             StatusDescription.Text = "Open Firefox or Zen, launch Discord and play a track.";
             StatusMessage.Text = "Installation completed successfully.";
         }
@@ -320,6 +322,31 @@ public partial class MainWindow : Window
 
         SetBusy(true);
 
+        try
+        {
+            if (InstalledLauncher.IsRunningInstalled)
+            {
+                EnsureHostStopped();
+                InstalledLauncher.StartUninstallHelper();
+                Application.Current.Shutdown();
+                return;
+            }
+            await UninstallLocalAsync();
+        }
+        catch (Exception ex)
+        {
+            StatusMessage.Text = "Uninstallation failed: " + ex.Message;
+        }
+        finally
+        {
+            SetBusy(false);
+            RefreshStatus();
+        }
+    }
+
+    internal async Task UninstallLocalAsync()
+    {
+        SetBusy(true);
         try
         {
             await Task.Run(Uninstall);

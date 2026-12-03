@@ -8,6 +8,28 @@ public partial class App : Application
     {
         base.OnStartup(e);
         ShutdownMode = ShutdownMode.OnExplicitShutdown;
+        if (e.Args.Length == 1 && e.Args[0] == "--notify-update")
+        {
+            UpdateNotification.Show();
+            return;
+        }
+
+        bool uninstall = e.Args.Length == 2 && e.Args[0] == "--uninstall-local";
+        if (uninstall)
+        {
+            try
+            {
+                if (!int.TryParse(e.Args[1], out var id)) throw new InvalidOperationException("Invalid parent process.");
+                await InstalledLauncher.WaitForParentAsync(id);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "RPC SoundCloud");
+                Shutdown();
+                return;
+            }
+        }
+
         bool install = e.Args.Length == 1 && e.Args[0] == "--install-update";
         if (e.Args.Length == 3 && e.Args[0] == "--replace-installer" &&
             int.TryParse(e.Args[1], out var parent))
@@ -32,5 +54,6 @@ public partial class App : Application
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         window.Show();
         if (install) await window.InstallLocalAsync();
+        if (uninstall) await window.UninstallLocalAsync();
     }
 }

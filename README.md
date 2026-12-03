@@ -81,6 +81,8 @@ The Windows companion is launched automatically through Native Messaging.
 
 ## Windows updates
 
+From Windows 0.8.3, the installer keeps a copy in the current user's local application data and creates a Start menu shortcut named RPC SoundCloud. The original download can be deleted after successful installation. The native companion checks for stable releases when launched, at most once every 12 hours after a successful check, and can display a Windows notification once per new version. No startup task or automatic installation is added. Close the browser before applying an update. Uninstall removes the shortcut and installed files. Windows notifications may be suppressed by system settings.
+
 Starting with Windows installer 0.8.0, Install / Update / Repair checks public GitHub Releases for newer stable Windows packages. The installer verifies the SHA-256 checksum and version before launching the replacement. Close Firefox and Zen before updating the companion. If GitHub cannot be reached, local installation is offered explicitly. Older installers must be downloaded again once to gain this feature.
 
 The update check contacts GitHub and does not send playback metadata or account credentials. Checksums protect against corrupted downloads; they are not a substitute for code signing.
