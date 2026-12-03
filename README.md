@@ -7,7 +7,7 @@
 
 A Discord Rich Presence integration for SoundCloud, designed for Firefox and Zen Browser on Windows.
 
-Independently created and developed by **DtkZipp**.
+Independently created and developed by **dtkzipp**.
 
 [Official website](https://rpc-soundcloud.pages.dev/) ·
 [Downloads](https://rpc-soundcloud.pages.dev/downloads.html) ·
@@ -198,7 +198,7 @@ and release notes.
 
 ## Author & Credits
 
-**DtkZipp — Original creator and developer.**
+**dtkzipp — Original creator and developer.**
 
 ## License
 
@@ -213,7 +213,7 @@ of the original attribution are prohibited.
 
 See the [LICENSE](./LICENSE) file for full terms.
 
-Copyright © 2026 DtkZipp.
+Copyright © 2026 dtkzipp.
 
 Third-party components and trademarks remain the property of their respective owners.
 
