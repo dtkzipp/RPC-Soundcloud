@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="RPC SoundCloud Setup"
         Icon="Assets/app.ico"
-        Width="580"
-        Height="610"
+        Width="550"
+        Height="450"
         ResizeMode="NoResize"
         WindowStartupLocation="Manual"
         Background="#141416"
@@ -20,7 +20,7 @@
             <Setter Property="BorderThickness"
                     Value="0"/>
             <Setter Property="Padding"
-                    Value="18,11"/>
+                    Value="16,10"/>
             <Setter Property="Cursor"
                     Value="Hand"/>
             <Setter Property="FontSize"
@@ -55,7 +55,7 @@
         </Style>
     </Window.Resources>
 
-    <Grid Margin="28">
+    <Grid Margin="24">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="*"/>
@@ -63,117 +63,72 @@
         </Grid.RowDefinitions>
 
         <StackPanel>
-            <Border Background="#332218" CornerRadius="7" Padding="10,5" HorizontalAlignment="Left" Margin="0,0,0,12">
-                <TextBlock Text="WINDOWS COMPANION" Foreground="#FF9D60" FontSize="10" FontWeight="SemiBold"/>
-            </Border>
-            <TextBlock Text="RPC SoundCloud"
-                       FontSize="30"
-                       FontWeight="SemiBold"/>
-
+            <TextBlock Text="RPC SoundCloud" FontSize="26" FontWeight="SemiBold"/>
             <TextBlock x:Name="VersionText" Text="Windows Companion"
-                       Foreground="#96969F"
-                       FontSize="12"
-                       Margin="0,6,0,20"/>
-
-            <Border Height="1"
-                    Background="#303036"/>
+                       Foreground="#96969F" FontSize="12" Margin="0,4,0,14"/>
+            <Border Height="1" Background="#303036"/>
         </StackPanel>
 
-        <StackPanel Grid.Row="1"
-                    Margin="0,20,0,10">
+        <ScrollViewer Grid.Row="1" Margin="0,14,0,12"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                      Focusable="False">
+            <StackPanel>
+                <TextBlock x:Name="StatusTitle" Text="Ready to install"
+                           FontSize="18" FontWeight="SemiBold"/>
+                <TextBlock x:Name="StatusDescription"
+                           Text="Connect SoundCloud to Discord Rich Presence."
+                           TextWrapping="Wrap" Foreground="#B2B2BC"
+                           FontSize="13" Margin="0,6,0,12"/>
 
-            <TextBlock x:Name="StatusTitle"
-                       Text="Ready to install"
-                       FontSize="20"
-                       FontWeight="SemiBold"/>
+                <Border Background="#1C1C20" BorderBrush="#323238"
+                        BorderThickness="1" CornerRadius="8" Padding="12">
+                    <StackPanel>
+                        <TextBlock Text="Integration details" FontSize="12"
+                                   FontWeight="SemiBold" Margin="0,0,0,8"/>
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Text="✓  Firefox and Zen" Foreground="#84D9A6"
+                                       FontSize="12" TextWrapping="Wrap" Margin="0,0,8,6"/>
+                            <TextBlock Grid.Column="1" Text="✓  Automatic configuration"
+                                       Foreground="#84D9A6" FontSize="12" TextWrapping="Wrap"
+                                       Margin="0,0,0,6"/>
+                            <TextBlock Grid.Row="1" Text="✓  No admin required"
+                                       Foreground="#84D9A6" FontSize="12" TextWrapping="Wrap"
+                                       Margin="0,0,8,0"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="✓  GitHub updates"
+                                       Foreground="#84D9A6" FontSize="12" TextWrapping="Wrap"/>
+                        </Grid>
+                    </StackPanel>
+                </Border>
 
-            <TextBlock x:Name="StatusDescription"
-                       Text="Connect your SoundCloud listening activity to Discord Rich Presence."
-                       TextWrapping="Wrap"
-                       Foreground="#B2B2BC"
-                       FontSize="13"
-                       Margin="0,10,0,22"/>
+                <Border BorderBrush="#F97316" BorderThickness="2,0,0,0"
+                        Padding="9,2,0,2" Margin="0,12,0,0">
+                    <TextBlock Text="Close Firefox and Zen before installing, updating or uninstalling."
+                               Foreground="#FFB780" FontSize="12" TextWrapping="Wrap"/>
+                </Border>
 
-            <Border Background="#1C1C20"
-                    BorderBrush="#323238"
-                    BorderThickness="1"
-                    CornerRadius="10"
-                    Padding="16">
-
-                <StackPanel>
-                    <TextBlock Text="Integration details" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,14"/>
-                    <TextBlock Text="✓  Firefox and Zen Browser"
-                               Foreground="#84D9A6"
-                               Margin="0,0,0,10"/>
-
-                    <TextBlock Text="✓  Automatic configuration"
-                               Foreground="#84D9A6"
-                               Margin="0,0,0,10"/>
-
-                    <TextBlock Text="✓  No administrator access required"
-                               Foreground="#84D9A6" Margin="0,0,0,10"/>
-                    <TextBlock Text="✓  Versioned updates via GitHub" Foreground="#84D9A6"/>
-                </StackPanel>
-
-            </Border>
-
-            <Border Background="#332218"
-                    BorderBrush="#694325"
-                    BorderThickness="1"
-                    CornerRadius="8"
-                    Padding="12,10"
-                    Margin="0,14,0,0">
-                <StackPanel>
-                    <TextBlock Text="Before installing or updating"
-                               Foreground="#FFB780"
-                               FontWeight="SemiBold"
-                               FontSize="12"/>
-                    <TextBlock Text="Close Firefox and Zen Browser completely before proceeding. Reopen your browser when finished."
-                               Foreground="#E1C5AE"
-                               TextWrapping="Wrap"
-                               FontSize="12"
-                               Margin="0,4,0,0"/>
-                </StackPanel>
-            </Border>
-
-            <ProgressBar x:Name="InstallProgress"
-                         Height="5"
-                         Margin="0,10,0,0"
-                         Foreground="#F97316"
-                         Background="#29292E"
-                         Visibility="Collapsed"/>
-
-            <TextBlock x:Name="StatusMessage"
-                       Foreground="#96969F"
-                       TextWrapping="Wrap"
-                       Margin="0,12,0,0"
-                       FontSize="12"/>
-
-        </StackPanel>
-
-        <Grid Grid.Row="2" Margin="0,12,0,0">
-            <StackPanel Orientation="Horizontal"
-                        HorizontalAlignment="Left">
-
-                <Button x:Name="UninstallButton"
-                        Content="Uninstall"
-                        Click="Uninstall_Click"/>
-
+                <ProgressBar x:Name="InstallProgress" Height="4" Margin="0,10,0,0"
+                             Foreground="#F97316" Background="#29292E" Visibility="Collapsed"/>
+                <TextBlock x:Name="StatusMessage" Foreground="#B2B2BC"
+                           TextWrapping="Wrap" Margin="0,8,0,0" FontSize="12"/>
             </StackPanel>
+        </ScrollViewer>
 
-            <StackPanel Orientation="Horizontal"
-                        HorizontalAlignment="Right">
-
-                <Button x:Name="CloseButton"
-                        Content="Close"
-                        Click="Close_Click"
-                        Margin="0,0,10,0"/>
-
-                <Button x:Name="InstallButton"
-                        Content="Install"
-                        Background="#F97316"
+        <Grid Grid.Row="2">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button x:Name="UninstallButton" Content="Uninstall" Click="Uninstall_Click"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button x:Name="CloseButton" Content="Close" Click="Close_Click" Margin="0,0,8,0"/>
+                <Button x:Name="InstallButton" Content="Install" Background="#F97316"
                         Click="Install_Click"/>
-
             </StackPanel>
         </Grid>
     </Grid>

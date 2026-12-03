@@ -2,6 +2,12 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.9]
+
+- Simplify the installer layout with compact integration details and browser-closure notice.
+- Keep action buttons visible and allow scrolling for longer status messages.
+- Browser extension unchanged.
+
 ## Windows [0.8.8]
 
 - Display a clear browser-closure notice in the installer and on the official downloads page.

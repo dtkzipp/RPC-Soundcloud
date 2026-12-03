@@ -54,7 +54,7 @@ public partial class MainWindow : Window
         };
         Closing += (_, _) => WindowPlacement.Save(this);
 
-        VersionText.Text = $"Windows Companion · Version {WindowsUpdater.VersionLabel}";
+        VersionText.Text = $"Windows Companion · {WindowsUpdater.VersionLabel}";
         RefreshStatus();
     }
 
@@ -113,6 +113,10 @@ public partial class MainWindow : Window
         StatusTitle.Text = installed
             ? "RPC SoundCloud is installed"
             : "Ready to install";
+
+        StatusDescription.Text = installed
+            ? "Manage your Windows companion."
+            : "Connect SoundCloud to Discord Rich Presence.";
 
         InstallButton.Content = installed
             ? "Update / Repair"
@@ -301,8 +305,7 @@ public partial class MainWindow : Window
         {
             await Task.Run(Install);
             InstalledLauncher.Install();
-            StatusDescription.Text = "Open Firefox or Zen, launch Discord and play a track.";
-            StatusMessage.Text = "Installation completed successfully.";
+            StatusMessage.Text = "Installed successfully. Reopen your browser.";
         }
         catch (Exception ex)
         {
@@ -358,9 +361,6 @@ public partial class MainWindow : Window
         try
         {
             await Task.Run(Uninstall);
-
-            StatusDescription.Text =
-                "The Windows companion has been removed.";
 
             StatusMessage.Text =
                 "Uninstallation completed successfully.";
