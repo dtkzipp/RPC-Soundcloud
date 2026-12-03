@@ -220,24 +220,52 @@ async function initInstallerChecksum() {
   const value = document.getElementById("installer-checksum");
   const button = document.getElementById("copy-checksum");
   const feedback = document.getElementById("checksum-feedback");
-  if (!value || !button || !feedback) return;
+  const download = document.getElementById("windows-download");
+  const label = document.getElementById("windows-download-label");
+  const meta = document.getElementById("windows-release-meta");
+  const releaseLink = document.getElementById("windows-release-link");
+  if (!value || !button || !feedback || !download || !label || !meta || !releaseLink) return;
+
+  const repository = "dtkzipp/RPC-Soundcloud";
+  const filename = "RPC-SoundCloud-Setup.exe";
+  const releases = "https://github.com/" + repository + "/releases";
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 10000);
 
   try {
-    const response = await fetch("./assets/installer-checksum.json", {
-      cache: "no-cache",
-    });
-    if (!response.ok) throw new Error("Checksum unavailable");
-
-    const reference = await response.json();
-    if (
-      reference.filename !== "RPC-SoundCloud-Setup.exe" ||
-      typeof reference.sha256 !== "string" ||
-      !/^[a-f0-9]{64}$/i.test(reference.sha256)
-    ) {
-      return;
+    const response = await fetch(
+      "https://api.github.com/repos/" + repository + "/releases?per_page=30",
+      { headers: { Accept: "application/vnd.github+json" }, signal: controller.signal, credentials: "omit" }
+    );
+    if (!response.ok) throw new Error("Release metadata unavailable");
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error("Invalid release metadata");
+    const candidates = data
+      .filter((release) => !release.draft && !release.prerelease &&
+        /^windows-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(release.tag_name))
+      .map((release) => ({
+        release,
+        version: release.tag_name.slice(9).split(".").map(Number),
+      }))
+      .filter(({ version }) => version.every(Number.isSafeInteger))
+      .sort((a, b) => b.version[0] - a.version[0] ||
+        b.version[1] - a.version[1] || b.version[2] - a.version[2]);
+    if (!candidates.length) throw new Error("No stable Windows release");
+    const { release, version } = candidates[0];
+    const installer = release.assets.find((asset) => asset.name === filename && asset.state === "uploaded");
+    const checksumFile = release.assets.find((asset) => asset.name === filename + ".sha256" && asset.state === "uploaded");
+    if (!installer || !checksumFile || !/^sha256:[a-f0-9]{64}$/i.test(installer.digest || "") ||
+        !Number.isSafeInteger(installer.size) || installer.size <= 0) {
+      throw new Error("Incomplete Windows release");
     }
 
-    const checksum = reference.sha256.toUpperCase();
+    const checksum = installer.digest.slice(7).toUpperCase();
+    const tag = encodeURIComponent(release.tag_name);
+    download.href = releases + "/download/" + tag + "/" + filename;
+    releaseLink.href = releases + "/tag/" + tag;
+    label.textContent = "Download for Windows";
+    meta.textContent = "Windows x64 · v" + version.join(".") + " · " +
+      (installer.size / 1048576).toFixed(2) + " MiB";
     value.textContent = checksum;
     button.disabled = !navigator.clipboard;
 
@@ -245,7 +273,6 @@ async function initInstallerChecksum() {
       feedback.textContent = "Copy is available over HTTPS or localhost.";
       return;
     }
-
     button.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(checksum);
@@ -255,7 +282,11 @@ async function initInstallerChecksum() {
       }
     });
   } catch {
-    feedback.textContent = "The reference checksum could not be loaded.";
+    meta.textContent = "Windows x64 · Release details unavailable";
+    value.textContent = "Checksum unavailable.";
+    feedback.textContent = "Open GitHub Releases to download the installer and its matching .sha256 file.";
+  } finally {
+    clearTimeout(timeout);
   }
 }
 

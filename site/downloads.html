@@ -70,17 +70,18 @@
           </h2>
           <p>Native Discord integration.</p>
 
-          <div class="meta">Windows x64 &middot; 97.74 MiB</div>
+          <div class="meta" id="windows-release-meta" aria-live="polite">Windows x64 &middot; Checking latest release…</div>
 
           <a
             class="button primary"
-            href="https://pub-ebdc514ce16c4787b05ea0c4b2f1c58c.r2.dev/RPC-SoundCloud-Setup.exe"
+            id="windows-download"
+            href="https://github.com/dtkzipp/RPC-Soundcloud/releases"
           >
             <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 3v12m-5-5 5 5 5-5" />
               <path d="M5 15v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" />
             </svg>
-            Download for Windows
+            <span id="windows-download-label">View Windows releases</span>
           </a>
         </article>
       </section>
@@ -134,8 +135,9 @@
           <h3>RPC-SoundCloud-Setup.exe · SHA-256</h3>
           <button class="button" id="copy-checksum" type="button" disabled>Copy checksum</button>
         </div>
-        <code class="checksum-value" id="installer-checksum" aria-live="polite">Reference checksum not yet published.</code>
+        <code class="checksum-value" id="installer-checksum" aria-live="polite">Loading release checksum…</code>
         <p id="checksum-feedback" aria-live="polite"></p>
+        <p><a id="windows-release-link" href="https://github.com/dtkzipp/RPC-Soundcloud/releases">View release and checksum file on GitHub</a></p>
         <h3>Verify with PowerShell</h3>
         <p>Open PowerShell in the folder containing the downloaded installer, then run:</p>
         <pre class="checksum-value"><code>Get-FileHash -Algorithm SHA256 -LiteralPath ".\RPC-SoundCloud-Setup.exe"</code></pre>

@@ -64,6 +64,6 @@ Write-Host "Deployment directory:"
 Write-Host $OutputDirectory
 Write-Host ""
 Write-Host "Extension distribution: Mozilla Add-ons"
-Write-Host "Windows distribution: Cloudflare R2"
+Write-Host "Windows distribution: GitHub Releases"
 Write-Host "Website hosting: Cloudflare Pages"
 Write-Host ""
