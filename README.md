@@ -79,6 +79,21 @@ The Windows companion is launched automatically through Native Messaging.
 
 [Download RPC SoundCloud](https://rpc-soundcloud.pages.dev/downloads.html)
 
+## Windows updates
+
+Starting with Windows installer 0.8.0, Install / Update / Repair checks public GitHub Releases for newer stable Windows packages. The installer verifies the SHA-256 checksum and version before launching the replacement. Close Firefox and Zen before updating the companion. If GitHub cannot be reached, local installation is offered explicitly. Older installers must be downloaded again once to gain this feature.
+
+The update check contacts GitHub and does not send playback metadata or account credentials. Checksums protect against corrupted downloads; they are not a substitute for code signing.
+
+Windows releases are independent of browser extension releases. To publish a new Windows version, commit your changes, then create and push a new version tag:
+
+```powershell
+git tag windows-v0.8.0
+git push origin windows-v0.8.0
+```
+
+GitHub Actions builds and publishes the installer and its checksum. Use a new, higher version tag for every subsequent Windows release. A regular push does not publish an update. The workflow can also be run manually to build a test artifact without publishing.
+
 ## Windows Security & Code Signing
 
 > [!IMPORTANT]

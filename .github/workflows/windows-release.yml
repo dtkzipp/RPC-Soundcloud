@@ -1,0 +1,58 @@
+name: Windows release
+on:
+  push:
+    tags:
+      - 'windows-v*'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Determine version
+        id: version
+        shell: pwsh
+        run: |
+          $version = ([xml](Get-Content src/RpcSoundcloud.Setup/RpcSoundcloud.Setup.csproj -Raw)).Project.PropertyGroup.Version
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            if ($env:GITHUB_REF_NAME -notmatch '^windows-v([0-9]+\.[0-9]+\.[0-9]+)$') { throw 'Invalid Windows release tag' }
+            $version = $Matches[1]
+          }
+          "value=$version" >> $env:GITHUB_OUTPUT
+      - name: Build and verify package
+        shell: pwsh
+        run: |
+          ./scripts/package-windows.ps1 -Version "${{ steps.version.outputs.value }}"
+          $file = 'dist/RPC-SoundCloud-Setup.exe'
+          $hash = (Get-FileHash -Algorithm SHA256 $file).Hash
+          Set-Content -Path "$file.sha256" -Value $hash -Encoding ascii
+          $actual = (Get-Item $file).VersionInfo.FileVersion
+          if ([version]$actual -ne [version]("${{ steps.version.outputs.value }}.0")) { throw "Version mismatch: $actual" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installer
+          path: |
+            dist/RPC-SoundCloud-Setup.exe
+            dist/RPC-SoundCloud-Setup.exe.sha256
+          if-no-files-found: error
+  publish:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-installer
+          path: release
+      - name: Publish stable Windows release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" release/RPC-SoundCloud-Setup.exe release/RPC-SoundCloud-Setup.exe.sha256 --repo "$GITHUB_REPOSITORY" --verify-tag --title "RPC SoundCloud Windows ${GITHUB_REF_NAME#windows-v}" --generate-notes

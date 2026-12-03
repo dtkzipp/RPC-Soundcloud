@@ -1,6 +1,8 @@
 
 param(
-    [string]$OutputDirectory = ""
+    [string]$OutputDirectory = "",
+    [ValidatePattern('^\d+\.\d+\.\d+$')]
+    [string]$Version = "0.8.0"
 )
 
 $ErrorActionPreference = "Stop"
@@ -38,6 +40,7 @@ Write-Host "Building native host..." -ForegroundColor Cyan
 
 dotnet publish $hostProject `
     -c Release `
+    -p:Version=$Version `
     -r win-x64 `
     --self-contained true `
     -p:PublishSingleFile=true `
@@ -62,6 +65,7 @@ Write-Host "Building Windows installer..." -ForegroundColor Cyan
 
 dotnet publish $setupProject `
     -c Release `
+    -p:Version=$Version `
     -r win-x64 `
     --self-contained true `
     -p:PublishSingleFile=true `

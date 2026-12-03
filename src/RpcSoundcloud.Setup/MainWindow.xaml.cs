@@ -49,6 +49,7 @@ public partial class MainWindow : Window
 
         SourceInitialized += (_, _) => ApplyWindowTheme();
 
+        VersionText.Text = $"Windows Companion · Version {WindowsUpdater.VersionLabel}";
         RefreshStatus();
     }
 
@@ -238,22 +239,64 @@ public partial class MainWindow : Window
         RoutedEventArgs e)
     {
         SetBusy(true);
-        StatusMessage.Text = "Installing...";
+        StatusMessage.Text = "Checking for updates...";
 
         try
         {
-            await Task.Run(Install);
+            string? update = null;
+            try
+            {
+                update = await WindowsUpdater.DownloadUpdateAsync();
+            }
+            catch (Exception ex)
+            {
+                var choice = MessageBox.Show(
+                    "Update check failed: " + ex.Message +
+                    "\n\nInstall or repair using this local installer instead?",
+                    "RPC SoundCloud", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+                if (choice != MessageBoxResult.Yes)
+                {
+                    StatusMessage.Text = "Update cancelled.";
+                    return;
+                }
+            }
 
-            StatusDescription.Text =
-                "Open Firefox or Zen, launch Discord and play a track.";
+            if (update is not null)
+            {
+                WindowsUpdater.StartReplacement(update);
+                Application.Current.Shutdown();
+                return;
+            }
 
-            StatusMessage.Text =
-                "Installation completed successfully.";
+            await InstallLocalAsync();
+
+
         }
         catch (Exception ex)
         {
             StatusMessage.Text =
                 "Installation failed: " + ex.Message;
+        }
+        finally
+        {
+            SetBusy(false);
+            RefreshStatus();
+        }
+    }
+
+    internal async Task InstallLocalAsync()
+    {
+        SetBusy(true);
+        StatusMessage.Text = "Installing...";
+        try
+        {
+            await Task.Run(Install);
+            StatusDescription.Text = "Open Firefox or Zen, launch Discord and play a track.";
+            StatusMessage.Text = "Installation completed successfully.";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage.Text = "Installation failed: " + ex.Message;
         }
         finally
         {
