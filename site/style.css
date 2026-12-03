@@ -1729,3 +1729,72 @@ footer {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+.changelog-switch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 30px;
+}
+
+.changelog-switch a {
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.changelog-switch a:hover,
+.changelog-switch a:focus-visible {
+  border-color: #ff9a68;
+  color: #ff9a68;
+}
+
+.changelog-section {
+  scroll-margin-top: 180px;
+  margin-bottom: 36px;
+}
+
+.changelog-heading {
+  margin-bottom: 16px;
+}
+
+.changelog-heading h2 {
+  margin: 0 0 6px;
+  font-size: 22px;
+}
+
+.changelog-heading p,
+.changelog-date,
+#windows-changelog-status {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.changelog-date {
+  margin-top: 8px;
+}
+
+.changelog-source a,
+.changelog-release-link {
+  color: #ff9a68;
+  font-size: 13px;
+}
+
+.changelog-release-link {
+  display: inline-block;
+  margin-top: 14px;
+}
+
+.changelog-source a:hover,
+.changelog-release-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 800px) {
+  .changelog-section {
+    scroll-margin-top: 230px;
+  }
+}

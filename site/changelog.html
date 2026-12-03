@@ -33,10 +33,28 @@
         <h1>What's <span>new.</span></h1>
         <p>Release notes and development history for RPC SoundCloud.</p>
       </section>
-      <section class="documentation-list" aria-label="Version history">
+      <nav class="changelog-switch" aria-label="Changelog categories">
+        <a href="#windows-history">Windows Companion</a>
+        <a href="#extension-history">Browser Extension</a>
+      </nav>
+      <section id="windows-history" class="changelog-section" aria-labelledby="windows-history-title">
+        <div class="changelog-heading">
+          <h2 id="windows-history-title">Windows Companion</h2>
+          <p>Installer, native companion and Windows updates.</p>
+        </div>
+        <p id="windows-changelog-status" role="status">Loading published Windows releases…</p>
+        <div id="windows-changelog-list" class="documentation-list"></div>
+        <noscript><p>JavaScript is required to load the release history.</p></noscript>
+        <p class="changelog-source"><a href="https://github.com/dtkzipp/RPC-Soundcloud/releases" target="_blank" rel="noopener noreferrer">View all GitHub releases</a></p>
+      </section>
+      <section id="extension-history" class="documentation-list changelog-section" aria-labelledby="extension-history-title">
+        <div class="changelog-heading">
+          <h2 id="extension-history-title">Browser Extension</h2>
+          <p>Firefox and Zen Browser extension history.</p>
+        </div>
         <article class="card documentation-card">
           <div class="documentation-heading">
-            <h2>Version 0.7.1</h2>
+            <h3>Version 0.7.1</h3>
             <span class="release-status pending">Pending review</span>
           </div>
           <p>Awaiting Firefox Add-ons approval.</p>
@@ -62,7 +80,7 @@
         </article>
         <article class="card documentation-card">
           <div class="documentation-heading">
-            <h2>Version 0.7.0</h2>
+            <h3>Version 0.7.0</h3>
             <span class="documentation-label">Earlier version</span>
           </div>
           <h3>Features</h3>

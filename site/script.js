@@ -291,3 +291,117 @@ async function initInstallerChecksum() {
 }
 
 initInstallerChecksum();
+
+
+/* Windows release history: published releases + curated source notes. */
+function parseWindowsNotes(markdown) {
+  const notes = new Map();
+  let current = null;
+  for (const line of markdown.split(/\r?\n/)) {
+    if (/^##\s/.test(line)) {
+      const match = /^## Windows \[(\d+\.\d+\.\d+)\]\s*$/.exec(line);
+      current = match ? match[1] : null;
+      if (current) notes.set(current, []);
+    } else if (current && /^-\s+/.test(line)) {
+      notes.get(current).push(line.replace(/^-\s+/, ""));
+    }
+  }
+  return notes;
+}
+
+async function initWindowsChangelog() {
+  const list = document.getElementById("windows-changelog-list");
+  const status = document.getElementById("windows-changelog-status");
+  if (!list || !status) return;
+  const repo = "dtkzipp/RPC-Soundcloud";
+  const api = "https://api.github.com/repos/" + repo;
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  const options = { signal: controller.signal, credentials: "omit" };
+
+  try {
+    const notesTask = fetch("https://raw.githubusercontent.com/" + repo + "/main/CHANGELOG.md", options)
+      .then((response) => {
+        if (!response.ok) throw new Error("Notes unavailable");
+        return response.text();
+      })
+      .then(parseWindowsNotes)
+      .catch(() => new Map());
+    const releases = [];
+    for (let page = 1; page <= 10; page++) {
+      const response = await fetch(api + "/releases?per_page=100&page=" + page, options);
+      if (!response.ok) throw new Error("Release history unavailable");
+      const batch = await response.json();
+      if (!Array.isArray(batch)) throw new Error("Invalid release history");
+      releases.push(...batch);
+      if (batch.length < 100) break;
+    }
+    const notes = await notesTask;
+    const versions = releases
+      .filter((release) => !release.draft && !release.prerelease &&
+        /^windows-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(release.tag_name) &&
+        Array.isArray(release.assets) &&
+        ["RPC-SoundCloud-Setup.exe", "RPC-SoundCloud-Setup.exe.sha256"].every(
+          (name) => release.assets.some((asset) => asset.name === name && asset.state === "uploaded")))
+      .map((release) => ({ release, version: release.tag_name.slice(9).split(".").map(Number) }))
+      .filter(({ version }) => version.every(Number.isSafeInteger))
+      .sort((a, b) => b.version[0] - a.version[0] || b.version[1] - a.version[1] || b.version[2] - a.version[2]);
+
+    if (!versions.length) {
+      status.textContent = "No published Windows releases found.";
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    versions.forEach(({ release, version }, index) => {
+      const number = version.join(".");
+      const article = document.createElement("article");
+      article.className = "card documentation-card";
+      const heading = document.createElement("div");
+      heading.className = "documentation-heading";
+      const title = document.createElement("h3");
+      title.textContent = "Version " + number;
+      const label = document.createElement("span");
+      label.className = index === 0 ? "release-status available" : "documentation-label";
+      label.textContent = index === 0 ? "Latest release" : "Earlier version";
+      heading.append(title, label);
+      article.append(heading);
+      const date = new Date(release.published_at);
+      if (release.published_at && !Number.isNaN(date.getTime())) {
+        const published = document.createElement("p");
+        published.className = "changelog-date";
+        published.textContent = new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(date);
+        article.append(published);
+      }
+      const items = notes.get(number);
+      if (items && items.length) {
+        const changes = document.createElement("ul");
+        items.forEach((item) => {
+          const li = document.createElement("li");
+          li.textContent = item;
+          changes.append(li);
+        });
+        article.append(changes);
+      } else {
+        const message = document.createElement("p");
+        message.textContent = "Detailed notes are available on GitHub if provided.";
+        article.append(message);
+      }
+      const link = document.createElement("a");
+      link.className = "changelog-release-link";
+      link.href = "https://github.com/" + repo + "/releases/tag/" + encodeURIComponent(release.tag_name);
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "View release";
+      article.append(link);
+      fragment.append(article);
+    });
+    list.replaceChildren(fragment);
+    status.hidden = true;
+  } catch {
+    status.textContent = "Unable to load Windows release history. View all GitHub releases below.";
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+initWindowsChangelog();
