@@ -30,6 +30,7 @@ $files = @(
     "downloads.html",
     "installation.html",
     "privacy.html",
+    "support.html",
     "404.html",
     "favicon.svg",
     "style.css",
