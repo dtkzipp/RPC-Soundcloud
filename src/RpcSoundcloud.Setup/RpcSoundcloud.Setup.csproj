@@ -9,7 +9,7 @@
     <AssemblyName>RPC-SoundCloud-Setup</AssemblyName>
     <Version>0.7.0</Version>
     <Product>RPC SoundCloud</Product>
-    <Company>DtkZipp</Company>
+    <Company>dtkzipp</Company>
   </PropertyGroup>
 
   <ItemGroup>
