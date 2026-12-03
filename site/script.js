@@ -216,6 +216,23 @@ function initPresencePreview() {
 initPresencePreview();
 
 
+const releaseRepository = "dtkzipp/RPC-Soundcloud";
+const installerFilename = "RPC-SoundCloud-Setup.exe";
+
+function sortedWindowsReleases(releases, include = () => true) {
+  return releases
+    .filter((release) => !release.draft && !release.prerelease &&
+      /^windows-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(release.tag_name) &&
+      include(release))
+    .map((release) => ({
+      release,
+      version: release.tag_name.slice(9).split(".").map(Number),
+    }))
+    .filter(({ version }) => version.every(Number.isSafeInteger))
+    .sort((a, b) => b.version[0] - a.version[0] ||
+      b.version[1] - a.version[1] || b.version[2] - a.version[2]);
+}
+
 async function initInstallerChecksum() {
   const value = document.getElementById("installer-checksum");
   const button = document.getElementById("copy-checksum");
@@ -226,8 +243,8 @@ async function initInstallerChecksum() {
   const releaseLink = document.getElementById("windows-release-link");
   if (!value || !button || !feedback || !download || !label || !meta || !releaseLink) return;
 
-  const repository = "dtkzipp/RPC-Soundcloud";
-  const filename = "RPC-SoundCloud-Setup.exe";
+  const repository = releaseRepository;
+  const filename = installerFilename;
   const releases = "https://github.com/" + repository + "/releases";
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 10000);
@@ -240,16 +257,7 @@ async function initInstallerChecksum() {
     if (!response.ok) throw new Error("Release metadata unavailable");
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error("Invalid release metadata");
-    const candidates = data
-      .filter((release) => !release.draft && !release.prerelease &&
-        /^windows-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(release.tag_name))
-      .map((release) => ({
-        release,
-        version: release.tag_name.slice(9).split(".").map(Number),
-      }))
-      .filter(({ version }) => version.every(Number.isSafeInteger))
-      .sort((a, b) => b.version[0] - a.version[0] ||
-        b.version[1] - a.version[1] || b.version[2] - a.version[2]);
+    const candidates = sortedWindowsReleases(data);
     if (!candidates.length) throw new Error("No stable Windows release");
     const { release, version } = candidates[0];
     const installer = release.assets.find((asset) => asset.name === filename && asset.state === "uploaded");
@@ -313,7 +321,7 @@ async function initWindowsChangelog() {
   const list = document.getElementById("windows-changelog-list");
   const status = document.getElementById("windows-changelog-status");
   if (!list || !status) return;
-  const repo = "dtkzipp/RPC-Soundcloud";
+  const repo = releaseRepository;
   const api = "https://api.github.com/repos/" + repo;
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 12000);
@@ -337,15 +345,12 @@ async function initWindowsChangelog() {
       if (batch.length < 100) break;
     }
     const notes = await notesTask;
-    const versions = releases
-      .filter((release) => !release.draft && !release.prerelease &&
-        /^windows-v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(release.tag_name) &&
-        Array.isArray(release.assets) &&
-        ["RPC-SoundCloud-Setup.exe", "RPC-SoundCloud-Setup.exe.sha256"].every(
-          (name) => release.assets.some((asset) => asset.name === name && asset.state === "uploaded")))
-      .map((release) => ({ release, version: release.tag_name.slice(9).split(".").map(Number) }))
-      .filter(({ version }) => version.every(Number.isSafeInteger))
-      .sort((a, b) => b.version[0] - a.version[0] || b.version[1] - a.version[1] || b.version[2] - a.version[2]);
+    const versions = sortedWindowsReleases(releases, (release) =>
+      Array.isArray(release.assets) &&
+      [installerFilename, installerFilename + ".sha256"].every(
+        (name) => release.assets.some((asset) => asset.name === name && asset.state === "uploaded"),
+      ),
+    );
 
     if (!versions.length) {
       status.textContent = "No published Windows releases found.";
