@@ -2,6 +2,12 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.5]
+
+- Branded update notification without the generic information symbol.
+- Restore the installer window to its last monitor and position, with a primary-screen fallback.
+- Preserve window position across updates.
+
 ## Windows [0.8.4]
 
 - Create a desktop shortcut alongside the Start menu shortcut on install and repair.

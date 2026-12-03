@@ -47,7 +47,12 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
 
-        SourceInitialized += (_, _) => ApplyWindowTheme();
+        SourceInitialized += (_, _) =>
+        {
+            ApplyWindowTheme();
+            WindowPlacement.Restore(this);
+        };
+        Closing += (_, _) => WindowPlacement.Save(this);
 
         VersionText.Text = $"Windows Companion · Version {WindowsUpdater.VersionLabel}";
         RefreshStatus();
@@ -264,6 +269,7 @@ public partial class MainWindow : Window
 
             if (update is not null)
             {
+                WindowPlacement.Save(this);
                 WindowsUpdater.StartReplacement(update);
                 Application.Current.Shutdown();
                 return;

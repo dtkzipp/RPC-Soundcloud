@@ -6,7 +6,7 @@
         Width="580"
         Height="530"
         ResizeMode="NoResize"
-        WindowStartupLocation="CenterScreen"
+        WindowStartupLocation="Manual"
         Background="#141416"
         Foreground="#FFFFFF"
         FontFamily="Segoe UI">
