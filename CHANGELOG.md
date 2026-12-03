@@ -2,6 +2,12 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.8]
+
+- Display a clear browser-closure notice in the installer and on the official downloads page.
+- Check that the native host has stopped before downloading or launching an installer update.
+- Browser extension unchanged.
+
 ## Windows [0.8.7]
 
 - Check for Windows updates approximately every hour while the native companion is running, without restarting the browser.

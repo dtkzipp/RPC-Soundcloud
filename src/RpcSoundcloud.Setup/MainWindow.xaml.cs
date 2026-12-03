@@ -249,6 +249,7 @@ public partial class MainWindow : Window
 
         try
         {
+            EnsureHostStopped();
             string? update = null;
             try
             {
@@ -269,6 +270,7 @@ public partial class MainWindow : Window
 
             if (update is not null)
             {
+                EnsureHostStopped();
                 WindowPlacement.Save(this);
                 WindowsUpdater.StartReplacement(update);
                 Application.Current.Shutdown();
