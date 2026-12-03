@@ -33,21 +33,21 @@
         <h1>What's <span>new.</span></h1>
         <p>Release notes and development history for RPC SoundCloud.</p>
       </section>
-      <nav class="changelog-switch" aria-label="Changelog categories">
-        <a href="#windows-history">Windows Companion</a>
-        <a href="#extension-history">Browser Extension</a>
-      </nav>
-      <section id="windows-history" class="changelog-section" aria-labelledby="windows-history-title">
+      <div class="changelog-switch" role="tablist" aria-label="Changelog categories">
+        <button type="button" role="tab" id="windows-tab" aria-controls="windows-history" aria-selected="true">Windows Companion</button>
+        <button type="button" role="tab" id="extension-tab" aria-controls="extension-history" aria-selected="false" tabindex="-1">Browser Extension</button>
+      </div>
+      <section id="windows-history" class="changelog-section" role="tabpanel" aria-labelledby="windows-tab" tabindex="0">
         <div class="changelog-heading">
           <h2 id="windows-history-title">Windows Companion</h2>
           <p>Installer, native companion and Windows updates.</p>
         </div>
         <p id="windows-changelog-status" role="status">Loading published Windows releases…</p>
         <div id="windows-changelog-list" class="documentation-list"></div>
-        <noscript><p>JavaScript is required to load the release history.</p></noscript>
+        <noscript><p>Enable JavaScript to switch categories and load the release history. Both histories are also available in the source changelog linked below.</p></noscript>
         <p class="changelog-source"><a href="https://github.com/dtkzipp/RPC-Soundcloud/releases" target="_blank" rel="noopener noreferrer">View all GitHub releases</a></p>
       </section>
-      <section id="extension-history" class="documentation-list changelog-section" aria-labelledby="extension-history-title">
+      <section id="extension-history" class="documentation-list changelog-section" role="tabpanel" aria-labelledby="extension-tab" tabindex="0" hidden>
         <div class="changelog-heading">
           <h2 id="extension-history-title">Browser Extension</h2>
           <p>Firefox and Zen Browser extension history.</p>

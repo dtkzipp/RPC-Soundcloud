@@ -1738,18 +1738,33 @@ footer {
   margin-bottom: 30px;
 }
 
-.changelog-switch a {
+.changelog-switch button {
   padding: 10px 16px;
   border: 1px solid var(--border);
   border-radius: 8px;
   color: var(--text);
+  background: transparent;
+  font: inherit;
   font-size: 14px;
+  cursor: pointer;
+  flex: 1 1 180px;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
-.changelog-switch a:hover,
-.changelog-switch a:focus-visible {
+.changelog-switch button:hover,
+.changelog-switch button:focus-visible {
   border-color: #ff9a68;
   color: #ff9a68;
+}
+
+.changelog-switch button[aria-selected="true"] {
+  background: rgba(255, 119, 51, 0.12);
+  border-color: #ff9a68;
+  color: #ff9a68;
+}
+
+.changelog-section[hidden] {
+  display: none !important;
 }
 
 .changelog-section {
