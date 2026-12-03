@@ -52,9 +52,10 @@ internal static class UpdateNotification
 
     internal static void Show()
     {
+        var exitCode = 0;
         try
         {
-            if (!File.Exists(InstalledLauncher.Executable)) return;
+            if (!File.Exists(InstalledLauncher.Executable)) throw new FileNotFoundException("Installed launcher unavailable.");
             Register();
             Marshal.ThrowExceptionForHR(SetCurrentProcessExplicitAppUserModelID(AppId));
             var image = SecurityElement.Escape(new Uri(LogoPath).AbsoluteUri);
@@ -78,10 +79,11 @@ internal static class UpdateNotification
         }
         catch (Exception ex)
         {
+            exitCode = 1;
             try { File.AppendAllText(Path.Combine(InstalledLauncher.DirectoryPath, "notification-errors.log"), DateTimeOffset.UtcNow + " " + ex + Environment.NewLine); }
             catch { }
         }
-        finally { Application.Current.Shutdown(); }
+        finally { Application.Current.Shutdown(exitCode); }
     }
 
     internal static void Unregister()

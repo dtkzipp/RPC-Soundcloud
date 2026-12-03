@@ -2,6 +2,13 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.7]
+
+- Check for Windows updates approximately every hour while the native companion is running, without restarting the browser.
+- Share the check interval and notification state across host instances.
+- Stop periodic checks when the native companion exits.
+- Browser extension unchanged.
+
 ## Windows [0.8.6]
 
 - Native branded Windows toast with application identity and SoundCloud logo.

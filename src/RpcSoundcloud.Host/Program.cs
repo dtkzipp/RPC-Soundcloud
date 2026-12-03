@@ -15,7 +15,10 @@ DateTimeOffset retryAfter = DateTimeOffset.MinValue;
 const int MinRpcIntervalSeconds = 4;
 bool discordConnected = false;
 
-_ = UpdateCheck.RunAsync();
+using var updateCancellation = new CancellationTokenSource();
+var updateTask = UpdateCheck.RunAsync(updateCancellation.Token);
+try
+{
 
 while (true)
 {
@@ -89,4 +92,10 @@ while (true)
                 new { ok = false, connected = false, error = ex.Message }, CancellationToken.None);
         }
     }
+}
+}
+finally
+{
+    await updateCancellation.CancelAsync();
+    await updateTask;
 }
