@@ -2,6 +2,12 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.6]
+
+- Native branded Windows toast with application identity and SoundCloud logo.
+- Open installer action and notification activation through the installed launcher.
+- Remove notification registration on uninstall.
+
 ## Windows [0.8.5]
 
 - Branded update notification without the generic information symbol.

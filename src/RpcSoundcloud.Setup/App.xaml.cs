@@ -30,6 +30,13 @@ public partial class App : Application
             }
         }
 
+        if (e.Args.Length == 1 && e.Args[0].StartsWith("rpc-soundcloud-update:", StringComparison.OrdinalIgnoreCase) &&
+            !string.Equals(e.Args[0], UpdateNotification.ActivationUri, StringComparison.OrdinalIgnoreCase))
+        {
+            Shutdown();
+            return;
+        }
+
         bool install = e.Args.Length == 1 && e.Args[0] == "--install-update";
         if (e.Args.Length == 3 && e.Args[0] == "--replace-installer" &&
             int.TryParse(e.Args[1], out var parent))

@@ -34,6 +34,7 @@ internal static class InstalledLauncher
         }
         CreateShortcut(Shortcut);
         CreateShortcut(DesktopShortcut);
+        UpdateNotification.Register();
     }
 
     private static void CreateShortcut(string path)
@@ -60,6 +61,7 @@ internal static class InstalledLauncher
 
     internal static void RemoveShortcut()
     {
+        UpdateNotification.Unregister();
         if (File.Exists(Shortcut)) File.Delete(Shortcut);
         if (File.Exists(DesktopShortcut)) File.Delete(DesktopShortcut);
     }
