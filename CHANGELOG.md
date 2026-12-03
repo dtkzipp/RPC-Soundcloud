@@ -2,6 +2,12 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.4]
+
+- Create a desktop shortcut alongside the Start menu shortcut on install and repair.
+- Remove both shortcuts on uninstall.
+- Browser extension unchanged.
+
 ## Windows [0.8.3]
 
 - Permanent installer and Start menu shortcut.

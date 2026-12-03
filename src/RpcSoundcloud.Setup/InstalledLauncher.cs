@@ -12,6 +12,9 @@ internal static class InstalledLauncher
     private static string Shortcut => Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.Programs), "RPC SoundCloud.lnk");
 
+    private static string DesktopShortcut => Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory), "RPC SoundCloud.lnk");
+
     internal static bool IsRunningInstalled => string.Equals(
         Environment.ProcessPath, Executable, StringComparison.OrdinalIgnoreCase);
 
@@ -29,13 +32,19 @@ internal static class InstalledLauncher
             }
             finally { if (File.Exists(temp)) File.Delete(temp); }
         }
-        Directory.CreateDirectory(Path.GetDirectoryName(Shortcut)!);
+        CreateShortcut(Shortcut);
+        CreateShortcut(DesktopShortcut);
+    }
+
+    private static void CreateShortcut(string path)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
         var type = Type.GetTypeFromProgID("WScript.Shell") ?? throw new InvalidOperationException("Windows shortcuts unavailable.");
         dynamic shell = Activator.CreateInstance(type)!;
         dynamic? link = null;
         try
         {
-            link = shell.CreateShortcut(Shortcut);
+            link = shell.CreateShortcut(path);
             link.TargetPath = Executable;
             link.WorkingDirectory = DirectoryPath;
             link.IconLocation = Executable + ",0";
@@ -52,6 +61,7 @@ internal static class InstalledLauncher
     internal static void RemoveShortcut()
     {
         if (File.Exists(Shortcut)) File.Delete(Shortcut);
+        if (File.Exists(DesktopShortcut)) File.Delete(DesktopShortcut);
     }
 
     internal static void StartUninstallHelper()
