@@ -1594,3 +1594,138 @@ footer {
     padding: 0 16px 16px;
   }
 }
+
+
+/* Release history, troubleshooting and installer integrity */
+
+.documentation-list {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.documentation-card {
+  padding: 26px;
+  scroll-margin-top: 160px;
+}
+
+.documentation-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.documentation-heading h2,
+.documentation-heading h3 {
+  margin: 0;
+}
+
+.documentation-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.documentation-card > h3 {
+  margin: 24px 0 8px;
+  color: #ff9a68;
+}
+
+.documentation-card ul,
+.documentation-card ol {
+  margin: 8px 0 0;
+  padding-left: 21px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.documentation-card li + li {
+  margin-top: 4px;
+}
+
+.documentation-index,
+.installer-integrity {
+  margin-bottom: 24px;
+}
+
+.documentation-index > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 24px;
+}
+
+.documentation-index a,
+.documentation-card p a,
+.documentation-card li a {
+  color: #ff9a68;
+}
+
+.documentation-index a {
+  font-size: 14px;
+}
+
+.documentation-index a:hover,
+.documentation-card a:hover {
+  text-decoration: underline;
+}
+
+.checksum-heading {
+  margin-top: 22px;
+}
+
+.checksum-heading h3 {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.checksum-heading .button {
+  padding: 8px 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.checksum-heading .button:disabled {
+  cursor: not-allowed;
+}
+
+.checksum-value {
+  display: block;
+  padding: 14px 16px;
+  margin: 12px 0 0;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+#checksum-feedback {
+  min-height: 1.7em;
+  font-size: 12px;
+}
+
+@media (max-width: 800px) {
+  .documentation-card {
+    scroll-margin-top: 230px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .documentation-card {
+    padding: 18px;
+  }
+
+  .documentation-index > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

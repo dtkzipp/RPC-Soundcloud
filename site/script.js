@@ -214,3 +214,49 @@ function initPresencePreview() {
 }
 
 initPresencePreview();
+
+
+async function initInstallerChecksum() {
+  const value = document.getElementById("installer-checksum");
+  const button = document.getElementById("copy-checksum");
+  const feedback = document.getElementById("checksum-feedback");
+  if (!value || !button || !feedback) return;
+
+  try {
+    const response = await fetch("./assets/installer-checksum.json", {
+      cache: "no-cache",
+    });
+    if (!response.ok) throw new Error("Checksum unavailable");
+
+    const reference = await response.json();
+    if (
+      reference.filename !== "RPC-SoundCloud-Setup.exe" ||
+      typeof reference.sha256 !== "string" ||
+      !/^[a-f0-9]{64}$/i.test(reference.sha256)
+    ) {
+      return;
+    }
+
+    const checksum = reference.sha256.toUpperCase();
+    value.textContent = checksum;
+    button.disabled = !navigator.clipboard;
+
+    if (!navigator.clipboard) {
+      feedback.textContent = "Copy is available over HTTPS or localhost.";
+      return;
+    }
+
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(checksum);
+        feedback.textContent = "SHA-256 checksum copied.";
+      } catch {
+        feedback.textContent = "Unable to copy the checksum.";
+      }
+    });
+  } catch {
+    feedback.textContent = "The reference checksum could not be loaded.";
+  }
+}
+
+initInstallerChecksum();

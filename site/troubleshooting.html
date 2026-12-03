@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Resolve installation, native messaging and Discord Rich Presence issues." />
+    <meta name="theme-color" content="#101012" />
+    <title>Troubleshooting — RPC SoundCloud</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <nav class="container navigation" aria-label="Main navigation">
+        <div class="brand">
+          <img src="./favicon.svg" alt="" />
+          <span>RPC SoundCloud</span>
+        </div>
+
+        <div class="nav-links">
+          <a href="./index.html">Home</a>
+          <a href="./features.html">Features</a>
+          <a href="./downloads.html">Downloads</a>
+          <a href="./installation.html">Installation</a>
+          <a href="./support.html" aria-current="page">Support</a>
+          <a href="./changelog.html">Changelog</a>
+        </div>
+      </nav>
+    </header>
+    <main class="container">
+      <section class="page-heading">
+        <h1>Troubleshooting <span>guide.</span></h1>
+        <p>Diagnose installation and connection issues before requesting technical support.</p>
+      </section>
+      <nav class="card documentation-index" aria-label="On this page">
+        <h2>Find your issue</h2>
+        <div>
+          <a href="#requirements">Check system requirements</a>
+          <a href="#extension">Extension installation</a>
+          <a href="#companion">Windows companion shows Unavailable</a>
+          <a href="#discord">Discord connection shows Waiting</a>
+          <a href="#playback">Track information is missing or outdated</a>
+          <a href="#security">Windows security warnings</a>
+          <a href="#repair">Repair or uninstall</a>
+          <a href="#contact">Request assistance</a>
+        </div>
+      </nav>
+      <section class="documentation-list" aria-label="Troubleshooting steps">
+        <article class="card documentation-card" id="requirements">
+          <h2>01. Check system requirements</h2>
+          <ol>
+            <li>Use Windows x64, Firefox 140 or newer, or a compatible version of Zen Browser.</li>
+            <li>Install and open Discord Desktop. Discord in a browser is not sufficient for the native integration.</li>
+            <li>Install both components in the same Windows user account.</li>
+          </ol>
+          <p>See the <a href="./installation.html">installation guide</a>.</p>
+        </article>
+        <article class="card documentation-card" id="extension">
+          <h2>02. Extension installation</h2>
+          <ol>
+            <li>Check the <a href="./downloads.html">downloads page</a>. If the extension is awaiting review, wait for the official listing.</li>
+            <li>Update your supported browser and verify that extensions are permitted in your browser profile.</li>
+            <li>Open the extension interface from the browser toolbar after installation.</li>
+          </ol>
+          <p>Do not install unofficial copies or disable browser security controls.</p>
+        </article>
+        <article class="card documentation-card" id="companion">
+          <h2>03. Windows companion shows Unavailable</h2>
+          <ol>
+            <li>Close Firefox or Zen Browser completely.</li>
+            <li>Open the Windows installer from the official downloads page.</li>
+            <li>Select Install or Update / Repair, depending on your installation status.</li>
+            <li>Reopen the browser and select Refresh connection in the extension.</li>
+          </ol>
+          <p>If the problem persists, include the companion status and any installer error in your support request.</p>
+        </article>
+        <article class="card documentation-card" id="discord">
+          <h2>04. Discord connection shows Waiting</h2>
+          <ol>
+            <li>Confirm that Windows companion shows Installed.</li>
+            <li>Open Discord Desktop and sign in.</li>
+            <li>Visit SoundCloud in the supported browser and play a track.</li>
+            <li>Select Refresh connection in the extension.</li>
+            <li>If connected but activity is not visible, check Discord activity sharing and privacy settings. Restart Discord and your browser if necessary.</li>
+          </ol>
+          <p>Check from another Discord account to verify public visibility if needed.</p>
+        </article>
+        <article class="card documentation-card" id="playback">
+          <h2>05. Track information is missing or outdated</h2>
+          <ol>
+            <li>Make sure playback is on the SoundCloud website in a supported browser.</li>
+            <li>Refresh the SoundCloud tab and start playing again.</li>
+            <li>Change tracks, select Refresh connection and check the Currently playing field.</li>
+            <li>If the issue continues, report the affected track and the expected and actual behavior.</li>
+          </ol>
+          <p>Other browsers and standalone desktop players are not currently documented as supported.</p>
+        </article>
+        <article class="card documentation-card" id="security">
+          <h2>06. Windows security warnings</h2>
+          <ol>
+            <li>The installer is currently unsigned. SmartScreen or other security software may display a warning.</li>
+            <li>Download only from the official website and compare the SHA-256 reference when available.</li>
+            <li>Do not disable security protection. Do not run a file with a mismatched checksum or unresolved security alert.</li>
+          </ol>
+          <p>Read the <a href="./downloads.html#installer-integrity">installer verification instructions</a>.</p>
+        </article>
+        <article class="card documentation-card" id="repair">
+          <h2>07. Repair or uninstall</h2>
+          <ol>
+            <li>Close your supported browser.</li>
+            <li>Open the official Windows installer and choose Update / Repair or Uninstall.</li>
+            <li>Reopen your browser. To remove RPC SoundCloud entirely, uninstall the browser extension as well.</li>
+          </ol>
+        </article>
+        <article class="card documentation-card" id="contact">
+          <h2>08. Request assistance</h2>
+          <ol>
+            <li>Check existing support posts before creating a new one.</li>
+            <li>Include your extension version, browser version, Windows version, both connection statuses, reproduction steps and relevant errors or screenshots.</li>
+            <li>Remove sensitive information before sharing.</li>
+          </ol>
+          <p><a href="https://discord.gg/xbN5Bp2maC" target="_blank" rel="noopener noreferrer">Discord support</a> · <a href="https://github.com/dtkzipp/RPC-Soundcloud/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a></p>
+        </article>
+      </section>
+    </main>
+    <footer>
+      <div class="container">
+        <div class="footer-content">
+          <span>RPC SoundCloud &copy; 2026</span>
+
+          <div class="footer-links">
+            <a
+              href="https://github.com/dtkzipp/RPC-Soundcloud"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Source code
+            </a>
+
+            <a href="./privacy.html">Privacy Policy</a>
+          </div>
+        </div>
+
+        <p class="disclaimer">
+          RPC SoundCloud is independently developed by
+          <strong>Angel</strong>. It is not affiliated with or endorsed by
+          SoundCloud, Discord, Mozilla or Zen Browser.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

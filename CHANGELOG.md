@@ -17,6 +17,12 @@ All notable changes to RPC SoundCloud are documented in this file.
 - Security and privacy transparency.
 - Website navigation and accessibility.
 
+### Website and community
+
+- Dedicated support page and Discord community integration.
+- Release history and detailed troubleshooting documentation.
+- Installer checksum verification instructions.
+
 ## [0.7.0]
 
 ### Features

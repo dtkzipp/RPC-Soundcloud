@@ -26,6 +26,7 @@
           <a href="./downloads.html" aria-current="page">Downloads</a>
           <a href="./installation.html">Installation</a>
           <a href="./support.html">Support</a>
+          <a href="./changelog.html">Changelog</a>
         </div>
       </nav>
     </header>
@@ -126,6 +127,20 @@
           </svg>
         </a>
       </aside>
+      <section class="card documentation-card installer-integrity" id="installer-integrity" aria-labelledby="integrity-title">
+        <h2 id="integrity-title">Verify your download</h2>
+        <p>Compare the SHA-256 checksum of the Windows installer with the published reference. A match confirms identical bytes, not that the file is necessarily safe or signed.</p>
+        <div class="documentation-heading checksum-heading">
+          <h3>RPC-SoundCloud-Setup.exe · SHA-256</h3>
+          <button class="button" id="copy-checksum" type="button" disabled>Copy checksum</button>
+        </div>
+        <code class="checksum-value" id="installer-checksum" aria-live="polite">Reference checksum not yet published.</code>
+        <p id="checksum-feedback" aria-live="polite"></p>
+        <h3>Verify with PowerShell</h3>
+        <p>Open PowerShell in the folder containing the downloaded installer, then run:</p>
+        <pre class="checksum-value"><code>Get-FileHash -Algorithm SHA256 -LiteralPath ".\RPC-SoundCloud-Setup.exe"</code></pre>
+        <p>Compare all 64 hexadecimal characters with the reference above. If the reference is unavailable, you cannot verify a match yet. If the values differ, do not run the file.</p>
+      </section>
       <div class="note">
         <h3>System requirements</h3>
         <p>

@@ -31,6 +31,8 @@ $files = @(
     "installation.html",
     "privacy.html",
     "support.html",
+    "changelog.html",
+    "troubleshooting.html",
     "404.html",
     "favicon.svg",
     "style.css",
