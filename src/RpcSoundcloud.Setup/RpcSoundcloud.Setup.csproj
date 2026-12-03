@@ -8,7 +8,7 @@
     <UseWPF>true</UseWPF>
     <AssemblyName>RPC-SoundCloud-Setup</AssemblyName>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>0.8.1</Version>
+    <Version>0.8.2</Version>
     <Product>RPC SoundCloud</Product>
     <Company>dtkzipp</Company>
   </PropertyGroup>

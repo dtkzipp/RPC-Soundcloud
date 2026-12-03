@@ -2,6 +2,11 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.2]
+
+- Added the branded multi-resolution Windows installer icon.
+- Browser extension unchanged.
+
 ## Windows [0.8.1]
 
 - Refined installer layout, typography and integration details.
