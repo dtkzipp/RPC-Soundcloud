@@ -4,7 +4,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$extension = Join-Path $root "extension-zen"
+$extension = Join-Path $root "browser-extension"
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $root "dist" }
 New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
 

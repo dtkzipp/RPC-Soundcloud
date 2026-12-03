@@ -6,16 +6,16 @@ import { Script, runInNewContext } from "node:vm";
 
 const read = (path) =>
   readFileSync(new URL("../" + path, import.meta.url), "utf8");
-const manifest = JSON.parse(read("extension-zen/manifest.json"));
-const player = read("extension-zen/soundcloud.js");
-const background = read("extension-zen/background.js");
+const manifest = JSON.parse(read("browser-extension/manifest.json"));
+const player = read("browser-extension/soundcloud.js");
+const background = read("browser-extension/background.js");
 const model = read("src/RpcSoundcloud.Host/SongSnapshot.cs");
 const discord = read("src/RpcSoundcloud.Host/DiscordIpc.cs");
 const program = read("src/RpcSoundcloud.Host/Program.cs");
 const installer = read("scripts/install.ps1");
 const setup = read("src/RpcSoundcloud.Setup/MainWindow.xaml.cs");
-const setupHtml = read("extension-zen/setup.html");
-const setupJs = read("extension-zen/setup.js");
+const setupHtml = read("browser-extension/setup.html");
+const setupJs = read("browser-extension/setup.js");
 
 new Script(player, { filename: "soundcloud.js" });
 new Script(background, { filename: "background.js" });

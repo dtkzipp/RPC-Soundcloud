@@ -160,7 +160,7 @@ node tests/validate-extension.mjs
 
 ```text
 RPC-Soundcloud/
-├── extension-zen/
+├── browser-extension/
 ├── scripts/
 ├── site/
 ├── src/
