@@ -4,7 +4,7 @@
 [![Firefox extension](https://img.shields.io/badge/Firefox%20extension-0.7.1-FF5500)](https://addons.mozilla.org/firefox/addon/rpc-soundcloud/)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)
 ![Firefox](https://img.shields.io/badge/Firefox-140%2B-FF7139)
-![Maintained](https://img.shields.io/badge/maintained-yes-2ea44f)
+[![Discord community](https://img.shields.io/badge/Discord-Community-5865F2?logo=discord&logoColor=white)](https://discord.gg/N45NKhdVJn)
 
 **Free SoundCloud Discord Rich Presence (RPC) for Firefox and Zen Browser on Windows 10 and 11.**
 
@@ -17,13 +17,8 @@ Independently created and developed by **dtkzipp**.
 [Installation guide](https://rpc-soundcloud.pages.dev/installation.html) ·
 [Privacy Policy](https://rpc-soundcloud.pages.dev/privacy.html) ·
 [Firefox Add-ons](https://addons.mozilla.org/firefox/addon/rpc-soundcloud/) ·
-[Latest Windows release](https://github.com/dtkzipp/RPC-Soundcloud/releases/latest)
-
-## Overview
-
-RPC SoundCloud connects your SoundCloud listening activity to Discord Rich Presence through a browser extension and a lightweight Windows companion.
-
-The integration communicates locally with Discord Desktop without requiring account credentials or authentication tokens.
+[Latest Windows release](https://github.com/dtkzipp/RPC-Soundcloud/releases/latest) ·
+[Official Discord server](https://discord.gg/N45NKhdVJn)
 
 ## Discord Rich Presence
 
@@ -72,60 +67,35 @@ when their corresponding URLs are available.
 | Discord          | Desktop application                    |
 | SoundCloud       | Web player                             |
 
-## Installation — SoundCloud Rich Presence for Discord
+## Installation
 
 1. Visit the [official downloads page](https://rpc-soundcloud.pages.dev/downloads.html).
 2. Install the [signed browser extension v0.7.1](https://addons.mozilla.org/firefox/downloads/file/5334799/rpc_soundcloud-0.7.1.xpi) ([Mozilla version history](https://addons.mozilla.org/fr/firefox/addon/rpc-soundcloud/versions/)).
 3. Completely close Firefox and Zen Browser, then download and install the [Windows companion](https://github.com/dtkzipp/RPC-Soundcloud/releases/latest).
-
-4. Open Discord Desktop.
+4. Open Discord Desktop and reopen your browser.
 5. Visit SoundCloud and play a track.
 
 The Windows companion is launched automatically through Native Messaging.
 
 [Download RPC SoundCloud](https://rpc-soundcloud.pages.dev/downloads.html)
 
-## Frequently asked questions
-
-**Can I display SoundCloud on Discord like Spotify?** Yes. RPC SoundCloud displays web-player listening activity through Discord Rich Presence, including track details, artwork and playback progress.
-
-**Do I need to run my own server or provide a Discord token?** No. The browser extension communicates with the Windows companion through Native Messaging, and the companion connects locally to Discord Desktop.
-
-**Does it support Chrome, macOS or Linux?** The supported configuration is Firefox or Zen Browser on 64-bit Windows 10/11 with Discord Desktop.
-
-**Is RPC SoundCloud free?** Yes, for non-commercial use under the repository's license. The Windows installer is currently unsigned; see the security information below.
-
 ## Windows updates
 
-From Windows 0.8.3, the installer keeps a copy in the current user's local application data and creates a Start menu shortcut named RPC SoundCloud. From Windows 0.8.4, installation and repair also create a desktop shortcut with the same name. The original download can be deleted after successful installation. From Windows 0.8.7, the native companion checks for stable releases at startup if due and approximately once an hour while running, sharing the check interval across host instances. It can display one Windows notification per new version. Checks stop when the native companion exits. No startup task or automatic installation is added. Close the browser before applying an update. Uninstall removes both shortcuts and installed files. Windows notifications may be suppressed by system settings.
+The Windows companion checks for stable releases and notifies you when an update is available. Open the RPC SoundCloud shortcut and select **Install / Update / Repair** to install an available update.
 
-Starting with Windows installer 0.8.0, Install / Update / Repair checks public GitHub Releases for newer stable Windows packages. The installer verifies the SHA-256 checksum and version before launching the replacement. Close Firefox and Zen before updating the companion. If GitHub cannot be reached, local installation is offered explicitly. Older installers must be downloaded again once to gain this feature.
+- Completely close Firefox and Zen Browser before installing, updating or uninstalling.
+- The installer checks the release version and SHA-256 checksum before launching an update.
+- The update check contacts GitHub without sending playback metadata or account credentials.
+- No automatic installation or startup task is added.
 
-The update check contacts GitHub and does not send playback metadata or account credentials. Checksums protect against corrupted downloads; they are not a substitute for code signing.
+Windows companion and browser extension versions are maintained independently. See the [changelog](./CHANGELOG.md) for version history.
 
-Windows releases are independent of browser extension releases. To publish a new Windows version, commit your changes, then create and push a new version tag:
-
-```powershell
-git tag windows-v0.8.0
-git push origin windows-v0.8.0
-```
-
-GitHub Actions builds and publishes the installer and its checksum. The official downloads page automatically selects the latest stable Windows release and displays the matching version, file size and GitHub asset SHA-256. The download URL is pinned to the selected release to keep the installer and checksum consistent. No Cloudflare R2 upload or manual checksum update is required. Use a new, higher version tag for every subsequent Windows release. A regular push does not publish an update. The workflow can also be run manually to build a test artifact without publishing.
-
-## Windows Security & Code Signing
+## Windows security
 
 > [!IMPORTANT]
-> The Windows installer is currently unsigned. Windows SmartScreen may display a security warning.
+> The browser extension is signed by Mozilla. The Windows installer is currently unsigned and may trigger a Windows SmartScreen warning. SHA-256 checksums help detect corrupted downloads but do not replace code signing.
 
-RPC SoundCloud is a free and independently developed project.
-
-Due to the cost of obtaining a code-signing certificate, Authenticode signing is currently not financially accessible to the developer.
-
-For transparency, the source code and build instructions are publicly available for independent inspection and compilation.
-
-Public source code does not constitute a security guarantee. Users should evaluate the software before installing it.
-
-Code signing may be introduced in a future release.
+The source code and build instructions are available for inspection. Public source code is not a security guarantee.
 
 ## Architecture
 
@@ -189,6 +159,17 @@ Generated packages are available in the `dist/` directory.
 node tests/validate-extension.mjs
 ```
 
+### Publish a Windows release (maintainers)
+
+After committing the version changes, create and push a new `windows-vX.Y.Z` tag:
+
+```powershell
+git tag windows-vX.Y.Z
+git push origin windows-vX.Y.Z
+```
+
+GitHub Actions builds and publishes the installer and its SHA-256 checksum. The downloads page automatically selects the latest stable Windows release. A regular push does not publish an update.
+
 ## Project Structure
 
 ```text
@@ -216,9 +197,11 @@ The project does not request Discord authentication tokens, account passwords, m
 
 For more information, read the [Privacy Policy](https://rpc-soundcloud.pages.dev/privacy.html).
 
-## Feedback & Issues
+## Community & support
 
-Bug reports and feature suggestions can be submitted through [GitHub Issues](https://github.com/dtkzipp/RPC-Soundcloud/issues).
+Join the [official RPC SoundCloud Discord server](https://discord.gg/N45NKhdVJn) for announcements, release updates, support and community discussions.
+
+Bug reports and feature suggestions can also be submitted through [GitHub Issues](https://github.com/dtkzipp/RPC-Soundcloud/issues).
 
 Please include relevant information about your operating system, browser and extension version.
 
