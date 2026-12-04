@@ -60,7 +60,9 @@ All notable changes to RPC SoundCloud are documented in this file.
 
 - Versioned Windows updates through GitHub Releases with SHA-256 verification.
 
-## [0.7.1] - Unreleased
+## [0.7.1] - Released
+
+- Signed browser extension available via [Mozilla Firefox Add-ons](https://addons.mozilla.org/fr/firefox/addon/rpc-soundcloud/versions/).
 
 ### Added
 
