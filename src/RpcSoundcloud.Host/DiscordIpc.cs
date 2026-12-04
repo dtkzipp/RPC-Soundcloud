@@ -61,6 +61,7 @@ public sealed class DiscordIpc : IDisposable
                 assets = new
                 {
                     large_image = cover,
+                    large_text = PublicTrackLink(trackUrl),
                     small_image = ValidCover(song.Avatar) ? song.Avatar : null,
                     small_text = ValidCover(song.Avatar) ? Trim(artist, 125) : null
                 },
@@ -142,6 +143,20 @@ public sealed class DiscordIpc : IDisposable
         var data = new byte[size];
         await _pipe.ReadExactlyAsync(data, timeout.Token);
         return JsonDocument.Parse(data);
+    }
+
+    // Optional public artwork tooltip; no additional network request or telemetry.
+    private static string? PublicTrackLink(string? trackUrl)
+    {
+        if (trackUrl is null || Encoding.UTF8.GetByteCount(trackUrl) > 128 ||
+            !Uri.TryCreate(trackUrl, UriKind.Absolute, out var uri)) return null;
+        var parts = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length != 2 || parts[1] == "sets" ||
+            new[] { "search", "discover", "you", "stream", "charts", "stations", "upload" }.Contains(parts[0], StringComparer.OrdinalIgnoreCase))
+            return null;
+        var marker = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "RPC-Soundcloud", "share-track-link.enabled");
+        return File.Exists(marker) ? trackUrl : null;
     }
 
     private static string? ValidSoundCloudUrl(string? value, bool profileOnly)

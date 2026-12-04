@@ -58,6 +58,27 @@ public partial class MainWindow : Window
         RefreshStatus();
     }
 
+    private static string TrackLinkMarker => Path.Combine(InstallDirectory, "share-track-link.enabled");
+
+    private void ShareTrackLink_Click(object sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (ShareTrackLink.IsChecked == true)
+            {
+                Directory.CreateDirectory(InstallDirectory);
+                File.WriteAllText(TrackLinkMarker, "enabled");
+            }
+            else File.Delete(TrackLinkMarker);
+            StatusMessage.Text = "Track link preference saved. Discord updates with the next presence refresh.";
+        }
+        catch (Exception ex)
+        {
+            StatusMessage.Text = "Could not save preference: " + ex.Message;
+        }
+        ShareTrackLink.IsChecked = File.Exists(TrackLinkMarker);
+    }
+
     private void ApplyWindowTheme()
     {
         var hwnd = new WindowInteropHelper(this).Handle;
@@ -109,6 +130,8 @@ public partial class MainWindow : Window
     private void RefreshStatus()
     {
         bool installed = IsInstalled();
+        ShareTrackLink.IsChecked = File.Exists(TrackLinkMarker);
+        ShareTrackLink.IsEnabled = installed;
 
         StatusTitle.Text = installed
             ? "RPC SoundCloud is installed"
@@ -131,6 +154,7 @@ public partial class MainWindow : Window
         InstallButton.IsEnabled = !busy;
         UninstallButton.IsEnabled = !busy;
         CloseButton.IsEnabled = !busy;
+        ShareTrackLink.IsEnabled = !busy && IsInstalled();
 
         InstallProgress.Visibility = busy
             ? Visibility.Visible

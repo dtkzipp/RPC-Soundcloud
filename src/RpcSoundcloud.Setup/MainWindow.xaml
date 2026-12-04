@@ -114,6 +114,11 @@
                                Foreground="#FFB780" FontSize="12" TextWrapping="Wrap"/>
                 </Border>
 
+                <CheckBox x:Name="ShareTrackLink" Content="Expose track link in Discord artwork tooltip"
+                          Foreground="#B2B2BC" Margin="0,10,0,0" Click="ShareTrackLink_Click"/>
+                <TextBlock Text="Optional: makes the exact public track URL visible to presence readers (such as Lanyard). No additional service is contacted."
+                           Foreground="#96969F" FontSize="11" TextWrapping="Wrap" Margin="0,4,0,0"/>
+
                 <ProgressBar x:Name="InstallProgress" Height="4" Margin="0,10,0,0"
                              Foreground="#F97316" Background="#29292E" Visibility="Collapsed"/>
                 <TextBlock x:Name="StatusMessage" Foreground="#B2B2BC"

@@ -2,6 +2,13 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.10]
+
+- Optional exact SoundCloud track URL in the public Discord artwork tooltip, disabled by default.
+- Can be enabled or disabled in the Windows companion installer after installation.
+- No additional network service or listening telemetry; browser extension unchanged.
+- Links exceeding Discord's tooltip limit are not published in the tooltip.
+
 ## Windows [0.8.9]
 
 - Simplify the installer layout with compact integration details and browser-closure notice.
