@@ -2,7 +2,7 @@
 param(
     [string]$OutputDirectory = "",
     [ValidatePattern('^\d+\.\d+\.\d+$')]
-    [string]$Version = "0.8.12"
+    [string]$Version = "0.8.13"
 )
 
 $ErrorActionPreference = "Stop"

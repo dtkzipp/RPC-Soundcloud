@@ -10,7 +10,7 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>RPC-SoundCloud-Setup</AssemblyName>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
-    <Version>0.8.12</Version>
+    <Version>0.8.13</Version>
     <Product>RPC SoundCloud</Product>
     <Company>dtkzipp</Company>
   </PropertyGroup>

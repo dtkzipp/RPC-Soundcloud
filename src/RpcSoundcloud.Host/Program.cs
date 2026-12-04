@@ -51,8 +51,10 @@ while (true)
                 ?? throw new InvalidDataException("Message SoundCloud invalide.");
             var valid = song.Type == "track" && song.Playing && !string.IsNullOrWhiteSpace(song.Title);
             var now = DateTimeOffset.UtcNow;
+            // Snapshot the preference once; the same value controls the key and payload.
+            var shareTrackLink = valid && DiscordIpc.IsTrackLinkEnabled();
             var key = valid
-                ? $"{song.Title}|{song.Artist}|{song.Url}|{song.ArtistUrl}|{song.Bio}|{song.Cover}|{song.Avatar}|{song.Duration}"
+                ? $"{song.Title}|{song.Artist}|{song.Url}|{song.ArtistUrl}|{song.Cover}|{song.Avatar}|{song.Duration}|{shareTrackLink}"
                 : "idle";
 
             // Detect seeks by comparing SoundCloud's actual playhead against the
@@ -69,7 +71,7 @@ while (true)
                 (changed || seeked || now - lastUpdate >= TimeSpan.FromSeconds(15)) &&
                 now - lastUpdate >= TimeSpan.FromSeconds(MinRpcIntervalSeconds))
             {
-                await discord.SetAsync(valid ? song : null, appId!, CancellationToken.None);
+                await discord.SetAsync(valid ? song : null, appId!, shareTrackLink, CancellationToken.None);
                 lastKey = key;
                 lastUpdate = now;
                 lastPosition = song.Elapsed;

@@ -13,7 +13,7 @@ public sealed class DiscordIpc : IDisposable
     private string? _applicationId;
     private const int MaxFrameBytes = 1024 * 1024;
 
-    public async Task SetAsync(SongSnapshot? song, string applicationId, CancellationToken ct)
+    public async Task SetAsync(SongSnapshot? song, string applicationId, bool shareTrackLink, CancellationToken ct)
     {
         await EnsureConnectedAsync(applicationId, ct);
         object? activity = null;
@@ -46,7 +46,7 @@ public sealed class DiscordIpc : IDisposable
             if (artistUrl is not null)
                 buttons.Add(new { label = "View Artist Profile", url = artistUrl });
 
-            var publicTrackUrl = PublicTrackLink(trackUrl);
+            var publicTrackUrl = shareTrackLink ? PublicTrackLink(trackUrl) : null;
             activity = new
             {
                 type = 2,
@@ -150,9 +150,14 @@ public sealed class DiscordIpc : IDisposable
         if (parts.Length != 2 || parts[1] == "sets" ||
             new[] { "search", "discover", "you", "stream", "charts", "stations", "upload" }.Contains(parts[0], StringComparer.OrdinalIgnoreCase))
             return null;
+        return trackUrl;
+    }
+
+    internal static bool IsTrackLinkEnabled()
+    {
         var marker = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "RPC-Soundcloud", "share-track-link.enabled");
-        return File.Exists(marker) ? trackUrl : null;
+        return File.Exists(marker);
     }
 
     private static string? ValidSoundCloudUrl(string? value, bool profileOnly)

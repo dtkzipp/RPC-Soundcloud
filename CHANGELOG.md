@@ -2,6 +2,13 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.13]
+
+- Treat track-link preference changes as presence changes, while preserving the four-second RPC rate limit.
+- Use one preference snapshot per update so rapid toggles converge to the latest setting on subsequent browser messages.
+- Ignore artist biography changes when deciding whether to refresh Discord presence.
+- Browser extension unchanged.
+
 ## Windows [0.8.12]
 
 - Display only the artist name in Discord's activity state, without profile biography or location.
