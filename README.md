@@ -70,7 +70,7 @@ when their corresponding URLs are available.
 ## Installation
 
 1. Visit the official RPC SoundCloud website.
-2. Install the browser extension.
+2. Install the [signed browser extension v0.7.1](https://addons.mozilla.org/firefox/downloads/file/5334799/rpc_soundcloud-0.7.1.xpi) ([Mozilla version history](https://addons.mozilla.org/fr/firefox/addon/rpc-soundcloud/versions/)).
 3. Download and install the Windows companion.
 4. Open Discord Desktop.
 5. Visit SoundCloud and play a track.
