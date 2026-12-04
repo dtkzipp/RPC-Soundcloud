@@ -207,7 +207,7 @@
                         <CheckBox x:Name="ShareTrackLink" Content="Expose track link"
                                   Style="{StaticResource PreferenceSwitch}" FontSize="13"
                                   Click="ShareTrackLink_Click"/>
-                        <TextBlock Text="Show the exact public track URL in Discord's artwork tooltip for presence readers such as Lanyard. No additional service is contacted."
+                        <TextBlock Text="Make the track title and artwork link to the exact public SoundCloud URL for compatible presence readers. No additional service is contacted."
                                    Foreground="#96969F" FontSize="11" TextWrapping="Wrap" Margin="0,7,0,0"/>
                     </StackPanel>
                 </Border>

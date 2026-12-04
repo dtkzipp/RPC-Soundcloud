@@ -5,7 +5,8 @@ All notable changes to RPC SoundCloud are documented in this file.
 ## Windows [0.8.12]
 
 - Display only the artist name in Discord's activity state, without profile biography or location.
-- Preserve the existing optional exact track link and browser extension.
+- Replace visible artwork tooltip URLs with optional clickable title and artwork URLs.
+- Preserve the existing opt-in preference; browser extension unchanged.
 
 ## Windows [0.8.11]
 

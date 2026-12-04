@@ -46,16 +46,18 @@ public sealed class DiscordIpc : IDisposable
             if (artistUrl is not null)
                 buttons.Add(new { label = "View Artist Profile", url = artistUrl });
 
+            var publicTrackUrl = PublicTrackLink(trackUrl);
             activity = new
             {
                 type = 2,
                 details = Trim(song.Title, 125),
+                details_url = publicTrackUrl,
                 state,
                 timestamps,
                 assets = new
                 {
                     large_image = cover,
-                    large_text = PublicTrackLink(trackUrl),
+                    large_url = publicTrackUrl,
                     small_image = ValidCover(song.Avatar) ? song.Avatar : null,
                     small_text = ValidCover(song.Avatar) ? Trim(artist, 125) : null
                 },
@@ -139,10 +141,10 @@ public sealed class DiscordIpc : IDisposable
         return JsonDocument.Parse(data);
     }
 
-    // Optional public artwork tooltip; no additional network request or telemetry.
+    // Optional clickable activity URL; no additional network request or telemetry.
     private static string? PublicTrackLink(string? trackUrl)
     {
-        if (trackUrl is null || Encoding.UTF8.GetByteCount(trackUrl) > 128 ||
+        if (trackUrl is null || trackUrl.Length > 256 ||
             !Uri.TryCreate(trackUrl, UriKind.Absolute, out var uri)) return null;
         var parts = uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
         if (parts.Length != 2 || parts[1] == "sets" ||
