@@ -37,15 +37,9 @@ public sealed class DiscordIpc : IDisposable
                 timestamps = new { start };
             var cover = ValidCover(song.Cover) ? song.Cover : "soundcloud";
 
-            // Discord's state is the visible second line under the song title.
-            // Use the profile's own short description, without inventing text.
-            var bio = string.IsNullOrWhiteSpace(song.Bio)
-                ? ""
-                : song.Bio.Trim().Replace("\r", " ").Replace("\n", " ");
+            // Display only the artist name, never the public profile biography or location.
             var artist = string.IsNullOrWhiteSpace(song.Artist) ? "SoundCloud" : song.Artist.Trim();
-            var state = Trim(
-                string.IsNullOrWhiteSpace(bio) ? artist : artist + " — " + bio,
-                125);
+            var state = Trim(artist, 125);
             var buttons = new List<object>();
             if (trackUrl is not null)
                 buttons.Add(new { label = "Listen on SoundCloud", url = trackUrl });
