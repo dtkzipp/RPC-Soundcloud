@@ -1,18 +1,23 @@
 # RPC SoundCloud
 
-![Version](https://img.shields.io/badge/version-0.7.1-FF5500)
+[![Windows release](https://img.shields.io/github/v/release/dtkzipp/RPC-Soundcloud?label=Windows%20release&color=FF5500)](https://github.com/dtkzipp/RPC-Soundcloud/releases/latest)
+[![Firefox extension](https://img.shields.io/badge/Firefox%20extension-0.7.1-FF5500)](https://addons.mozilla.org/firefox/addon/rpc-soundcloud/)
 ![Windows](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D4)
 ![Firefox](https://img.shields.io/badge/Firefox-140%2B-FF7139)
 ![Maintained](https://img.shields.io/badge/maintained-yes-2ea44f)
 
-A Discord Rich Presence integration for SoundCloud, designed for Firefox and Zen Browser on Windows.
+**Free SoundCloud Discord Rich Presence (RPC) for Firefox and Zen Browser on Windows 10 and 11.**
+
+Show what you're listening to on SoundCloud directly on your Discord profile, including song titles, artists, album artwork, playback progress and track links. No Discord token, account login or separately hosted server is required.
 
 Independently created and developed by **dtkzipp**.
 
 [Official website](https://rpc-soundcloud.pages.dev/) ·
 [Downloads](https://rpc-soundcloud.pages.dev/downloads.html) ·
 [Installation guide](https://rpc-soundcloud.pages.dev/installation.html) ·
-[Privacy Policy](https://rpc-soundcloud.pages.dev/privacy.html)
+[Privacy Policy](https://rpc-soundcloud.pages.dev/privacy.html) ·
+[Firefox Add-ons](https://addons.mozilla.org/firefox/addon/rpc-soundcloud/) ·
+[Latest Windows release](https://github.com/dtkzipp/RPC-Soundcloud/releases/latest)
 
 ## Overview
 
@@ -29,10 +34,10 @@ The integration communicates locally with Discord Desktop without requiring acco
   </tr>
   <tr>
     <td>
-      <img src="./assets/discord-own-view.png" alt="Personal Rich Presence view" width="350" />
+      <img src="./assets/discord-own-view.png" alt="SoundCloud listening activity on your own Discord profile" width="350" />
     </td>
     <td>
-      <img src="./assets/discord-public-view.png" alt="Public Rich Presence view" width="350" />
+      <img src="./assets/discord-public-view.png" alt="SoundCloud Discord Rich Presence with track artwork and playback progress" width="350" />
     </td>
   </tr>
 </table>
@@ -67,17 +72,28 @@ when their corresponding URLs are available.
 | Discord          | Desktop application                    |
 | SoundCloud       | Web player                             |
 
-## Installation
+## Installation — SoundCloud Rich Presence for Discord
 
-1. Visit the official RPC SoundCloud website.
+1. Visit the [official downloads page](https://rpc-soundcloud.pages.dev/downloads.html).
 2. Install the [signed browser extension v0.7.1](https://addons.mozilla.org/firefox/downloads/file/5334799/rpc_soundcloud-0.7.1.xpi) ([Mozilla version history](https://addons.mozilla.org/fr/firefox/addon/rpc-soundcloud/versions/)).
-3. Download and install the Windows companion.
+3. Completely close Firefox and Zen Browser, then download and install the [Windows companion](https://github.com/dtkzipp/RPC-Soundcloud/releases/latest).
+
 4. Open Discord Desktop.
 5. Visit SoundCloud and play a track.
 
 The Windows companion is launched automatically through Native Messaging.
 
 [Download RPC SoundCloud](https://rpc-soundcloud.pages.dev/downloads.html)
+
+## Frequently asked questions
+
+**Can I display SoundCloud on Discord like Spotify?** Yes. RPC SoundCloud displays web-player listening activity through Discord Rich Presence, including track details, artwork and playback progress.
+
+**Do I need to run my own server or provide a Discord token?** No. The browser extension communicates with the Windows companion through Native Messaging, and the companion connects locally to Discord Desktop.
+
+**Does it support Chrome, macOS or Linux?** The supported configuration is Firefox or Zen Browser on 64-bit Windows 10/11 with Discord Desktop.
+
+**Is RPC SoundCloud free?** Yes, for non-commercial use under the repository's license. The Windows installer is currently unsigned; see the security information below.
 
 ## Windows updates
 
