@@ -90,7 +90,12 @@ The Windows companion checks for stable releases and notifies you when an update
 
 Windows companion and browser extension versions are maintained independently. See the [changelog](./CHANGELOG.md) for version history.
 
-## Windows security
+## Official downloads & security
+
+> [!WARNING]
+> **Official downloads only.** Download RPC SoundCloud through the [official website](https://rpc-soundcloud.pages.dev/downloads.html), [official GitHub releases](https://github.com/dtkzipp/RPC-Soundcloud/releases) or the [official Mozilla Add-ons listing](https://addons.mozilla.org/firefox/addon/rpc-soundcloud/).
+>
+> Third-party builds, modified installers and unofficial redistributions are not verified or endorsed by dtkzipp. A fork may be legitimate, but its binaries are not official releases. Compare the Windows installer's SHA-256 checksum with the reference published by this repository before running it. If you suspect impersonation or tampering, do not install the file and report it in the [official Discord server](https://discord.gg/N45NKhdVJn). A matching checksum does not guarantee software safety.
 
 > [!IMPORTANT]
 > The browser extension is signed by Mozilla. The Windows installer is currently unsigned and may trigger a Windows SmartScreen warning. SHA-256 checksums help detect corrupted downloads but do not replace code signing.
