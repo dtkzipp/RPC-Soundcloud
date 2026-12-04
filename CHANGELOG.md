@@ -2,6 +2,12 @@
 
 All notable changes to RPC SoundCloud are documented in this file.
 
+## Windows [0.8.11]
+
+- Refine the installer layout and add a dark, rounded scrollbar.
+- Group preferences in a dedicated card with an accessible toggle.
+- Preserve the existing track-link setting and browser extension.
+
 ## Windows [0.8.10]
 
 - Optional exact SoundCloud track URL in the public Discord artwork tooltip, disabled by default.
